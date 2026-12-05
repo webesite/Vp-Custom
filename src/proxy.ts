@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, adminForToken } from "@/lib/admin/auth";
-import { allowedPath, homeFor } from "@/lib/admin/staff";
 
+const ADMIN_SESSION_COOKIE = "vp_admin_session";
 const SITE_LOCK_PASS = process.env.SITE_LOCK_PASSWORD || "webestone";
 
 function withNoIndex(res: NextResponse) {
@@ -16,16 +15,10 @@ export async function proxy(req: NextRequest) {
     if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
       return withNoIndex(NextResponse.next());
     }
-    const token = req.cookies.get(SESSION_COOKIE)?.value;
-    const me = await adminForToken(token);
-    if (!me) {
+    const token = req.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+    if (!token) {
       const url = req.nextUrl.clone();
       url.pathname = "/admin/login";
-      return withNoIndex(NextResponse.redirect(url));
-    }
-    if (!allowedPath(me, pathname)) {
-      const url = req.nextUrl.clone();
-      url.pathname = homeFor(me);
       return withNoIndex(NextResponse.redirect(url));
     }
     return withNoIndex(NextResponse.next());
