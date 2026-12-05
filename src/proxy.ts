@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const ADMIN_SESSION_COOKIE = "vp_admin_session";
-const SITE_LOCK_PASS = process.env.SITE_LOCK_PASSWORD || "webestone";
+const SITE_LOCK_PASS = process.env.SITE_LOCK_PASSWORD ?? "";
 
 function withNoIndex(res: NextResponse) {
   res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
@@ -28,7 +28,7 @@ export async function proxy(req: NextRequest) {
     return withNoIndex(NextResponse.next());
   }
 
-  const unlocked = req.cookies.get("vp_site_unlock")?.value === SITE_LOCK_PASS;
+  const unlocked = !SITE_LOCK_PASS || req.cookies.get("vp_site_unlock")?.value === SITE_LOCK_PASS;
   if (!unlocked) {
     if (pathname.startsWith("/api/")) {
       return withNoIndex(NextResponse.json({ ok: false, error: "Password required" }, { status: 401 }));

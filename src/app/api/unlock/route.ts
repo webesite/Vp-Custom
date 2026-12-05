@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 
-const PASS = process.env.SITE_LOCK_PASSWORD || "webestone";
+const PASS = process.env.SITE_LOCK_PASSWORD ?? "";
 
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as { password?: string };
-    if ((body.password || "").trim() !== PASS) {
+    if (!PASS || (body.password || "").trim() !== PASS) {
       return NextResponse.json({ ok: false, error: "Incorrect password." }, { status: 401 });
     }
     const res = NextResponse.json({ ok: true });
