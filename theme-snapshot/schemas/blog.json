@@ -1,0 +1,88 @@
+{
+  "settings": {
+    "eyebrow": "Vape Culture & News",
+    "description": "Industry news, maintenance guides, and expert tips for an elevated vaping experience.",
+    "articles_per_page": 9,
+    "no_category_label": "Article",
+    "read_time_label": "min read",
+    "read_article_label": "Read Article",
+    "empty_heading": "No articles yet",
+    "empty_text": "Check back soon for new posts."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.blog",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Vape Culture & News"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "info": "Leave blank to use the blog title."
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "default": "Industry news, maintenance guides, and expert tips for an elevated vaping experience."
+      },
+      {
+        "type": "header",
+        "content": "Grid"
+      },
+      {
+        "type": "range",
+        "id": "articles_per_page",
+        "label": "Articles per page",
+        "min": 6,
+        "max": 24,
+        "step": 3,
+        "default": 9
+      },
+      {
+        "type": "text",
+        "id": "no_category_label",
+        "label": "Fallback category label",
+        "default": "Article"
+      },
+      {
+        "type": "text",
+        "id": "read_time_label",
+        "label": "Read time suffix",
+        "default": "min read"
+      },
+      {
+        "type": "text",
+        "id": "read_article_label",
+        "label": "Read article label",
+        "default": "Read Article"
+      },
+      {
+        "type": "header",
+        "content": "Empty state"
+      },
+      {
+        "type": "text",
+        "id": "empty_heading",
+        "label": "Empty heading",
+        "default": "No articles yet"
+      },
+      {
+        "type": "textarea",
+        "id": "empty_text",
+        "label": "Empty text",
+        "default": "Check back soon for new posts."
+      }
+    ],
+    "blocks": []
+  }
+}

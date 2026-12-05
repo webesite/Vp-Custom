@@ -1,0 +1,154 @@
+{
+  "settings": {
+    "eyebrow": "Limited Time Offers",
+    "heading": "Flash Deals 🔥",
+    "subheading": "Exclusive discounts on premium JUUL bundles. Grab them before they're gone.",
+    "cta_label": "Add to Cart",
+    "footer_note": "Prices in AED · Discounts applied at checkout · While stocks last",
+    "products_limit": 8,
+    "card_badge": "🔥 Flash Deal",
+    "low_stock_threshold": 0,
+    "countdown_hours": 12,
+    "timer_label": "Ends In",
+    "label_days": "Days",
+    "label_hours": "Hrs",
+    "label_minutes": "Min",
+    "label_seconds": "Sec"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Flash deals",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section heading"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Limited Time Offers"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Flash Deals 🔥"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Exclusive discounts on premium JUUL bundles. Grab them before they're gone."
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Card button label",
+        "default": "Add to Cart"
+      },
+      {
+        "type": "text",
+        "id": "footer_note",
+        "label": "Footer note",
+        "default": "Prices in AED · Discounts applied at checkout · While stocks last"
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection",
+        "info": "Used as the product source when no products are selected below."
+      },
+      {
+        "type": "product_list",
+        "id": "product_list",
+        "label": "Products",
+        "limit": 12,
+        "info": "Products shown in the slider. Leave empty to show products from the collection above."
+      },
+      {
+        "type": "range",
+        "id": "products_limit",
+        "label": "Maximum products to show",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "text",
+        "id": "card_badge",
+        "label": "Card badge label",
+        "info": "Shown on every card. Leave empty to hide.",
+        "default": "🔥 Flash Deal"
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Low stock badge threshold",
+        "info": "Shows an 'Only N left!' badge when a product's tracked inventory is at or below this number. Set to 0 to disable.",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Countdown timer"
+      },
+      {
+        "type": "text",
+        "id": "countdown_target",
+        "label": "Target date & time",
+        "info": "Fixed deadline in format YYYY-MM-DD HH:MM (e.g. 2026-07-15 18:00), based on the visitor's local time. Leave empty to use the rolling duration below instead.",
+        "placeholder": "2026-07-15 18:00"
+      },
+      {
+        "type": "range",
+        "id": "countdown_hours",
+        "label": "Countdown duration (fallback)",
+        "info": "Used only when no target date is set above. Restarts on each page load.",
+        "min": 1,
+        "max": 72,
+        "step": 1,
+        "unit": "h",
+        "default": 12
+      },
+      {
+        "type": "text",
+        "id": "timer_label",
+        "label": "Timer label",
+        "default": "Ends In"
+      },
+      {
+        "type": "text",
+        "id": "label_days",
+        "label": "Days label",
+        "default": "Days"
+      },
+      {
+        "type": "text",
+        "id": "label_hours",
+        "label": "Hours label",
+        "default": "Hrs"
+      },
+      {
+        "type": "text",
+        "id": "label_minutes",
+        "label": "Minutes label",
+        "default": "Min"
+      },
+      {
+        "type": "text",
+        "id": "label_seconds",
+        "label": "Seconds label",
+        "default": "Sec"
+      }
+    ],
+    "blocks": []
+  }
+}

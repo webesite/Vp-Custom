@@ -1,0 +1,256 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "juul1_grid": {
+      "type": "juul1-collection-grid",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Best Seller Collections",
+        "heading_tag": "h2",
+        "all_label": "All Products",
+        "buy_label": "Buy",
+        "sold_out_label": "Sold out"
+      }
+    },
+    "juul1_info": {
+      "type": "juul1-info",
+      "settings": {
+        "guide_heading": "Best Seller JUUL in UAE — The Pods & Devices UAE Vapers Buy Most at Vape Pods",
+        "guide_heading_tag": "h1",
+        "guide_body": "<p>Every Juul pod flavor, every device, every accessory sitting on this page are the Best Seller JUUL in UAE by Vape Pods. Thousands of daily vapers keep buying them week after week. The pods, devices, and accessories that regular JUUL users across Dubai and the UAE come back to consistently. That is what a bestseller actually means here. Not a promoted product, not a sponsored placement. Just the JUUL products that sell the most. </p><p>For anyone new to JUUL who does not know where to start, this page answers that question without needing to read through every flavor description in the full catalog. The products here are the ones experienced daily users already buy repeatedly on after trying things out. Virginia Tobacco is on this page because tobacco vapers in the UAE tried it and never looked for something else. <a href=\"https://vappods.ae/products/juul-2-pods-crisp-menthol-18mg-in-uae\"><span style=\"text-decoration:underline\">Crisp Menthol</span></a> is here because menthol users found the cold hit exactly where they needed it and kept reordering. Polar Menthol earned its spot because the vapers who want maximum ice intensity did not find anything in the range that matched it. Ruby Menthol sits here because once someone tries that berry-menthol combination, plain menthol starts feeling like it is missing something.</p><p>Best seller JUUL in UAE products span both for <a href=\"https://vappods.ae/collections/buy-juul-pod-series-in-uae\"><span style=\"text-decoration:underline\">JUUL 1</span></a> and <a href=\"https://vappods.ae/collections/buy-juul-2-pods-in-uae\"><span style=\"text-decoration:underline\">JUUL 2</span></a> series at Vape Pods. Juul 1 pods for the original device users across multiple flavors and nicotine strengths. Juul 2 pods in the updated range for the newer system. Devices and starter kits for anyone setting up from scratch. Charging docks and accessories for existing users. The full picture of what UAE vapers actually buy most, in one collection without the noise of the full catalog around it.</p><p>Sourcing on every item here runs through verified JUUL Labs channels the same as everything else at Vape Pods. Batch codes present, security markers intact, original retail packaging on every product. The fact that these items sell in high volume does not change where they come from or how they are checked before shipping. High demand and authentic supply are not a tradeoff here. They run together on every order that leaves the warehouse.</p><p>Pricing is fair and consistent across this collection. The products UAE vapers buy most are not marked up because of their popularity. What you see is what you pay with nothing added on top. Order before 9 PM and same-day delivery covers Dubai, Abu Dhabi, Sharjah and all major cities. Every other emirate gets next-day with live tracking from dispatch to door. Cash on delivery available across the entire UAE. Order the most popular JUUL products in the UAE online right here at <a href=\"https://vappods.ae/\"><span style=\"text-decoration:underline\">Vape Pods</span></a> Or visit our JUUL shop in Dubai</p>",
+        "offer_heading": "What We Offer",
+        "offer_heading_tag": "h2",
+        "offer_items": "Most Reordered Pod Flavors: Virginia Tobacco, Crisp Menthol, Polar Menthol, Ruby Menthol and every other flavor UAE daily vapers kept coming back to. The pods that earned repeat purchases not recommendations.\n\nTop Selling JUUL Devices: The Juul 1 and Juul 2 devices UAE customers buy most. Sealed retail hardware from verified JUUL Labs supply. Same device every time, not a refurbished or grey-market unit.\n\nPopular Starter Kits: Device, charging dock, and pods together for new users who want to set up the right way without guessing. The combinations that first-time JUUL buyers in UAE purchase most.\n\nBest Selling Nicotine Strengths: The salt nicotine options UAE vapers choose most across Juul 1 and Juul 2. 18mg and 30mg options covering the full range from lighter daily users to heavy ex-smokers.\n\nVerified Authentic Stock: Every product on this page is sourced through authorized JUUL Labs supply. Batch-coded, security-marked and verified before any order ships. High volume does not change the sourcing standard here.\n\nFast Delivery Across UAE: Same-day delivery in Dubai, Abu Dhabi, Sharjah and all big cities for orders placed before 9 PM. Next-day to every remaining emirate with live tracking. Cash on delivery accepted UAE-wide.",
+        "offer_subheading": "Elevate Vaping",
+        "offer_subtext": "The products UAE vapers buy most. Genuine stock. Fast Delivery"
+      }
+    },
+    "juul1_authenticity": {
+      "type": "juul1-authenticity",
+      "blocks": {
+        "check_1": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Check the Packaging",
+            "text": "Genuine JUUL products use clean, high-quality printing with proper details and no spelling errors. Blurred text or miss print is a warning sign."
+          }
+        },
+        "check_2": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Verify serial Code",
+            "text": "Check the serial number on the box. A genuine code confirms the product’s origin. A missing or dead one does not."
+          }
+        },
+        "check_3": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Inspect Build Quality",
+            "text": "A real JUUL device feels solid in the hand, clicks pods in cleanly. Low material quality and poor finished loose parts point to a fake."
+          }
+        },
+        "check_4": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Buy from Trusted Sellers",
+            "text": "Purchase only from recognized retailers. We take responsibility for every unit we sell."
+          }
+        }
+      },
+      "block_order": [
+        "check_1",
+        "check_2",
+        "check_3",
+        "check_4"
+      ],
+      "settings": {
+        "protected_heading": "Stay Protected",
+        "protected_text": "Your safety comes first. Every device and pod we sell is sourced from authorized channels. Fake clones cut corners on materials and can carry severe health risks. Buy JUUL 1 products from us, authenticity is guaranteed. Your payment is safe by our secure payment getaways. We always verify age before any order ships.",
+        "identify_heading": "How to Identify Genuine Vapes"
+      }
+    },
+    "juul1_reviews": {
+      "type": "collection-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author": "Ahmed R.",
+            "rating": 5,
+            "date": "2 days ago",
+            "comment": "Switched to the smart device and the difference is night and day. The Ruby Sunset flavor is my absolute favorite. Fast delivery in Dubai too!",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author": "Sarah K.",
+            "rating": 5,
+            "date": "1 week ago",
+            "comment": "100% genuine products. I've bought from other places before and got fakes, but this store always delivers authentic pods with great packaging.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author": "Omar M.",
+            "rating": 5,
+            "date": "3 weeks ago",
+            "comment": "The smart app integration is actually super useful for tracking my usage. The battery lasts all day easily. Highly recommended starter kit.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "author": "Fatima H.",
+            "rating": 5,
+            "date": "1 month ago",
+            "comment": "Best disposable alternative. The pods don't leak and it's super easy to change flavors. Customer service is also fantastic.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "author": "Tariq B.",
+            "rating": 5,
+            "date": "1 month ago",
+            "comment": "Device is sleek and charges in no time. The Polar Mint flavor gives a great hit. Very satisfied with my purchase here.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "eyebrow": "100% Genuine Customer Feedback",
+        "heading": "What Our Community Says",
+        "score": "4.6",
+        "score_note": "Based on 450+ verified deliveries in Dubai & Abu Dhabi.",
+        "score_label": "Verified Average Score",
+        "all_label": "All Reviews",
+        "five_star_label": "5 Stars",
+        "four_star_label": "4 Stars",
+        "highlights_label": "Service Highlights",
+        "highlight_1": "⚡ 3-Hour Dubai Delivery",
+        "highlight_2": "📦 100% Sealed Genuine",
+        "highlight_3": "⭐ Rated 4.9 by users"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How did these products end up on the bestsellers page?",
+            "answer": "<p>The pods, devices and accessories on this page are the ones UAE customers at Vape Pods ordered most. They are reordered consistently over time. No product is on this page because of a promotion or paid placement. Every item here daily vapers across Dubai and the UAE who kept coming back to the same product regularly.</p>"
+          },
+          "blocks": {}
+        },
+        "q2": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Which JUUL flavor do most UAE vapers go back to?",
+            "answer": "<p>JUUL Virginia Tobacco sits at the top of the repeat purchase list at Vape Pods. It is the flavor that tobacco vapers try first and rarely move away from because the warm leaf character and cigarette-like draw does what they are looking for. Among menthol options Crisp Menthol leads on volume with Polar Menthol close behind for vapers who want the most intense cold hit available. Ruby Menthol has a strong and loyal buyer base among vapers who want the menthol experience with more depth and character underneath it.</p>"
+          },
+          "blocks": {}
+        },
+        "q3": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Will bestselling products always be in stock?",
+            "answer": "<p>High-demand products are kept in consistent stock at Vape Pods. Most bestsellers on this page are available reliably without stock gaps. That said, unusually high order volume can occasionally push a popular item low before a restock arrives. If a product shows as available it is ready to ship today</p>"
+          },
+          "blocks": {}
+        },
+        "q4": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Are bestsellers priced higher because of their popularity?",
+            "answer": "<p>No. Pricing across this collection is the same as the standard catalog. Popular products at Vape Pods are not marked up because of demand. The most bought JUUL pods and devices in the UAE are priced at fair market rates with no hidden charges attached. What is shown on the listing is what you pay. </p>"
+          },
+          "blocks": {}
+        },
+        "q5": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Do bestseller page cover both Juul 1 and Juul 2 products?",
+            "answer": "<p>Yes. This collection includes top-selling products from both JUUL series. Juul 1 pods, Juul 2 pods, devices from both ranges, and accessories that work across the board. Every listing clearly states which system the product belongs to. If you are unsure, the product listing or the Vape Pods team can clarify before you place an order.</p>"
+          },
+          "blocks": {}
+        },
+        "q6": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Is same-day delivery available for bestseller orders across UAE?",
+            "answer": "<p>Yes. Place your order before 9 PM and same-day delivery covers Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain. Every remaining delivery area in the UAE receives next-day delivery with full live tracking from the moment the order ships through to arrival at the door. Cash on delivery is accepted across every UAE delivery zone without a minimum order requirement.</p>"
+          },
+          "blocks": {}
+        },
+        "q7": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How can I check that the bestselling product I receive is genuine?",
+            "answer": "<p>Check the packaging when your order arrives. Every JUUL product at Vape Pods comes in original sealed JUUL Labs retail packaging with intact batch codes and security markers on every box. The sourcing for every bestseller on this page runs through verified authorized JUUL Labs channels from start to finish. No grey-market product enters our inventory at any stage. High sales volume does not create shortcuts in our verification or sourcing process at any point.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "eyebrow": "Got Questions?",
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "floating_socials": {
+      "type": "floating-socials",
+      "settings": {
+        "label": "Live chat",
+        "whatsapp_label": "WhatsApp",
+        "whatsapp_url": "https://wa.me/971581499880",
+        "messenger_label": "Messenger",
+        "messenger_url": "https://m.me/juuluae",
+        "phone_label": "Call Us",
+        "phone_number": "+971581499880"
+      }
+    }
+  },
+  "order": [
+    "juul1_grid",
+    "juul1_info",
+    "juul1_authenticity",
+    "juul1_reviews",
+    "faq",
+    "floating_socials"
+  ]
+}

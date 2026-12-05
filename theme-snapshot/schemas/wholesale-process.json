@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "brand_color": "#10b981",
+    "heading": "Simple Onboarding Process",
+    "intro": "We have simplified onboarding so you can start placing bulk wholesale orders in under 24 hours. Our operations team is always on standby to fast-track setups.",
+    "help_title": "Need Assistance?",
+    "help_text": "Reach out directly to our live B2B support desk at procurement@vapepods.ae for priority inquiries."
+  },
+  "blocks": {
+    "step": {
+      "number": "01",
+      "title": "Submit Application",
+      "text": "Complete the online wholesale application form, providing your commercial license or registration."
+    }
+  },
+  "schema": {
+    "name": "Wholesale process",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Accent color",
+        "default": "#10b981"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Simple Onboarding Process"
+      },
+      {
+        "type": "textarea",
+        "id": "intro",
+        "label": "Intro text",
+        "default": "We have simplified onboarding so you can start placing bulk wholesale orders in under 24 hours. Our operations team is always on standby to fast-track setups."
+      },
+      {
+        "type": "header",
+        "content": "Help box"
+      },
+      {
+        "type": "text",
+        "id": "help_title",
+        "label": "Title",
+        "default": "Need Assistance?"
+      },
+      {
+        "type": "textarea",
+        "id": "help_text",
+        "label": "Text",
+        "default": "Reach out directly to our live B2B support desk at procurement@vapepods.ae for priority inquiries."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "step",
+        "name": "Step",
+        "settings": [
+          {
+            "type": "text",
+            "id": "number",
+            "label": "Number",
+            "default": "01"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Submit Application"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text",
+            "default": "Complete the online wholesale application form, providing your commercial license or registration."
+          }
+        ]
+      }
+    ]
+  }
+}

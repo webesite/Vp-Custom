@@ -1,0 +1,114 @@
+{
+  "settings": {
+    "breadcrumb_collection": "JUUL 1",
+    "product_title_heading_tag": "h2",
+    "default_badge": "Verified Original Product",
+    "brand_line": "Brand: Juul 1",
+    "shipping_bullets": "Free delivery on orders above 300 DHS\nCash, card & payment link on delivery\nSame day delivery in Dubai, Sharjah & Ajman before 9 PM\nExpress delivery in Dubai\nStandard delivery within 2-4 hours\nNext day delivery to other Emirates",
+    "addons_heading": "Upgrade Your Experience",
+    "addons_subheading": "Compatible Add-ons",
+    "add_label": "ADD TO CART",
+    "buy_now_label": "BUY IT NOW"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 1 product main",
+    "settings": [
+      {
+        "type": "text",
+        "id": "breadcrumb_collection",
+        "label": "Breadcrumb collection label",
+        "default": "JUUL 1"
+      },
+      {
+        "type": "select",
+        "id": "product_title_heading_tag",
+        "label": "Product Title Heading Tag (HTML)",
+        "options": [
+          {
+            "value": "h2",
+            "label": "H2 (Default)"
+          },
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "p",
+            "label": "Paragraph (p)"
+          }
+        ],
+        "default": "h2"
+      },
+      {
+        "type": "text",
+        "id": "default_badge",
+        "label": "Default badge (no product tag)",
+        "default": "Verified Original Product"
+      },
+      {
+        "type": "text",
+        "id": "brand_line",
+        "label": "Brand line",
+        "default": "Brand: Juul 1"
+      },
+      {
+        "type": "textarea",
+        "id": "short_description",
+        "label": "Short description",
+        "info": "Used when the product has no custom.product_short_description metafield. Leave empty to show the truncated product description."
+      },
+      {
+        "type": "textarea",
+        "id": "shipping_bullets",
+        "label": "Shipping highlights (one per line)",
+        "default": "Free delivery on orders above 300 DHS\nCash, card & payment link on delivery\nSame day delivery in Dubai, Sharjah & Ajman before 9 PM\nExpress delivery in Dubai\nStandard delivery within 2-4 hours\nNext day delivery to other Emirates"
+      },
+      {
+        "type": "header",
+        "content": "Add-ons"
+      },
+      {
+        "type": "paragraph",
+        "content": "Add-on products pull from the product's `custom.addons` metafield (list of product references, max 3 shown)."
+      },
+      {
+        "type": "text",
+        "id": "addons_heading",
+        "label": "Add-ons heading",
+        "default": "Upgrade Your Experience"
+      },
+      {
+        "type": "text",
+        "id": "addons_subheading",
+        "label": "Add-ons subheading",
+        "default": "Compatible Add-ons"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "text",
+        "id": "add_label",
+        "label": "Add to cart label",
+        "default": "ADD TO CART"
+      },
+      {
+        "type": "text",
+        "id": "buy_now_label",
+        "label": "Buy now label",
+        "default": "BUY IT NOW"
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sitemap": {
+      "type": "html-sitemap",
+      "settings": {
+        "eyebrow": "SEO & Site Structure",
+        "heading": "HTML Sitemap",
+        "heading_tag": "h1",
+        "subtitle": "Explore our full website structure including store pages, product collections, guides, and policies."
+      }
+    }
+  },
+  "order": [
+    "sitemap"
+  ]
+}

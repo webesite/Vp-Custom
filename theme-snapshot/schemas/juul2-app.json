@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "heading": "Connect with the App",
+    "subtitle": "Pair your smart device with our mobile app via Bluetooth to unlock powerful insights. Monitor your usage, find lost devices, and stay fully in control.",
+    "features": "Detailed Usage Stats\nNicotine Intake Tracker\nLive Puff Count Graph\nFind My Device (Bluetooth)\nBattery Level Monitoring\nAuto-Lock Device Security\nOver-The-Air Updates",
+    "app_stats_label": "Usage Stats",
+    "app_user_name": "Sarah"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 2 app experience",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Connect with the App"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Pair your smart device with our mobile app via Bluetooth to unlock powerful insights. Monitor your usage, find lost devices, and stay fully in control."
+      },
+      {
+        "type": "textarea",
+        "id": "features",
+        "label": "Features (one per line)",
+        "default": "Detailed Usage Stats\nNicotine Intake Tracker\nLive Puff Count Graph\nFind My Device (Bluetooth)\nBattery Level Monitoring\nAuto-Lock Device Security\nOver-The-Air Updates"
+      },
+      {
+        "type": "text",
+        "id": "app_stats_label",
+        "label": "Phone mockup: stats pill",
+        "default": "Usage Stats"
+      },
+      {
+        "type": "text",
+        "id": "app_user_name",
+        "label": "Phone mockup: user name",
+        "default": "Sarah"
+      }
+    ],
+    "blocks": []
+  }
+}

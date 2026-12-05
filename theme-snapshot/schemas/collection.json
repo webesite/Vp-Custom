@@ -1,0 +1,221 @@
+{
+  "settings": {
+    "eyebrow": "Full Vape Catalog",
+    "heading": "Shop All Products",
+    "heading_tag": "h1",
+    "description": "Explore our complete selection of authentic JUUL 1 & JUUL 2 devices, starter kits, pods, and premium accessories.",
+    "show_sticker": true,
+    "sticker_top": "100%",
+    "sticker_bottom": "Genuine",
+    "search_placeholder": "Search flavors, kits, pods...",
+    "generation_label": "Generation",
+    "all_generations_label": "All Generations",
+    "juul1_label": "JUUL 1 Series",
+    "juul2_label": "JUUL 2 Series",
+    "all_products_label": "All Products",
+    "showing_label": "Showing",
+    "product_label": "product",
+    "products_label": "products",
+    "products_per_page": 24,
+    "juul1_tag": "JUUL 1",
+    "juul2_tag": "JUUL 2",
+    "buy_label": "Buy",
+    "sold_out_label": "Sold out",
+    "empty_heading": "No products found",
+    "empty_text": "Try resetting your filters to see all products.",
+    "reset_label": "Reset Filters",
+    "browse_all_label": "Browse all products"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.collection",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Full Vape Catalog"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "info": "Leave blank to use the collection title.",
+        "default": "Shop All Products"
+      },
+      {
+        "type": "select",
+        "id": "heading_tag",
+        "label": "Heading Tag",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          }
+        ],
+        "default": "h1"
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "info": "Leave blank to use the collection description.",
+        "default": "Explore our complete selection of authentic JUUL 1 & JUUL 2 devices, starter kits, pods, and premium accessories."
+      },
+      {
+        "type": "header",
+        "content": "Sticker badge"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sticker",
+        "label": "Show floating sticker",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sticker_top",
+        "label": "Sticker top line",
+        "default": "100%"
+      },
+      {
+        "type": "text",
+        "id": "sticker_bottom",
+        "label": "Sticker bottom line",
+        "default": "Genuine"
+      },
+      {
+        "type": "header",
+        "content": "Filters"
+      },
+      {
+        "type": "text",
+        "id": "search_placeholder",
+        "label": "Search placeholder",
+        "default": "Search flavors, kits, pods..."
+      },
+      {
+        "type": "text",
+        "id": "generation_label",
+        "label": "Generation label",
+        "default": "Generation"
+      },
+      {
+        "type": "text",
+        "id": "all_generations_label",
+        "label": "All generations label",
+        "default": "All Generations"
+      },
+      {
+        "type": "text",
+        "id": "juul1_label",
+        "label": "JUUL 1 filter label",
+        "default": "JUUL 1 Series"
+      },
+      {
+        "type": "text",
+        "id": "juul2_label",
+        "label": "JUUL 2 filter label",
+        "default": "JUUL 2 Series"
+      },
+      {
+        "type": "text",
+        "id": "all_products_label",
+        "label": "All products label",
+        "default": "All Products"
+      },
+      {
+        "type": "text",
+        "id": "showing_label",
+        "label": "Showing label",
+        "default": "Showing"
+      },
+      {
+        "type": "text",
+        "id": "product_label",
+        "label": "Product (singular)",
+        "default": "product"
+      },
+      {
+        "type": "text",
+        "id": "products_label",
+        "label": "Products (plural)",
+        "default": "products"
+      },
+      {
+        "type": "header",
+        "content": "Grid"
+      },
+      {
+        "type": "range",
+        "id": "products_per_page",
+        "label": "Products per page",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "default": 24
+      },
+      {
+        "type": "text",
+        "id": "juul1_tag",
+        "label": "JUUL 1 card tag",
+        "default": "JUUL 1"
+      },
+      {
+        "type": "text",
+        "id": "juul2_tag",
+        "label": "JUUL 2 card tag",
+        "default": "JUUL 2"
+      },
+      {
+        "type": "text",
+        "id": "buy_label",
+        "label": "Buy button label",
+        "default": "Buy"
+      },
+      {
+        "type": "text",
+        "id": "sold_out_label",
+        "label": "Sold out label",
+        "default": "Sold out"
+      },
+      {
+        "type": "header",
+        "content": "Empty state"
+      },
+      {
+        "type": "text",
+        "id": "empty_heading",
+        "label": "Empty heading",
+        "default": "No products found"
+      },
+      {
+        "type": "textarea",
+        "id": "empty_text",
+        "label": "Empty text",
+        "default": "Try resetting your filters to see all products."
+      },
+      {
+        "type": "text",
+        "id": "reset_label",
+        "label": "Reset button label",
+        "default": "Reset Filters"
+      },
+      {
+        "type": "text",
+        "id": "browse_all_label",
+        "label": "Browse all label",
+        "default": "Browse all products"
+      }
+    ],
+    "blocks": []
+  }
+}

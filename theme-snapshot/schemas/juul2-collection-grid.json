@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "eyebrow": "Curated Catalog",
+    "heading": "Premium Collections",
+    "heading_tag": "h1",
+    "all_label": "All Products",
+    "buy_label": "Buy",
+    "sold_out_label": "Sold out"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 2 product grid",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Curated Catalog"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading (blank = collection title)",
+        "default": "Premium Collections"
+      },
+      {
+        "type": "select",
+        "id": "heading_tag",
+        "label": "Heading Tag",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          }
+        ],
+        "default": "h1"
+      },
+      {
+        "type": "text",
+        "id": "all_label",
+        "label": "All products tab label",
+        "default": "All Products"
+      },
+      {
+        "type": "text",
+        "id": "buy_label",
+        "label": "Buy button label",
+        "default": "Buy"
+      },
+      {
+        "type": "text",
+        "id": "sold_out_label",
+        "label": "Sold out label",
+        "default": "Sold out"
+      },
+      {
+        "type": "paragraph",
+        "content": "When the collection is empty, the section renders the 12-item demo catalog from the live site so the page previews fully."
+      }
+    ],
+    "blocks": []
+  }
+}

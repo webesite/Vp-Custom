@@ -1,0 +1,25 @@
+{
+  "settings": {
+    "eyebrow": "100% Genuine Customer Feedback",
+    "heading": "What Our Community Says"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 1 product reviews",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "100% Genuine Customer Feedback"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "What Our Community Says"
+      }
+    ],
+    "blocks": []
+  }
+}

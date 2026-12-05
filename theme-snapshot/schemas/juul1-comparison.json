@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "heading": "4. Side-by-Side Comparison",
+    "feature_label": "Feature",
+    "col_1_title": "JUUL 1 Classic",
+    "col_2_title": "Original Series"
+  },
+  "blocks": {
+    "row": {
+      "feature": "Battery Capacity",
+      "value_1": "Standard (200mAh)",
+      "value_2": "Enhanced (250mAh+)"
+    }
+  },
+  "schema": {
+    "name": "JUUL 1 comparison",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "4. Side-by-Side Comparison"
+      },
+      {
+        "type": "text",
+        "id": "feature_label",
+        "label": "Feature column label",
+        "default": "Feature"
+      },
+      {
+        "type": "text",
+        "id": "col_1_title",
+        "label": "Column 1 title",
+        "default": "JUUL 1 Classic"
+      },
+      {
+        "type": "text",
+        "id": "col_2_title",
+        "label": "Column 2 title",
+        "default": "Original Series"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "row",
+        "name": "Comparison row",
+        "settings": [
+          {
+            "type": "text",
+            "id": "feature",
+            "label": "Feature",
+            "default": "Battery Capacity"
+          },
+          {
+            "type": "text",
+            "id": "value_1",
+            "label": "Column 1 value",
+            "default": "Standard (200mAh)"
+          },
+          {
+            "type": "text",
+            "id": "value_2",
+            "label": "Column 2 value",
+            "default": "Enhanced (250mAh+)"
+          }
+        ]
+      }
+    ]
+  }
+}

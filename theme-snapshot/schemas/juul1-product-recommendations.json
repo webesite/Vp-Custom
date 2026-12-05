@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "heading": "You May Also Like",
+    "enable_collection_fallback": true,
+    "empty_text": "Add products to the custom.product_recommendations metafield to show related products here.",
+    "buy_label": "Buy",
+    "sold_out_label": "Sold out"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 1 you may also like",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "You May Also Like"
+      },
+      {
+        "type": "paragraph",
+        "content": "Products are pulled from the product metafield custom.product_recommendations (type: list of product references)."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_collection_fallback",
+        "label": "Fall back to collection products",
+        "info": "Shows products from the product's first collection when the metafield is empty.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "empty_text",
+        "label": "Empty message",
+        "default": "Add products to the custom.product_recommendations metafield to show related products here."
+      },
+      {
+        "type": "text",
+        "id": "buy_label",
+        "label": "Buy button label",
+        "default": "Buy"
+      },
+      {
+        "type": "text",
+        "id": "sold_out_label",
+        "label": "Sold out label",
+        "default": "Sold out"
+      }
+    ],
+    "blocks": []
+  }
+}

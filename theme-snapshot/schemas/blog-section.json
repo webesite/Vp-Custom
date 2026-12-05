@@ -1,0 +1,276 @@
+{
+  "settings": {
+    "eyebrow": "Latest Journal",
+    "heading": "Vape Culture & News",
+    "subheading": "Stay updated with the latest industry news, maintenance guides, and expert tips for an elevated vaping experience.",
+    "view_all_label": "View All Articles",
+    "auto_articles": false,
+    "articles_per_load": 6,
+    "post_1_category": "Technology",
+    "post_1_date": "Oct 12, 2023",
+    "post_1_read": "5 min read",
+    "post_1_title": "The Evolution of Vaping: From Clunky Mods to Sleek Pods",
+    "post_1_excerpt": "Explore how vape technology has drastically improved over the last decade, culminating in minimal, sophisticated devices.",
+    "post_1_image_url": "https://images.unsplash.com/photo-1536329583941-14287ec6fc4e?q=80&w=800&auto=format&fit=crop",
+    "post_2_category": "Guides",
+    "post_2_date": "Oct 08, 2023",
+    "post_2_read": "4 min read",
+    "post_2_title": "How to Choose the Right Nicotine Strength for Your Pod",
+    "post_2_excerpt": "Finding the perfect nicotine level is crucial for a satisfying experience. Here is our comprehensive guide to selecting the right pod.",
+    "post_2_image_url": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?q=80&w=800&auto=format&fit=crop",
+    "post_3_category": "Tips & Tricks",
+    "post_3_date": "Sep 28, 2023",
+    "post_3_read": "3 min read",
+    "post_3_title": "Caring for Your Device: Battery Maintenance Tips",
+    "post_3_excerpt": "Maximize the lifespan of your vape battery with these daily maintenance and charging best practices.",
+    "post_3_image_url": "https://images.unsplash.com/photo-1620052566052-8176882250da?q=80&w=800&auto=format&fit=crop"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Blog / journal",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Latest Journal"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Vape Culture & News"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Stay updated with the latest industry news, maintenance guides, and expert tips for an elevated vaping experience."
+      },
+      {
+        "type": "text",
+        "id": "view_all_label",
+        "label": "View all label",
+        "default": "View All Articles"
+      },
+      {
+        "type": "url",
+        "id": "blog_url",
+        "label": "View all link (blog)"
+      },
+      {
+        "type": "header",
+        "content": "Articles"
+      },
+      {
+        "type": "checkbox",
+        "id": "auto_articles",
+        "label": "Auto-load all articles",
+        "default": false,
+        "info": "Shows every article from the selected blog in a slider, newest first. More articles lazy-load as visitors scroll. Turn off to pick or write the posts yourself."
+      },
+      {
+        "type": "blog",
+        "id": "auto_blog",
+        "label": "Blog",
+        "info": "Used when auto-load is on. Leave empty to use the store's first blog."
+      },
+      {
+        "type": "range",
+        "id": "articles_per_load",
+        "label": "Articles per load",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "default": 6,
+        "info": "Articles shown initially and fetched each time the slider nears the end.",
+        "visible_if": "{{ section.settings.auto_articles }}"
+      },
+      {
+        "type": "article_list",
+        "id": "article_list",
+        "label": "Articles",
+        "limit": 12,
+        "info": "Used when auto-load is off. Select up to 12 articles, or leave empty to use the manual posts below."
+      },
+      {
+        "type": "header",
+        "content": "Post 1 (fallback)",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "post_1_image",
+        "label": "Image",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "url",
+        "id": "post_1_link",
+        "label": "Link",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_1_category",
+        "label": "Category",
+        "default": "Technology",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_1_date",
+        "label": "Date",
+        "default": "Oct 12, 2023",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_1_read",
+        "label": "Read time",
+        "default": "5 min read",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_1_title",
+        "label": "Title",
+        "default": "The Evolution of Vaping: From Clunky Mods to Sleek Pods",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "textarea",
+        "id": "post_1_excerpt",
+        "label": "Excerpt",
+        "default": "Explore how vape technology has drastically improved over the last decade, culminating in minimal, sophisticated devices.",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_1_image_url",
+        "label": "Fallback image URL",
+        "default": "https://images.unsplash.com/photo-1536329583941-14287ec6fc4e?q=80&w=800&auto=format&fit=crop",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "header",
+        "content": "Post 2",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "post_2_image",
+        "label": "Image",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "url",
+        "id": "post_2_link",
+        "label": "Link",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_2_category",
+        "label": "Category",
+        "default": "Guides",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_2_date",
+        "label": "Date",
+        "default": "Oct 08, 2023",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_2_read",
+        "label": "Read time",
+        "default": "4 min read",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_2_title",
+        "label": "Title",
+        "default": "How to Choose the Right Nicotine Strength for Your Pod",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "textarea",
+        "id": "post_2_excerpt",
+        "label": "Excerpt",
+        "default": "Finding the perfect nicotine level is crucial for a satisfying experience. Here is our comprehensive guide to selecting the right pod.",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_2_image_url",
+        "label": "Fallback image URL",
+        "default": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?q=80&w=800&auto=format&fit=crop",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "header",
+        "content": "Post 3",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "post_3_image",
+        "label": "Image",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "url",
+        "id": "post_3_link",
+        "label": "Link",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_3_category",
+        "label": "Category",
+        "default": "Tips & Tricks",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_3_date",
+        "label": "Date",
+        "default": "Sep 28, 2023",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_3_read",
+        "label": "Read time",
+        "default": "3 min read",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_3_title",
+        "label": "Title",
+        "default": "Caring for Your Device: Battery Maintenance Tips",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "textarea",
+        "id": "post_3_excerpt",
+        "label": "Excerpt",
+        "default": "Maximize the lifespan of your vape battery with these daily maintenance and charging best practices.",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      },
+      {
+        "type": "text",
+        "id": "post_3_image_url",
+        "label": "Fallback image URL",
+        "default": "https://images.unsplash.com/photo-1620052566052-8176882250da?q=80&w=800&auto=format&fit=crop",
+        "visible_if": "{{ section.settings.auto_articles == false }}"
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "settings": {
+    "canvas_label": "Interactive Lab",
+    "eyebrow": "Chassis Customizer",
+    "heading": "JUUL 3D Interactive Lab",
+    "subheading": "Configure, spin, and dissect the architectural chassis of your JUUL. Click and drag the device directly to analyze micro-components in high fidelity.",
+    "color_label": "Select LED Aroma Signature",
+    "spec_1_title": "Intelligent LED Indicator",
+    "spec_1_desc": "Precision green/amber LED pulses dynamically to reflect battery life and drawing state in real-time.",
+    "spec_2_title": "Ultra-Thin Side Profile",
+    "spec_2_desc": "Engineered at just 7.2mm thin, the solid-core chassis fits perfectly in hand with lightweight pocketability.",
+    "spec_3_title": "Magnetic Charging Pins",
+    "spec_3_desc": "Four custom gold-plated connector nodes on the base snap magnetically to the USB charger dock.",
+    "spec_4_title": "Microprocessor Chamber",
+    "spec_4_desc": "Double-walled anodized containment safeguards the heating coil and prevents vapor leaks."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "360 viewer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "canvas_label",
+        "label": "Canvas label",
+        "default": "Interactive Lab"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Chassis Customizer"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "JUUL 3D Interactive Lab"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Configure, spin, and dissect the architectural chassis of your JUUL. Click and drag the device directly to analyze micro-components in high fidelity."
+      },
+      {
+        "type": "text",
+        "id": "color_label",
+        "label": "Color picker label",
+        "default": "Select LED Aroma Signature"
+      },
+      {
+        "type": "header",
+        "content": "Spec — front (0°)"
+      },
+      {
+        "type": "text",
+        "id": "spec_1_title",
+        "label": "Title",
+        "default": "Intelligent LED Indicator"
+      },
+      {
+        "type": "textarea",
+        "id": "spec_1_desc",
+        "label": "Description",
+        "default": "Precision green/amber LED pulses dynamically to reflect battery life and drawing state in real-time."
+      },
+      {
+        "type": "header",
+        "content": "Spec — side (90°)"
+      },
+      {
+        "type": "text",
+        "id": "spec_2_title",
+        "label": "Title",
+        "default": "Ultra-Thin Side Profile"
+      },
+      {
+        "type": "textarea",
+        "id": "spec_2_desc",
+        "label": "Description",
+        "default": "Engineered at just 7.2mm thin, the solid-core chassis fits perfectly in hand with lightweight pocketability."
+      },
+      {
+        "type": "header",
+        "content": "Spec — back (180°)"
+      },
+      {
+        "type": "text",
+        "id": "spec_3_title",
+        "label": "Title",
+        "default": "Magnetic Charging Pins"
+      },
+      {
+        "type": "textarea",
+        "id": "spec_3_desc",
+        "label": "Description",
+        "default": "Four custom gold-plated connector nodes on the base snap magnetically to the USB charger dock."
+      },
+      {
+        "type": "header",
+        "content": "Spec — side (270°)"
+      },
+      {
+        "type": "text",
+        "id": "spec_4_title",
+        "label": "Title",
+        "default": "Microprocessor Chamber"
+      },
+      {
+        "type": "textarea",
+        "id": "spec_4_desc",
+        "label": "Description",
+        "default": "Double-walled anodized containment safeguards the heating coil and prevents vapor leaks."
+      }
+    ],
+    "blocks": []
+  }
+}

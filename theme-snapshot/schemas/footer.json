@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "brand_blurb": "<p>Shop premium engineered nicotine inhalation systems. Strictly delivering certified authentic hardware and vapor blend collections across the UAE.</p>",
+    "quick_links_heading": "Quick Links",
+    "collections_heading": "Collections",
+    "contact_heading": "Contact & Location",
+    "address": "Suite 807, Floor 8, Sheikh Zayed Road, Downtown Dubai, UAE.",
+    "phone_1": "+971 4 123 4567",
+    "phone_2": "+971 50 987 6543",
+    "map_heading": "Location Map",
+    "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.17865234193!2d55.2721877!3d25.197197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1c7e2!2sSheikh%20Zayed%20Rd%20-%20Dubai!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae",
+    "newsletter_placeholder": "Newsletter Email",
+    "warning_label": "Government Warning",
+    "warning_text": "<p>This product contains <strong>nicotine.</strong> Nicotine is an addictive chemical. Underage sales are strictly prohibited. Verified adult smokers only. <strong>Age 21+</strong> strictly verified at delivery.</p>",
+    "copyright_text": "Vape Pods UAE. All rights reserved.",
+    "credit_text": "Webestone",
+    "facebook_url": "https://facebook.com/juuluae",
+    "instagram_url": "https://instagram.com/juuluae",
+    "whatsapp_url": "https://wa.me/971581499880",
+    "tiktok_url": "https://tiktok.com/@juuluae"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Logo"
+      },
+      {
+        "type": "paragraph",
+        "content": "Upload the logo image and set its size in Theme settings → Logo. It is shared with the header."
+      },
+      {
+        "type": "richtext",
+        "id": "brand_blurb",
+        "label": "Brand description",
+        "default": "<p>Shop premium engineered nicotine inhalation systems. Strictly delivering certified authentic hardware and vapor blend collections across the UAE.</p>"
+      },
+      {
+        "type": "header",
+        "content": "Menus"
+      },
+      {
+        "type": "text",
+        "id": "quick_links_heading",
+        "label": "Quick links heading",
+        "default": "Quick Links"
+      },
+      {
+        "type": "link_list",
+        "id": "quick_links_menu",
+        "label": "Quick links menu",
+        "info": "Leave empty to show the built-in links."
+      },
+      {
+        "type": "text",
+        "id": "collections_heading",
+        "label": "Collections heading",
+        "default": "Collections"
+      },
+      {
+        "type": "link_list",
+        "id": "collections_menu",
+        "label": "Collections menu",
+        "info": "Leave empty to show the built-in links."
+      },
+      {
+        "type": "header",
+        "content": "Contact"
+      },
+      {
+        "type": "text",
+        "id": "contact_heading",
+        "label": "Contact heading",
+        "default": "Contact & Location"
+      },
+      {
+        "type": "text",
+        "id": "address",
+        "label": "Address",
+        "default": "Suite 807, Floor 8, Sheikh Zayed Road, Downtown Dubai, UAE."
+      },
+      {
+        "type": "text",
+        "id": "phone_1",
+        "label": "Phone number 1",
+        "default": "+971 4 123 4567"
+      },
+      {
+        "type": "text",
+        "id": "phone_2",
+        "label": "Phone number 2",
+        "default": "+971 50 987 6543"
+      },
+      {
+        "type": "header",
+        "content": "Map"
+      },
+      {
+        "type": "text",
+        "id": "map_heading",
+        "label": "Map heading",
+        "default": "Location Map"
+      },
+      {
+        "type": "url",
+        "id": "map_link_url",
+        "label": "Map link",
+        "info": "Opens when the map is clicked. Leave empty for the default Google Maps link."
+      },
+      {
+        "type": "textarea",
+        "id": "map_embed_url",
+        "label": "Map embed URL",
+        "info": "Google Maps → Share → Embed a map → copy the URL from the src attribute.",
+        "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.17865234193!2d55.2721877!3d25.197197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43348a67e24b%3A0xff45e502e1c7e2!2sSheikh%20Zayed%20Rd%20-%20Dubai!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae"
+      },
+      {
+        "type": "header",
+        "content": "Newsletter"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_placeholder",
+        "label": "Email placeholder",
+        "default": "Newsletter Email"
+      },
+      {
+        "type": "header",
+        "content": "Legal"
+      },
+      {
+        "type": "text",
+        "id": "warning_label",
+        "label": "Legal warning label",
+        "default": "Government Warning"
+      },
+      {
+        "type": "richtext",
+        "id": "warning_text",
+        "label": "Legal warning text",
+        "default": "<p>This product contains <strong>nicotine.</strong> Nicotine is an addictive chemical. Underage sales are strictly prohibited. Verified adult smokers only. <strong>Age 21+</strong> strictly verified at delivery.</p>"
+      },
+      {
+        "type": "header",
+        "content": "Bottom bar"
+      },
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "Copyright text",
+        "default": "Vape Pods UAE. All rights reserved."
+      },
+      {
+        "type": "url",
+        "id": "terms_url",
+        "label": "Terms link"
+      },
+      {
+        "type": "url",
+        "id": "privacy_url",
+        "label": "Privacy link"
+      },
+      {
+        "type": "text",
+        "id": "credit_text",
+        "label": "Credit name",
+        "default": "Webestone"
+      },
+      {
+        "type": "header",
+        "content": "Social links"
+      },
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook URL",
+        "default": "https://facebook.com/juuluae"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram URL",
+        "default": "https://instagram.com/juuluae"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_url",
+        "label": "WhatsApp URL",
+        "default": "https://wa.me/971581499880"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_url",
+        "label": "TikTok URL",
+        "default": "https://tiktok.com/@juuluae"
+      }
+    ],
+    "blocks": []
+  }
+}

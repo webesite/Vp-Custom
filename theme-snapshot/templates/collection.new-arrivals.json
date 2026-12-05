@@ -1,0 +1,247 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "juul1_grid": {
+      "type": "juul1-collection-grid",
+      "settings": {
+        "eyebrow": "",
+        "heading": "New Arrival Collections",
+        "heading_tag": "h2",
+        "all_label": "All Products",
+        "buy_label": "Buy",
+        "sold_out_label": "Sold out"
+      }
+    },
+    "juul1_info": {
+      "type": "juul1-info",
+      "settings": {
+        "guide_heading": "JUUL New Arrivals in UAE — New JUUL Pods, Devices & Bundle Deals",
+        "guide_heading_tag": "h1",
+        "guide_body": "<p>When something new enters the JUUL range at Vape Pods, it shows up here first. All new JUUL products are in a single page. If something new comes into the JUUL range, a fresh pod flavor, a new device variant or any new accessories all are in one place. No need to search through the full catalog. Not missing a new flavor because you did not know it existed. Everything JUUL New Arrivals in UAE lands here in one place. Vape Pods is an authorized JUUL Dubai seller. We stock all the latest Juul pods, devices and accessories in Dubai. Order JUUL online in the UAE or Visit our Dubai shop. </p><p>NEW ARRIVALS here means exactly that. Not old stock relabeled, not a product that has been sitting in the warehouse for months. When a pod flavor enters the Juul 1 or Juul 2 range for the first time, it appears here. When a device variant comes into stock that was not previously available at Vape Pods, it lands on this page. When a nicotine strength option gets added to an existing flavor line, this is where it shows up first before moving into the main collection permanently.</p><p>The JUUL range covers more ground than most people realize. <a href=\"https://vappods.ae/collections/buy-juul-pod-series-in-uae\"><span style=\"text-decoration:underline\">Juul 1</span></a> pods in Virginia Tobacco, Crisp Menthol, Classic Tobacco across different nicotine strengths. <a href=\"https://vappods.ae/collections/buy-juul-2-pods-in-uae\"><span style=\"text-decoration:underline\">Juul 2</span></a> pods in Polar Menthol, Ruby Menthol, Virginia Tobacco, Crisp Menthol. Devices, charging docks, and accessories across both systems. When anything in that lineup gets updated, expanded, or newly introduced into the UAE market, this collection is where Vape Pods customers see it first.</p><p>Every product on this page goes through the same verified sourcing process as everything else at Vape Pods. Sourced through authorized JUUL Labs supply channels, batch-coded, security-marked, and checked before listing. New does not mean unverified here. The authenticity standard at Vape Pods does not change because a product is freshly listed. New arrivals go through the same checks as products that have been in the catalog for months.</p><p>At vape Pods, Same-day delivery covers Dubai, Abu Dhabi, Sharjah and all major cities for orders confirmed before 9 PM. Every remaining emirate receives next-day delivery with full live tracking. Cash on delivery accepted across the entire UAE. Browse the latest JUUL new arrivals in UAE and order today. Buy JUUL online in Dubai from Vape Pods, or visit our JUUL Dubai shop. </p>",
+        "offer_heading": "What We Offer at Vape Pods",
+        "offer_heading_tag": "h2",
+        "offer_items": "Newly Added JUUL Pod Flavors: Fresh pod flavor additions across Juul 1 and Juul 2 listed here the moment verified stock arrives at Vape Pods UAE.\n\nLatest Device Stock: Newly available Juul 1 and Juul 2 device variants from authorized JUUL Labs supply. Sealed retail hardware checked and verified before listing.\n\nUpdated Nicotine Strength Options: New nicotine variants added to existing flavor lines appear here first before moving into the main catalog permanently.\n\nFresh Accessories Stock: Newly arrived JUUL accessories including charging docks, carry cases, and other add-ons listed as soon as verified stock is available.\n\nVerified Authentic Stock: Every new arrival is sourced through verified JUUL Labs channels. Batch-coded, security-marked, and checked before going live on the site. No grey-market product at any stage.\n\nFast UAE-Wide Delivery: Same-day delivery across Dubai, Abu Dhabi, Sharjah, Ajman, and major emirates for orders placed before 9 PM. Next-day delivery to all remaining areas with full tracking and cash on delivery available UAE-wide.",
+        "offer_subheading": "Elevate Vaping",
+        "offer_subtext": "Fresh JUUL stock. Verified authenticity. Zero waiting"
+      }
+    },
+    "juul1_authenticity": {
+      "type": "juul1-authenticity",
+      "blocks": {
+        "check_1": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Check the Packaging",
+            "text": "Genuine JUUL products use clean, high-quality printing with proper details and no spelling errors. Blurred text or miss print is a warning sign."
+          }
+        },
+        "check_2": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Verify serial Code",
+            "text": "Check the serial number on the box. A genuine code confirms the product’s origin. A missing or dead one does not."
+          }
+        },
+        "check_3": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Inspect Build Quality",
+            "text": "A real JUUL device feels solid in the hand, clicks pods in cleanly. Low material quality and poor finished loose parts point to a fake."
+          }
+        },
+        "check_4": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Buy from Trusted Sellers",
+            "text": "Purchase only from recognized retailers. We take responsibility for every unit we sell."
+          }
+        }
+      },
+      "block_order": [
+        "check_1",
+        "check_2",
+        "check_3",
+        "check_4"
+      ],
+      "settings": {
+        "protected_heading": "Stay Protected",
+        "protected_text": "Your safety comes first. Every device and pod we sell is sourced from authorized channels. Fake clones cut corners on materials and can carry severe health risks. Buy JUUL 1 products from us, authenticity is guaranteed. Your payment is safe by our secure payment getaways. We always verify age before any order ships.",
+        "identify_heading": "How to Identify Genuine Vapes"
+      }
+    },
+    "juul1_reviews": {
+      "type": "collection-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author": "Ahmed R.",
+            "rating": 5,
+            "date": "2 days ago",
+            "comment": "Switched to the smart device and the difference is night and day. The Ruby Sunset flavor is my absolute favorite. Fast delivery in Dubai too!",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author": "Sarah K.",
+            "rating": 5,
+            "date": "1 week ago",
+            "comment": "100% genuine products. I've bought from other places before and got fakes, but this store always delivers authentic pods with great packaging.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author": "Omar M.",
+            "rating": 5,
+            "date": "3 weeks ago",
+            "comment": "The smart app integration is actually super useful for tracking my usage. The battery lasts all day easily. Highly recommended starter kit.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "author": "Fatima H.",
+            "rating": 5,
+            "date": "1 month ago",
+            "comment": "Best disposable alternative. The pods don't leak and it's super easy to change flavors. Customer service is also fantastic.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "author": "Tariq B.",
+            "rating": 5,
+            "date": "1 month ago",
+            "comment": "Device is sleek and charges in no time. The Polar Mint flavor gives a great hit. Very satisfied with my purchase here.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "eyebrow": "100% Genuine Customer Feedback",
+        "heading": "What Our Community Says",
+        "score": "4.9",
+        "score_note": "Based on 450+ verified deliveries in Dubai & Abu Dhabi.",
+        "score_label": "Verified Average Score",
+        "all_label": "All Reviews",
+        "five_star_label": "5 Stars",
+        "four_star_label": "4 Stars",
+        "highlights_label": "Service Highlights",
+        "highlight_1": "⚡ 3-Hour Dubai Delivery",
+        "highlight_2": "📦 100% Sealed Genuine",
+        "highlight_3": "⭐ Rated 4.9 by users"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How often does the new arrivals section update?",
+            "answer": "<p>It updates as new JUUL products come into verified stock at Vape Pods. There is no fixed weekly or monthly schedule. New items appear when they are available from JUUL Labs supply and have passed through our sourcing and verification process. Following Vape Pods on social channels is the quickest way to get notified when something new lands on this page.</p>"
+          },
+          "blocks": {}
+        },
+        "q2": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Are new arrival products authentic JUUL Labs stock?",
+            "answer": "<p>Yes. Every product listed as a new arrival goes through the same verified JUUL Labs sourcing process as everything else at Vape Pods. Batch codes, security markers, and original retail packaging are present on every item. New listings do not skip the verification step. If anything, newly arrived stock goes through an additional check before it is listed to make sure everything coming in meets the standard before it reaches customers.</p>"
+          },
+          "blocks": {}
+        },
+        "q3": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Can I find new bundle deals with free devices in this section?",
+            "answer": "<p>No. New bundle formats including deals that come with a free Juul 2 device appear in the Flash deal page. The bundle listing will clearly state what is included. Any free device included in a bundle listed here is genuine sealed retail hardware from authorized JUUL Labs supply. </p>"
+          },
+          "blocks": {}
+        },
+        "q4": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Do new arrivals sell out quickly?",
+            "answer": "<p>Some do. Limited release products and new flavor pods with fixed stock quantities can sell through without being restocked. If a product is showing as available in this section it is in stock and ready to ship. For limited-quantity items, ordering sooner is always the safer approach. Standard new arrivals that become permanent catalog listings will remain available once they move out of this section into the main range.<br/><br/></p>"
+          },
+          "blocks": {}
+        },
+        "q5": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Is same-day delivery available for new arrival orders in Dubai?",
+            "answer": "<p>Yes. Orders confirmed before 9 PM qualify for same-day delivery across Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain. Every remaining emirate receives next-day delivery with full live tracking from dispatch to door. Cash on delivery is accepted across every UAE delivery area without exception. New arrival orders follow the exact same delivery process as all other Vape Pods orders.</p>"
+          },
+          "blocks": {}
+        },
+        "q6": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Are Juul 2 new arrivals compatible with older Juul 1 devices?",
+            "answer": "<p>No. Juul 1 and Juul 2 pods are not cross-compatible. Juul 2 pods are designed specifically for the Juul 2 device and Juul 1 pods work only with the Juul 1 device. Every new arrival listing on this page will clearly indicate which system the product belongs to so you can confirm compatibility before ordering. If you are unsure which system your current device is, check the Vape Pods site or contact our team before placing an order.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Got Questions?",
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "floating_socials": {
+      "type": "floating-socials",
+      "settings": {
+        "label": "Live chat",
+        "whatsapp_label": "WhatsApp",
+        "whatsapp_url": "https://wa.me/971581499880",
+        "messenger_label": "Messenger",
+        "messenger_url": "https://m.me/juuluae",
+        "phone_label": "Call Us",
+        "phone_number": "+971581499880"
+      }
+    }
+  },
+  "order": [
+    "juul1_grid",
+    "juul1_info",
+    "juul1_authenticity",
+    "juul1_reviews",
+    "faq",
+    "floating_socials"
+  ]
+}

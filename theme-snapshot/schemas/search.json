@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "results_per_page": 12
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.search",
+    "settings": [
+      {
+        "type": "range",
+        "id": "results_per_page",
+        "label": "Results per page",
+        "min": 8,
+        "max": 24,
+        "step": 4,
+        "default": 12
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "settings": {
+    "question": "Question",
+    "answer": "<p>Answer</p>"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "FAQ item",
+    "settings": [
+      {
+        "type": "text",
+        "id": "question",
+        "label": "Question",
+        "default": "Question"
+      },
+      {
+        "type": "richtext",
+        "id": "answer",
+        "label": "Answer",
+        "default": "<p>Answer</p>"
+      }
+    ],
+    "blocks": []
+  }
+}

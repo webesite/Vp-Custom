@@ -1,0 +1,227 @@
+{
+  "settings": {
+    "brand_color": "#10b981",
+    "heading": "Wholesale Application",
+    "subtitle": "Submit your retail or distribution details below. Our wholesale department will contact you within 24 hours.",
+    "inquiry_type": "Wholesale application",
+    "submit_label": "Submit Inquiry",
+    "success_heading": "Application Received",
+    "success_message": "Thank you for your interest. A B2B manager will verify your commercial details and reach out to complete your wholesale account activation.",
+    "resubmit_label": "Submit another application",
+    "first_name_label": "First Name *",
+    "first_name_placeholder": "John",
+    "last_name_label": "Last Name *",
+    "last_name_placeholder": "Doe",
+    "business_label": "Business Name *",
+    "business_placeholder": "Vape Emporium LLC",
+    "trn_label": "Trade License / TRN *",
+    "trn_placeholder": "Commercial ID or VAT license",
+    "email_label": "Business Email *",
+    "email_placeholder": "procurement@company.com",
+    "phone_label": "Phone Number *",
+    "phone_placeholder": "+971 50 000 0000",
+    "business_type_label": "Business Type",
+    "business_type_options": "Retail Shop (Physical)\nOnline Store (E-commerce)\nDistributor / Wholesaler\nOther",
+    "volume_label": "Est. Monthly Volume",
+    "volume_options": "Under 100 units/mo\n100 - 500 units/mo\n500 - 2,000 units/mo\n2,000+ units/mo",
+    "volume_selected": "100 - 500 units/mo",
+    "details_label": "Additional Details / Target Products",
+    "details_placeholder": "Mention target quantities and device requirements..."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Wholesale form",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Accent color",
+        "default": "#10b981"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Wholesale Application"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Submit your retail or distribution details below. Our wholesale department will contact you within 24 hours."
+      },
+      {
+        "type": "text",
+        "id": "inquiry_type",
+        "label": "Inquiry type (sent with the email)",
+        "default": "Wholesale application"
+      },
+      {
+        "type": "text",
+        "id": "submit_label",
+        "label": "Submit button",
+        "default": "Submit Inquiry"
+      },
+      {
+        "type": "header",
+        "content": "Success state"
+      },
+      {
+        "type": "text",
+        "id": "success_heading",
+        "label": "Success heading",
+        "default": "Application Received"
+      },
+      {
+        "type": "textarea",
+        "id": "success_message",
+        "label": "Success message",
+        "default": "Thank you for your interest. A B2B manager will verify your commercial details and reach out to complete your wholesale account activation."
+      },
+      {
+        "type": "text",
+        "id": "resubmit_label",
+        "label": "Submit-again link",
+        "default": "Submit another application"
+      },
+      {
+        "type": "header",
+        "content": "Name fields"
+      },
+      {
+        "type": "text",
+        "id": "first_name_label",
+        "label": "First name label",
+        "default": "First Name *"
+      },
+      {
+        "type": "text",
+        "id": "first_name_placeholder",
+        "label": "First name placeholder",
+        "default": "John"
+      },
+      {
+        "type": "text",
+        "id": "last_name_label",
+        "label": "Last name label",
+        "default": "Last Name *"
+      },
+      {
+        "type": "text",
+        "id": "last_name_placeholder",
+        "label": "Last name placeholder",
+        "default": "Doe"
+      },
+      {
+        "type": "header",
+        "content": "Business fields"
+      },
+      {
+        "type": "text",
+        "id": "business_label",
+        "label": "Business name label",
+        "default": "Business Name *"
+      },
+      {
+        "type": "text",
+        "id": "business_placeholder",
+        "label": "Business name placeholder",
+        "default": "Vape Emporium LLC"
+      },
+      {
+        "type": "text",
+        "id": "trn_label",
+        "label": "Trade license / TRN label",
+        "default": "Trade License / TRN *"
+      },
+      {
+        "type": "text",
+        "id": "trn_placeholder",
+        "label": "Trade license / TRN placeholder",
+        "default": "Commercial ID or VAT license"
+      },
+      {
+        "type": "header",
+        "content": "Contact fields"
+      },
+      {
+        "type": "text",
+        "id": "email_label",
+        "label": "Email label",
+        "default": "Business Email *"
+      },
+      {
+        "type": "text",
+        "id": "email_placeholder",
+        "label": "Email placeholder",
+        "default": "procurement@company.com"
+      },
+      {
+        "type": "text",
+        "id": "phone_label",
+        "label": "Phone label",
+        "default": "Phone Number *"
+      },
+      {
+        "type": "text",
+        "id": "phone_placeholder",
+        "label": "Phone placeholder",
+        "default": "+971 50 000 0000"
+      },
+      {
+        "type": "header",
+        "content": "Dropdowns"
+      },
+      {
+        "type": "text",
+        "id": "business_type_label",
+        "label": "Business type label",
+        "default": "Business Type"
+      },
+      {
+        "type": "textarea",
+        "id": "business_type_options",
+        "label": "Business type options",
+        "info": "One option per line.",
+        "default": "Retail Shop (Physical)\nOnline Store (E-commerce)\nDistributor / Wholesaler\nOther"
+      },
+      {
+        "type": "text",
+        "id": "volume_label",
+        "label": "Monthly volume label",
+        "default": "Est. Monthly Volume"
+      },
+      {
+        "type": "textarea",
+        "id": "volume_options",
+        "label": "Monthly volume options",
+        "info": "One option per line.",
+        "default": "Under 100 units/mo\n100 - 500 units/mo\n500 - 2,000 units/mo\n2,000+ units/mo"
+      },
+      {
+        "type": "text",
+        "id": "volume_selected",
+        "label": "Pre-selected volume option",
+        "info": "Must match one of the options above exactly.",
+        "default": "100 - 500 units/mo"
+      },
+      {
+        "type": "header",
+        "content": "Details field"
+      },
+      {
+        "type": "text",
+        "id": "details_label",
+        "label": "Details label",
+        "default": "Additional Details / Target Products"
+      },
+      {
+        "type": "text",
+        "id": "details_placeholder",
+        "label": "Details placeholder",
+        "default": "Mention target quantities and device requirements..."
+      }
+    ],
+    "blocks": []
+  }
+}

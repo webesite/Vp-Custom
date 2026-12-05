@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "heading": "Shop the Article",
+    "subheading": "Products featured in this post.",
+    "columns_desktop": 4,
+    "buy_label": "Buy",
+    "sold_out_label": "Sold out"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Article related products",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Products are pulled from the article metafield custom.blog_related_product (type: list of product references). The section is hidden when the metafield is empty."
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Shop the Article"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Products featured in this post."
+      },
+      {
+        "type": "range",
+        "id": "columns_desktop",
+        "label": "Columns on desktop",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "buy_label",
+        "label": "Buy button label",
+        "default": "Buy"
+      },
+      {
+        "type": "text",
+        "id": "sold_out_label",
+        "label": "Sold out label",
+        "default": "Sold out"
+      }
+    ],
+    "blocks": []
+  }
+}

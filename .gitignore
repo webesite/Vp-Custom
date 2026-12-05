@@ -1,0 +1,25 @@
+# Dependencies & build
+node_modules
+.next
+out/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & secrets
+.env
+.env*
+!.env.example
+
+# Local media & import data (synced to Cloudinary & Supabase)
+/data-import/
+/media/
+
+# Logs & OS/Editor junk
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

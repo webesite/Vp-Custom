@@ -1,0 +1,78 @@
+{
+  "settings": {
+    "menu": "main-menu",
+    "wordmark_part_1": "VAPE",
+    "wordmark_part_2": "POD",
+    "wordmark_part_3": "S",
+    "cta_label": "Order Pod"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Logo"
+      },
+      {
+        "type": "paragraph",
+        "content": "Upload the logo image and set its size in Theme settings → Logo. It is shared with the footer."
+      },
+      {
+        "type": "header",
+        "content": "Navigation menu"
+      },
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu",
+        "default": "main-menu",
+        "info": "Select the menu to show in the header. Leave empty to use the built-in links."
+      },
+      {
+        "type": "header",
+        "content": "Brand wordmark"
+      },
+      {
+        "type": "paragraph",
+        "content": "Used as a fallback when no logo image is uploaded."
+      },
+      {
+        "type": "text",
+        "id": "wordmark_part_1",
+        "label": "Wordmark part 1",
+        "default": "VAPE"
+      },
+      {
+        "type": "text",
+        "id": "wordmark_part_2",
+        "label": "Wordmark part 2",
+        "default": "POD"
+      },
+      {
+        "type": "text",
+        "id": "wordmark_part_3",
+        "label": "Wordmark accent letter",
+        "default": "S",
+        "info": "Shown in red with the vapor squiggle."
+      },
+      {
+        "type": "header",
+        "content": "Call to action"
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "CTA label",
+        "default": "Order Pod"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "CTA link",
+        "info": "Where the button goes. Defaults to the all products collection when empty."
+      }
+    ],
+    "blocks": []
+  }
+}

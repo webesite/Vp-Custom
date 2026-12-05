@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "text": "Text",
+    "text_style": "text--title",
+    "alignment": "left"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.text",
+    "settings": [
+      {
+        "type": "text",
+        "id": "text",
+        "label": "t:labels.text",
+        "default": "Text"
+      },
+      {
+        "type": "select",
+        "id": "text_style",
+        "label": "t:labels.text_style",
+        "options": [
+          {
+            "value": "text--title",
+            "label": "t:options.text_style.title"
+          },
+          {
+            "value": "text--subtitle",
+            "label": "t:options.text_style.subtitle"
+          },
+          {
+            "value": "text--normal",
+            "label": "t:options.text_style.normal"
+          }
+        ],
+        "default": "text--title"
+      },
+      {
+        "type": "text_alignment",
+        "id": "alignment",
+        "label": "t:labels.alignment",
+        "default": "left"
+      }
+    ],
+    "blocks": []
+  }
+}

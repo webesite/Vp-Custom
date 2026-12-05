@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "show_free_shipping_bar": true,
+    "free_shipping_threshold": 300
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_free_shipping_bar",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "visible_if": "{{ section.settings.show_free_shipping_bar }}",
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store's currency, e.g. 300",
+        "default": 300
+      },
+      {
+        "type": "url",
+        "id": "continue_shopping_url",
+        "label": "Continue shopping link",
+        "info": "Defaults to the all products collection when empty."
+      }
+    ],
+    "blocks": []
+  }
+}

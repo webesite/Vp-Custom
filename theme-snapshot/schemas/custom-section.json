@@ -1,0 +1,19 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "t:general.custom_section",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "t:labels.background"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "@theme"
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "settings": {
+    "heading_top": "Get In",
+    "heading_accent": "Touch",
+    "subtitle": "Have questions about our products or need wholesale information? We're here to help. Reach out to us anytime.",
+    "phone_title": "Call Us",
+    "phone": "+971 50 123 4567",
+    "phone_sub": "Mon-Sat, 10am - 8pm",
+    "email_title": "Email Us",
+    "email": "support@vapepod.com",
+    "email_sub": "24/7 Online Support",
+    "visit_title": "Visit Us",
+    "visit_detail": "Downtown Dubai",
+    "visit_sub": "United Arab Emirates",
+    "social_heading": "Follow Us",
+    "submit_label": "Send Message",
+    "success_message": "Thanks for reaching out! We'll get back to you as soon as possible."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Contact us",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading_top",
+        "label": "Heading",
+        "default": "Get In"
+      },
+      {
+        "type": "text",
+        "id": "heading_accent",
+        "label": "Heading accent (success)",
+        "default": "Touch"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Have questions about our products or need wholesale information? We're here to help. Reach out to us anytime."
+      },
+      {
+        "type": "header",
+        "content": "Call us"
+      },
+      {
+        "type": "text",
+        "id": "phone_title",
+        "label": "Title",
+        "default": "Call Us"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone number",
+        "default": "+971 50 123 4567"
+      },
+      {
+        "type": "text",
+        "id": "phone_sub",
+        "label": "Subtext",
+        "default": "Mon-Sat, 10am - 8pm"
+      },
+      {
+        "type": "header",
+        "content": "Email us"
+      },
+      {
+        "type": "text",
+        "id": "email_title",
+        "label": "Title",
+        "default": "Email Us"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email address",
+        "default": "support@vapepod.com"
+      },
+      {
+        "type": "text",
+        "id": "email_sub",
+        "label": "Subtext",
+        "default": "24/7 Online Support"
+      },
+      {
+        "type": "header",
+        "content": "Visit us"
+      },
+      {
+        "type": "text",
+        "id": "visit_title",
+        "label": "Title",
+        "default": "Visit Us"
+      },
+      {
+        "type": "text",
+        "id": "visit_detail",
+        "label": "Location",
+        "default": "Downtown Dubai"
+      },
+      {
+        "type": "text",
+        "id": "visit_sub",
+        "label": "Subtext",
+        "default": "United Arab Emirates"
+      },
+      {
+        "type": "header",
+        "content": "Social links"
+      },
+      {
+        "type": "text",
+        "id": "social_heading",
+        "label": "Heading",
+        "default": "Follow Us"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter",
+        "label": "Twitter URL"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "header",
+        "content": "Form"
+      },
+      {
+        "type": "text",
+        "id": "submit_label",
+        "label": "Submit button label",
+        "default": "Send Message"
+      },
+      {
+        "type": "text",
+        "id": "success_message",
+        "label": "Success message",
+        "default": "Thanks for reaching out! We'll get back to you as soon as possible."
+      }
+    ],
+    "blocks": []
+  }
+}

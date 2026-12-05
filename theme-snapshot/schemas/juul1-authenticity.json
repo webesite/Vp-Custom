@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "protected_heading": "5. Stay Protected",
+    "protected_text": "Your safety is our top priority. We implement strict age-verification protocols and guarantee that 100% of the products in our collection are sourced directly from authorized manufacturers. Avoid black-market clones that can pose severe health risks. When you shop with us, you are fully protected by our authenticity guarantee and secure SSL-encrypted checkout system.",
+    "identify_heading": "6. How to Identify Genuine Vapes"
+  },
+  "blocks": {
+    "checkpoint": {
+      "title": "Check the Packaging",
+      "text": "Authentic vapes have high-quality printing, proper batch codes, and no spelling errors."
+    }
+  },
+  "schema": {
+    "name": "JUUL 1 authenticity",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Stay protected"
+      },
+      {
+        "type": "text",
+        "id": "protected_heading",
+        "label": "Heading",
+        "default": "5. Stay Protected"
+      },
+      {
+        "type": "textarea",
+        "id": "protected_text",
+        "label": "Text",
+        "default": "Your safety is our top priority. We implement strict age-verification protocols and guarantee that 100% of the products in our collection are sourced directly from authorized manufacturers. Avoid black-market clones that can pose severe health risks. When you shop with us, you are fully protected by our authenticity guarantee and secure SSL-encrypted checkout system."
+      },
+      {
+        "type": "header",
+        "content": "How to identify genuine vapes"
+      },
+      {
+        "type": "text",
+        "id": "identify_heading",
+        "label": "Heading",
+        "default": "6. How to Identify Genuine Vapes"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "checkpoint",
+        "name": "Checkpoint",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Check the Packaging"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text",
+            "default": "Authentic vapes have high-quality printing, proper batch codes, and no spelling errors."
+          }
+        ]
+      }
+    ]
+  }
+}

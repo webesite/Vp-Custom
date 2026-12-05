@@ -1,0 +1,33 @@
+{
+  "settings": {},
+  "blocks": {
+    "badge": {
+      "title": "Free Shipping",
+      "text": "On all orders above 300 AED"
+    }
+  },
+  "schema": {
+    "name": "JUUL 1 trust badges",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "badge",
+        "name": "Badge",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Free Shipping"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Text",
+            "default": "On all orders above 300 AED"
+          }
+        ]
+      }
+    ]
+  }
+}

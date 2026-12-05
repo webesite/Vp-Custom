@@ -1,0 +1,96 @@
+{
+  "settings": {
+    "eyebrow": "Featured Collection",
+    "heading": "Best Sellers UAE",
+    "subtitle": "These are the top reorders, fan-favorite devices and pod packs. If you want a trusted Juul vape pods Shop in UAE, start with what people buy again and again.",
+    "view_all_label": "View All Collection",
+    "add_to_cart_label": "ADD TO CART",
+    "products_limit": 8,
+    "card_badge": "Best Seller",
+    "low_stock_threshold": 5
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Best sellers",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Featured Collection"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Best Sellers UAE"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "These are the top reorders, fan-favorite devices and pod packs. If you want a trusted Juul vape pods Shop in UAE, start with what people buy again and again."
+      },
+      {
+        "type": "text",
+        "id": "view_all_label",
+        "label": "View all button label",
+        "default": "View All Collection"
+      },
+      {
+        "type": "text",
+        "id": "add_to_cart_label",
+        "label": "Add to cart button label",
+        "default": "ADD TO CART"
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection",
+        "info": "The 'View all' button links here. Also used as the product source when no products are selected below."
+      },
+      {
+        "type": "product_list",
+        "id": "product_list",
+        "label": "Products",
+        "limit": 12,
+        "info": "Products shown in the slider. Leave empty to show products from the collection above."
+      },
+      {
+        "type": "range",
+        "id": "products_limit",
+        "label": "Maximum products to show",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "text",
+        "id": "card_badge",
+        "label": "Card badge label",
+        "info": "Shown on every card. Leave empty to hide.",
+        "default": "Best Seller"
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Low stock warning threshold",
+        "info": "Shows an \"Only X left!\" pill when tracked inventory is at or below this amount. Set to 0 to disable.",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 5
+      }
+    ],
+    "blocks": []
+  }
+}

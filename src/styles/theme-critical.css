@@ -1,0 +1,228 @@
+/** Critical CSS for the theme. This file is included on every page. */
+
+/*
+ * Everything here lives in a low-priority cascade layer named `reset`.
+ * Tailwind v4 emits its utilities inside `@layer utilities`, and unlayered
+ * rules ALWAYS beat layered ones regardless of specificity. Without this
+ * wrapper, the bare `* { margin: 0 }` below would override every Tailwind
+ * margin utility (mx-auto, mb-*, space-y-*, …) and break centering/spacing.
+ * Because this file loads before tailwind.css, `reset` is registered first
+ * and therefore ranks below Tailwind's own layers — utilities win.
+ */
+@layer reset {
+  /* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-height: 100svh;
+  }
+
+  html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+    overflow: hidden;
+  }
+
+  /* Responsive-media reset for raster/embedded media only.
+   * Intentionally EXCLUDES <svg>: inline icons size via their own width/height
+   * (w-3.5, h-3.5, …) and must not be constrained by max-width:100% / height:auto,
+   * which collapses or distorts them. Tailwind preflight already sets svg{display:block}. */
+  img,
+  picture,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    border-radius: var(--style-border-radius-inputs);
+  }
+
+  select {
+    background-color: var(--color-background);
+    color: currentcolor;
+  }
+
+  dialog {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  p:empty {
+    display: none;
+  }
+
+  /** Theme styles below */
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* This theme uses Tailwind for all layout/width control, so sections render
+   * full-bleed and each section owns its own max-width container. */
+  .shopify-section {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  /* Shopify auto-generates /policies/* pages (privacy, refund, shipping,
+   * terms) with this fixed markup — there's no template file or block/section
+   * to attach a {% stylesheet %} to, so it's restyled directly here. Without
+   * this the Tailwind preflight reset above strips all heading/list/paragraph
+   * spacing and the policy body renders as one unstyled wall of text. */
+  .shopify-policy__container {
+    display: block;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 8rem 1rem 5rem;
+  }
+
+  @media (min-width: 640px) {
+    .shopify-policy__container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shopify-policy__container {
+      padding-inline: 2rem;
+    }
+  }
+
+  .shopify-policy__title,
+  .shopify-policy__title h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    font-size: var(--text-4xl, 2.475rem);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .shopify-policy__title,
+    .shopify-policy__title h1 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .shopify-policy__title,
+    .shopify-policy__title h1 {
+      font-size: 3.75rem;
+    }
+  }
+
+  .shopify-policy__body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .shopify-policy__body p {
+    margin-bottom: 1.25rem;
+  }
+
+  .shopify-policy__body h2,
+  .shopify-policy__body h3,
+  .shopify-policy__body h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .shopify-policy__body h2 {
+    font-size: 1.5rem;
+  }
+
+  .shopify-policy__body h3 {
+    font-size: 1.25rem;
+  }
+
+  .shopify-policy__body h4 {
+    font-size: 1.125rem;
+  }
+
+  .shopify-policy__body ul,
+  .shopify-policy__body ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  .shopify-policy__body ul {
+    list-style: disc;
+  }
+
+  .shopify-policy__body ol {
+    list-style: decimal;
+  }
+
+  .shopify-policy__body li {
+    margin-bottom: 0.5rem;
+  }
+
+  .shopify-policy__body li > ul,
+  .shopify-policy__body li > ol {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .shopify-policy__body strong,
+  .shopify-policy__body b {
+    font-weight: 700;
+  }
+
+  .shopify-policy__body a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .shopify-policy__body a:hover {
+    color: var(--color-brand-dark, var(--color-brand));
+  }
+
+  .shopify-policy__body hr {
+    margin-block: 2rem;
+    border: none;
+    border-top: 1px solid var(--color-zinc-200, #e4e4e7);
+  }
+
+  .shopify-policy__body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+  }
+
+  .shopify-policy__body th,
+  .shopify-policy__body td {
+    padding: 0.75rem;
+    border: 1px solid var(--color-zinc-200, #e4e4e7);
+    text-align: left;
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "settings": {
+    "brand_color": "#10b981",
+    "heading": "Why Partner With Us?",
+    "subtitle": "Unmatched infrastructure tailored to support vape outlets, online stores, and distributors at scale."
+  },
+  "blocks": {
+    "benefit": {
+      "icon": "shield-check",
+      "title": "100% Authentic Guarantee",
+      "text": "All products are sourced directly from manufacturers or authorized distributors. Strictly genuine items only."
+    }
+  },
+  "schema": {
+    "name": "Wholesale benefits",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Accent color",
+        "default": "#10b981"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Why Partner With Us?"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Unmatched infrastructure tailored to support vape outlets, online stores, and distributors at scale."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "benefit",
+        "name": "Benefit",
+        "settings": [
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "default": "shield-check",
+            "options": [
+              {
+                "value": "shield-check",
+                "label": "Shield check"
+              },
+              {
+                "value": "trending-up",
+                "label": "Trending up"
+              },
+              {
+                "value": "truck",
+                "label": "Truck"
+              },
+              {
+                "value": "headphones",
+                "label": "Headphones"
+              },
+              {
+                "value": "file-text",
+                "label": "Document"
+              },
+              {
+                "value": "alert-circle",
+                "label": "Alert"
+              },
+              {
+                "value": "globe",
+                "label": "Globe"
+              },
+              {
+                "value": "package",
+                "label": "Package"
+              },
+              {
+                "value": "clock",
+                "label": "Clock"
+              },
+              {
+                "value": "users",
+                "label": "Users"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "100% Authentic Guarantee"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text",
+            "default": "All products are sourced directly from manufacturers or authorized distributors. Strictly genuine items only."
+          }
+        ]
+      }
+    ]
+  }
+}

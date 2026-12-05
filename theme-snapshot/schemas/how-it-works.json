@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "eyebrow": "Getting Started",
+    "heading": "How It Works",
+    "subheading": "Experience premium nicotine delivery in three simple steps. No buttons, no complex settings.",
+    "step_1_number": "01",
+    "step_1_title": "Pick Your Device",
+    "step_1_desc": "Select your preferred premium anodized metal finish (Slate or Matte Carbon Black) designed for sleek everyday carry.",
+    "step_2_number": "02",
+    "step_2_title": "Snap In Your Pod",
+    "step_2_desc": "Choose from our premium pre-filled flavor pods (Cool Mint, Royal Mango, Virginia Tobacco, Menthol) and snap it into place.",
+    "step_3_number": "03",
+    "step_3_title": "Inhale & Enjoy",
+    "step_3_desc": "Micro-sensors automatically activate upon draw, heating the flavor vapor to a perfectly stable temperature for pure satisfaction."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "How it works",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Getting Started"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "How It Works"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Experience premium nicotine delivery in three simple steps. No buttons, no complex settings."
+      },
+      {
+        "type": "header",
+        "content": "Step 1"
+      },
+      {
+        "type": "text",
+        "id": "step_1_number",
+        "label": "Number",
+        "default": "01"
+      },
+      {
+        "type": "text",
+        "id": "step_1_title",
+        "label": "Title",
+        "default": "Pick Your Device"
+      },
+      {
+        "type": "text",
+        "id": "step_1_desc",
+        "label": "Description",
+        "default": "Select your preferred premium anodized metal finish (Slate or Matte Carbon Black) designed for sleek everyday carry."
+      },
+      {
+        "type": "header",
+        "content": "Step 2"
+      },
+      {
+        "type": "text",
+        "id": "step_2_number",
+        "label": "Number",
+        "default": "02"
+      },
+      {
+        "type": "text",
+        "id": "step_2_title",
+        "label": "Title",
+        "default": "Snap In Your Pod"
+      },
+      {
+        "type": "text",
+        "id": "step_2_desc",
+        "label": "Description",
+        "default": "Choose from our premium pre-filled flavor pods (Cool Mint, Royal Mango, Virginia Tobacco, Menthol) and snap it into place."
+      },
+      {
+        "type": "header",
+        "content": "Step 3"
+      },
+      {
+        "type": "text",
+        "id": "step_3_number",
+        "label": "Number",
+        "default": "03"
+      },
+      {
+        "type": "text",
+        "id": "step_3_title",
+        "label": "Title",
+        "default": "Inhale & Enjoy"
+      },
+      {
+        "type": "text",
+        "id": "step_3_desc",
+        "label": "Description",
+        "default": "Micro-sensors automatically activate upon draw, heating the flavor vapor to a perfectly stable temperature for pure satisfaction."
+      }
+    ],
+    "blocks": []
+  }
+}

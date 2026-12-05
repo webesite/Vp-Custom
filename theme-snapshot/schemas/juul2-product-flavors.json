@@ -1,0 +1,98 @@
+{
+  "settings": {
+    "eyebrow": "Compatibility Specs",
+    "heading_top": "Fully Compatible With",
+    "heading_accent": "JUUL 2 PODS",
+    "subtitle": "All JUUL 2 devices are engineered to connect exclusively with genuine JUUL 2 pods. Enjoy a smoother throat hit, child-safety locking, and automatic nicotine tracking technology."
+  },
+  "blocks": {
+    "pod": {
+      "name": "Ruby Sunset",
+      "note": "Crisp Red Apple",
+      "description": "Experience a refreshing burst of crisp, sweet red apples. This flavor perfectly balances a juicy fruitiness with a smooth, satisfying vapor draw on every puff.",
+      "strength": "18 mg/ml",
+      "pack": "2 Pods per Pack",
+      "price": "$17.99",
+      "color": "#EF4444"
+    }
+  },
+  "schema": {
+    "name": "JUUL 2 compatible pods",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Compatibility Specs"
+      },
+      {
+        "type": "text",
+        "id": "heading_top",
+        "label": "Heading line 1",
+        "default": "Fully Compatible With"
+      },
+      {
+        "type": "text",
+        "id": "heading_accent",
+        "label": "Heading accent",
+        "default": "JUUL 2 PODS"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "All JUUL 2 devices are engineered to connect exclusively with genuine JUUL 2 pods. Enjoy a smoother throat hit, child-safety locking, and automatic nicotine tracking technology."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "pod",
+        "name": "Pod flavor",
+        "settings": [
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Ruby Sunset"
+          },
+          {
+            "type": "text",
+            "id": "note",
+            "label": "Flavor note",
+            "default": "Crisp Red Apple"
+          },
+          {
+            "type": "textarea",
+            "id": "description",
+            "label": "Description",
+            "default": "Experience a refreshing burst of crisp, sweet red apples. This flavor perfectly balances a juicy fruitiness with a smooth, satisfying vapor draw on every puff."
+          },
+          {
+            "type": "text",
+            "id": "strength",
+            "label": "Strength",
+            "default": "18 mg/ml"
+          },
+          {
+            "type": "text",
+            "id": "pack",
+            "label": "Pack note",
+            "default": "2 Pods per Pack"
+          },
+          {
+            "type": "text",
+            "id": "price",
+            "label": "Price",
+            "default": "$17.99"
+          },
+          {
+            "type": "color",
+            "id": "color",
+            "label": "Flavor color",
+            "default": "#EF4444"
+          }
+        ]
+      }
+    ]
+  }
+}

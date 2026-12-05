@@ -1,0 +1,425 @@
+{
+  "settings": {
+    "eyebrow": "Find Your Perfect Flavor",
+    "heading": "Explore Pods",
+    "subheading": "Authentic flavors crafted for the ultimate satisfaction. Select your device type to see available options.",
+    "tab_juul2_label": "JUUL 2 Pods",
+    "tab_juul1_label": "JUUL 1 Pods",
+    "cta_label": "Shop Now",
+    "label_nicotine": "Nicotine",
+    "label_pack_size": "Pack Size",
+    "j2_flavor_1_enabled": true,
+    "j2_flavor_1_title": "Polar Mint",
+    "j2_flavor_1_badge": "Most Intense",
+    "j2_flavor_1_slogan": "Intensely cooling icy peppermint.",
+    "j2_flavor_1_desc": "The next-generation mint experience. Enhanced vapor production delivers a blast of pure freezing mint that lingers pleasantly.",
+    "j2_flavor_1_strength": "18 mg/ml",
+    "j2_flavor_1_pack": "2 Pods per Pack",
+    "j2_flavor_2_enabled": true,
+    "j2_flavor_2_title": "Autumn Tobacco",
+    "j2_flavor_2_badge": "New Release",
+    "j2_flavor_2_slogan": "Mellow tobacco with tangy apple notes.",
+    "j2_flavor_2_desc": "A completely new take on tobacco. Rich roasted flavors perfectly balanced with a subtle hint of crisp autumn apples.",
+    "j2_flavor_2_strength": "18 mg/ml",
+    "j2_flavor_2_pack": "2 Pods per Pack",
+    "j2_flavor_3_enabled": true,
+    "j2_flavor_3_title": "Ruby Berry",
+    "j2_flavor_3_badge": "Fan Favorite",
+    "j2_flavor_3_slogan": "Wild red berries with a cool finish.",
+    "j2_flavor_3_desc": "A vibrant fusion of freshly picked wild berries. Sweet on the inhale with a surprisingly refreshing cool finish.",
+    "j2_flavor_3_strength": "18 mg/ml",
+    "j2_flavor_3_pack": "2 Pods per Pack",
+    "j1_flavor_1_enabled": true,
+    "j1_flavor_1_title": "Cool Mint",
+    "j1_flavor_1_badge": "Best Seller",
+    "j1_flavor_1_slogan": "A crisp burst of natural peppermint.",
+    "j1_flavor_1_desc": "Perfectly refreshing with a soothing exhale. Formulated using premium peppermint extracts and zero artificial coolants for a genuine crisp taste.",
+    "j1_flavor_1_strength": "3.0% / 5.0%",
+    "j1_flavor_1_pack": "4 Pods per Pack",
+    "j1_flavor_2_enabled": true,
+    "j1_flavor_2_title": "Royal Mango",
+    "j1_flavor_2_badge": "Premium Collection",
+    "j1_flavor_2_slogan": "Sun-ripened tropical golden nectar.",
+    "j1_flavor_2_desc": "Rich, luscious, and deeply satisfying. This flavor captures the sweet fragrance of orchard-fresh alphonso mangoes on hot summer nights.",
+    "j1_flavor_2_strength": "5.0%",
+    "j1_flavor_2_pack": "4 Pods per Pack",
+    "j1_flavor_3_enabled": true,
+    "j1_flavor_3_title": "Virginia Tobacco",
+    "j1_flavor_3_badge": "Signature Tobacco",
+    "j1_flavor_3_slogan": "Rich American tobacco with toasted notes.",
+    "j1_flavor_3_desc": "An earthy, full-bodied experience for traditionalists. Delivers smooth throat hits with classic Virginia leaf toasted leaf complexity.",
+    "j1_flavor_3_strength": "3.0% / 5.0%",
+    "j1_flavor_3_pack": "4 Pods per Pack"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Flavor teaser",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Find Your Perfect Flavor"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Explore Pods"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Authentic flavors crafted for the ultimate satisfaction. Select your device type to see available options."
+      },
+      {
+        "type": "text",
+        "id": "tab_juul2_label",
+        "label": "Tab 1 label (JUUL 2)",
+        "default": "JUUL 2 Pods"
+      },
+      {
+        "type": "text",
+        "id": "tab_juul1_label",
+        "label": "Tab 2 label (JUUL 1)",
+        "default": "JUUL 1 Pods"
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Card button label",
+        "default": "Shop Now"
+      },
+      {
+        "type": "text",
+        "id": "label_nicotine",
+        "label": "Nicotine label",
+        "default": "Nicotine"
+      },
+      {
+        "type": "text",
+        "id": "label_pack_size",
+        "label": "Pack size label",
+        "default": "Pack Size"
+      },
+      {
+        "type": "header",
+        "content": "JUUL 2 â€” Flavor 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "j2_flavor_1_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_1_title",
+        "label": "Title",
+        "default": "Polar Mint"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_1_badge",
+        "label": "Badge",
+        "default": "Most Intense"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_1_slogan",
+        "label": "Slogan",
+        "default": "Intensely cooling icy peppermint."
+      },
+      {
+        "type": "textarea",
+        "id": "j2_flavor_1_desc",
+        "label": "Description",
+        "default": "The next-generation mint experience. Enhanced vapor production delivers a blast of pure freezing mint that lingers pleasantly."
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_1_strength",
+        "label": "Nicotine strength",
+        "default": "18 mg/ml"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_1_pack",
+        "label": "Pack size",
+        "default": "2 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j2_flavor_1_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "JUUL 2 â€” Flavor 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "j2_flavor_2_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_2_title",
+        "label": "Title",
+        "default": "Autumn Tobacco"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_2_badge",
+        "label": "Badge",
+        "default": "New Release"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_2_slogan",
+        "label": "Slogan",
+        "default": "Mellow tobacco with tangy apple notes."
+      },
+      {
+        "type": "textarea",
+        "id": "j2_flavor_2_desc",
+        "label": "Description",
+        "default": "A completely new take on tobacco. Rich roasted flavors perfectly balanced with a subtle hint of crisp autumn apples."
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_2_strength",
+        "label": "Nicotine strength",
+        "default": "18 mg/ml"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_2_pack",
+        "label": "Pack size",
+        "default": "2 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j2_flavor_2_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "JUUL 2 â€” Flavor 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "j2_flavor_3_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_3_title",
+        "label": "Title",
+        "default": "Ruby Berry"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_3_badge",
+        "label": "Badge",
+        "default": "Fan Favorite"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_3_slogan",
+        "label": "Slogan",
+        "default": "Wild red berries with a cool finish."
+      },
+      {
+        "type": "textarea",
+        "id": "j2_flavor_3_desc",
+        "label": "Description",
+        "default": "A vibrant fusion of freshly picked wild berries. Sweet on the inhale with a surprisingly refreshing cool finish."
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_3_strength",
+        "label": "Nicotine strength",
+        "default": "18 mg/ml"
+      },
+      {
+        "type": "text",
+        "id": "j2_flavor_3_pack",
+        "label": "Pack size",
+        "default": "2 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j2_flavor_3_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "JUUL 1 â€” Flavor 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "j1_flavor_1_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_1_title",
+        "label": "Title",
+        "default": "Cool Mint"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_1_badge",
+        "label": "Badge",
+        "default": "Best Seller"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_1_slogan",
+        "label": "Slogan",
+        "default": "A crisp burst of natural peppermint."
+      },
+      {
+        "type": "textarea",
+        "id": "j1_flavor_1_desc",
+        "label": "Description",
+        "default": "Perfectly refreshing with a soothing exhale. Formulated using premium peppermint extracts and zero artificial coolants for a genuine crisp taste."
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_1_strength",
+        "label": "Nicotine strength",
+        "default": "3.0% / 5.0%"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_1_pack",
+        "label": "Pack size",
+        "default": "4 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j1_flavor_1_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "JUUL 1 â€” Flavor 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "j1_flavor_2_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_2_title",
+        "label": "Title",
+        "default": "Royal Mango"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_2_badge",
+        "label": "Badge",
+        "default": "Premium Collection"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_2_slogan",
+        "label": "Slogan",
+        "default": "Sun-ripened tropical golden nectar."
+      },
+      {
+        "type": "textarea",
+        "id": "j1_flavor_2_desc",
+        "label": "Description",
+        "default": "Rich, luscious, and deeply satisfying. This flavor captures the sweet fragrance of orchard-fresh alphonso mangoes on hot summer nights."
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_2_strength",
+        "label": "Nicotine strength",
+        "default": "5.0%"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_2_pack",
+        "label": "Pack size",
+        "default": "4 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j1_flavor_2_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "JUUL 1 â€” Flavor 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "j1_flavor_3_enabled",
+        "label": "Show flavor",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_3_title",
+        "label": "Title",
+        "default": "Virginia Tobacco"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_3_badge",
+        "label": "Badge",
+        "default": "Signature Tobacco"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_3_slogan",
+        "label": "Slogan",
+        "default": "Rich American tobacco with toasted notes."
+      },
+      {
+        "type": "textarea",
+        "id": "j1_flavor_3_desc",
+        "label": "Description",
+        "default": "An earthy, full-bodied experience for traditionalists. Delivers smooth throat hits with classic Virginia leaf toasted leaf complexity."
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_3_strength",
+        "label": "Nicotine strength",
+        "default": "3.0% / 5.0%"
+      },
+      {
+        "type": "text",
+        "id": "j1_flavor_3_pack",
+        "label": "Pack size",
+        "default": "4 Pods per Pack"
+      },
+      {
+        "type": "url",
+        "id": "j1_flavor_3_url",
+        "label": "Button link",
+        "info": "Defaults to the all products collection when empty."
+      }
+    ],
+    "blocks": []
+  }
+}

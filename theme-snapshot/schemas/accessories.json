@@ -1,0 +1,146 @@
+{
+  "settings": {
+    "eyebrow": "Genuine gear",
+    "heading_line_1": "JUUL",
+    "heading_line_2": "Accessories",
+    "description": "<p>Power up and protect your device with authentic JUUL accessories. Engineered exclusively for seamless compatibility and peak performance. With gold-plated contacts and a precise fit, you are guaranteed consistent charging.</p>",
+    "bullet_1": "100% Authentic Products",
+    "bullet_2": "Perfect Device Compatibility",
+    "bullet_3": "Premium Build Quality",
+    "product_badge": "Essential",
+    "product_accent_color": "#3F3F46",
+    "product_title": "Magnetic USB Charging Dock",
+    "product_desc": "<p>Sleek, small, and cord-free magnetic USB charging dock. Get a full charge in under an hour from any USB port.</p>",
+    "product_price": "29.00",
+    "product_original_price": "39.00",
+    "product_discount": 25,
+    "product_rating": "4.7",
+    "cta_label": "Add to cart"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Accessories",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow badge",
+        "default": "Genuine gear"
+      },
+      {
+        "type": "text",
+        "id": "heading_line_1",
+        "label": "Heading line 1",
+        "default": "JUUL"
+      },
+      {
+        "type": "text",
+        "id": "heading_line_2",
+        "label": "Heading line 2 (accent)",
+        "default": "Accessories"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description",
+        "default": "<p>Power up and protect your device with authentic JUUL accessories. Engineered exclusively for seamless compatibility and peak performance. With gold-plated contacts and a precise fit, you are guaranteed consistent charging.</p>"
+      },
+      {
+        "type": "text",
+        "id": "bullet_1",
+        "label": "Bullet 1",
+        "default": "100% Authentic Products"
+      },
+      {
+        "type": "text",
+        "id": "bullet_2",
+        "label": "Bullet 2",
+        "default": "Perfect Device Compatibility"
+      },
+      {
+        "type": "text",
+        "id": "bullet_3",
+        "label": "Bullet 3",
+        "default": "Premium Build Quality"
+      },
+      {
+        "type": "header",
+        "content": "Featured product card"
+      },
+      {
+        "type": "product",
+        "id": "product",
+        "label": "Product",
+        "info": "Select a product to pull its image, title, description, price and add-to-cart button automatically. The manual fields below are used only when no product is selected."
+      },
+      {
+        "type": "image_picker",
+        "id": "product_image",
+        "label": "Product image (fallback)"
+      },
+      {
+        "type": "text",
+        "id": "product_badge",
+        "label": "Badge label",
+        "default": "Essential"
+      },
+      {
+        "type": "color",
+        "id": "product_accent_color",
+        "label": "Accent color",
+        "default": "#3F3F46"
+      },
+      {
+        "type": "text",
+        "id": "product_title",
+        "label": "Product title",
+        "default": "Magnetic USB Charging Dock"
+      },
+      {
+        "type": "richtext",
+        "id": "product_desc",
+        "label": "Product description",
+        "default": "<p>Sleek, small, and cord-free magnetic USB charging dock. Get a full charge in under an hour from any USB port.</p>"
+      },
+      {
+        "type": "text",
+        "id": "product_price",
+        "label": "Sale price",
+        "default": "29.00"
+      },
+      {
+        "type": "text",
+        "id": "product_original_price",
+        "label": "Original price",
+        "default": "39.00"
+      },
+      {
+        "type": "range",
+        "id": "product_discount",
+        "label": "Discount percentage",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "unit": "%",
+        "default": 25
+      },
+      {
+        "type": "text",
+        "id": "product_rating",
+        "label": "Rating",
+        "default": "4.7"
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Add to cart button label",
+        "default": "Add to cart"
+      }
+    ],
+    "blocks": []
+  }
+}

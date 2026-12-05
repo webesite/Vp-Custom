@@ -1,0 +1,271 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "juul1-product-main",
+      "settings": {
+        "breadcrumb_collection": "JUUL 1",
+        "product_title_heading_tag": "h2",
+        "default_badge": "Verified Original Product",
+        "brand_line": "Brand: Juul 1",
+        "short_description": "",
+        "shipping_bullets": "Free delivery on orders above 300 DHS\nCash, card & payment link on delivery\nSame day delivery in Dubai, Sharjah & Ajman before 9 PM\nExpress delivery in Dubai\nStandard delivery within 2-4 hours\nNext day delivery to other Emirates",
+        "addons_heading": "Upgrade Your Experience",
+        "addons_subheading": "Compatible Add-ons",
+        "add_label": "ADD TO CART",
+        "buy_now_label": "BUY IT NOW"
+      }
+    },
+    "features": {
+      "type": "juul1-product-features",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "title": "Free Shipping",
+            "text": "On all orders above 300 AED"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "title": "Fast Delivery",
+            "text": "Delivery inside Dubai Within 3hrs"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "title": "Cash On Delivery",
+            "text": "Cash on delivery available all over UAE"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "title": "Secure Payment",
+            "text": "100% Safe & Secure Checkout"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {}
+    },
+    "rich_description": {
+      "type": "juul1-product-description",
+      "settings": {
+        "tab_1_label": "Description",
+        "tab_2_label": "Shipping & Return",
+        "overview_heading": "Buy Juul Device in UAE - Elevate Your Vaping Experience",
+        "overview_body": "<p>The JUUL 1 Kit stands as an icon of modern vaping innovation. This brand combines premium design philosophy with advanced technology. JUUL starter kit UAE is made for vapers who want a simple but elevated smoking experience. This device brings together modern design, reliable performance, and easy everyday use in one compact setup. Slate JUUL 1 Pod has redefined what an everyday user expects from a vape device. This is the best cigarette alternative pod. And a lifestyle product built for elegance, convenience and effortless performance. We are the trusted source of authentic Juul 1 pod.</p><p>Luxury is evident in every detail of Slate JUUL Device. This device has a metallic finish, slim and stylish shape. That can be a fit with your lifestyle. It is the perfect size to carry in your pocket, bag or briefcase. That makes it exceptionally ideal to always carry with you. Whether you are heading to work, meeting friends, or traveling across, this pod is designed to go with you, making it one of the best portable vape UAE choices available.</p><p>JUUL vape Dubai is not just for aesthetics. This Juul pod UAE delivers very reliable performance throughout its service life. The core design philosophy to make a lightweight but powerful device. As a result it offers effortless portability while ensuring consistent satisfaction.</p><p>One of the biggest strengths of JUUL 1 pod system vape is effortless usability. It has no settings to adjust and no buttons to press. Just insert a pod and inhale. The device activates automatically and gives the signature JUUL taste in every puff.</p><p>The JUUL 1 Kit stands out for premium metallic finish. The sleek body structure looks very modern and feels comfortable in hand. Every detail is carefully placed to create a smooth and enjoyable experience. JUUL device UAE offers uncompromising quality to the users.</p>",
+        "overview_2_heading": "JUUL 1 Kit — Everything You Need to Know",
+        "overview_2_body": "<p>The JUUL 1 Kit is built for exclusive users, who want a simple and premium vaping experience. This pod combines modern technology with a clean and stylish design. Makes it a very popular closed pod system in the vaping world. This Juul 1 pods compatible kit in UAE is simple to use, easy to carry and made to last long. As a complete starter kit, it has everything new users need to begin.</p><p>JUUL 1 is a closed pod system MTL vape. The pod, or vape cartridge, comes prefilled. Users don't have to do any refills or complex maintenance. To start Juuling you have to just insert a pod and take a puff. Replace it with a new pod after finishing one. Each JUUL refill pod is prefilled with nicotine salt e-liquid. This premium 5% nicotine pod guarantees ideal throat hit and good nicotine absorption. Virginia Tobacco and Menthol are well appreciated. Original Slate Juul pods UAE are made for clean flavor output and ideal nicotine delivery. Each pod can last for a full day. All our JUUL products comply with UAE vape regulations and ESMA regulations for safety standards. So you can Buy Juul Pod Kit in UAE with confidence.</p><p>Simplicity defines JUUL 1. This e-cigarette is inhale activated. There is no button or complicated settings to deal with. Just draw from the mouthpiece, and the vape activates automatically. This feature gives the vibes of natural smoking experience to the new vapers.</p><p>Juul 1 Tobacco pod has a compact but powerful battery setup inside. It can be enough to keep up with your day without constant recharging. When recharging needs, the magnetic USB charging dock makes the process quick and easy. The dock ensures secure connectivity and smart protection against overcharging or overheating. Juul 1 starter pack takes less than an hour to charge zero to full.</p><p>There is an LED indicator in this device. It shows real-time battery status. Just double tap the body and it indicates the battery level. This feature eliminates the guesswork. You can know exactly when to charge your JUUL.</p><p>Slate JUUL kit Dubai makes it easy to check your e-liquid level. A transparent hexagonal window is built into the pod. You see through how much e-liquid is left. This thoughtful detail lets you know when it is time to replace your pod. You can avoid unexpected interruptions during uses.</p><p>JUUL's luxury truly shows in its design and performance it offers. The slim metallic body feels solid and premium. The outlook, hand feel, size, fit and finish of each component are perfectly aligned. Juul 1 starter pack is a fantastic choice. The small size makes perfect for everyday carry. It can slip easily into your pocket, bag or jacket. It can go wherever you go. A sleek vape device ready when you need it.</p><p>For vapers looking for the best vape, it will be a smart and sophisticated choice to buy Juul 1 e-cigarette. Modern technology, premium design, and everyday simplicity brings it together in one compact package. If you value quality in the things you use, this original JUUL 1 device UAE is made for you.</p>",
+        "bottom_heading": "",
+        "bottom_body": ""
+      }
+    },
+    "tech_specs": {
+      "type": "juul1-product-specs",
+      "blocks": {
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "icon": "battery",
+            "label": "Battery Capacity",
+            "value": "200 mAh (Classic)"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "icon": "zap",
+            "label": "Charging Type",
+            "value": "Magnetic USB Fast Dock"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "icon": "droplet",
+            "label": "Pod Capacity",
+            "value": "0.7 mL"
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "icon": "bluetooth",
+            "label": "Connectivity",
+            "value": "None"
+          }
+        },
+        "spec_5": {
+          "type": "spec",
+          "settings": {
+            "icon": "activity",
+            "label": "Draw Type",
+            "value": "MTL (Mouth to Lung)"
+          }
+        },
+        "spec_6": {
+          "type": "spec",
+          "settings": {
+            "icon": "box",
+            "label": "Material",
+            "value": "Premium Anodized Aluminum"
+          }
+        }
+      },
+      "block_order": [
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4",
+        "spec_5",
+        "spec_6"
+      ],
+      "settings": {
+        "eyebrow": "Technical Specifications",
+        "heading_top": "Engineered for",
+        "heading_accent": "Excellence",
+        "subtitle_before": "Precision crafted components ensure a consistent, satisfying experience. Review the detailed specifications of the",
+        "subtitle_after": "below."
+      }
+    },
+    "recommendations": {
+      "type": "juul1-product-recommendations",
+      "settings": {
+        "heading": "You May Also Like",
+        "enable_collection_fallback": true,
+        "empty_text": "Add this product to a collection to show related products here.",
+        "buy_label": "Buy",
+        "sold_out_label": "Sold out"
+      }
+    },
+    "reviews": {
+      "type": "juul1-product-reviews",
+      "settings": {
+        "eyebrow": "100% Genuine Customer Feedback",
+        "heading": "What Our Community Says"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "faq-item",
+          "settings": {
+            "question": "What is the JUUL 1 Kit and what comes in the box?",
+            "answer": "<p>The JUUL 1 Kit is a compact closed pod vaping device. Designed for adult users who want a simple and satisfying experience. When you open the box you will find the JUUL 1 device itself, a magnetic USB charging dock and a starter pack of JUUL pods. Everything you need to get started is right there in the box. No complicated setup and no technical knowledge required.</p>"
+          },
+          "blocks": {}
+        },
+        "q2": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How do I use the JUUL 1 device?",
+            "answer": "<p>Using JUUL 1 is about as simple as it gets. Just take a flavor pod and click it into the top of the device. The magnetic connection will hold it firmly in place. Once the pod is in, simply inhale from the mouthpiece. The device is inhale activated. So there are no buttons to press or settings to adjust. It just works the moment you draw from it.</p>"
+          },
+          "blocks": {}
+        },
+        "q3": {
+          "type": "faq-item",
+          "settings": {
+            "question": "What pods are compatible with the JUUL 1 device?",
+            "answer": "<p>The JUUL 1 device is compatible with JUUL 1 pods. These are pre-filled closed pods that come in a range of flavors including Virginia Tobacco and Menthol. Always make sure you are using genuine JUUL pods for the best performance and safety.</p>"
+          },
+          "blocks": {}
+        },
+        "q4": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How long does a JUUL pod last?",
+            "answer": "<p>This really depends on how often you use it. For a moderate user one JUUL pod can last through a full day of use. If you vape more frequently you may find yourself changing a little faster.</p>"
+          },
+          "blocks": {}
+        },
+        "q5": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How do I check the battery level on my JUUL 1?",
+            "answer": "<p>Checking your battery is really easy. Just give the device a gentle double tap and the LED indicator will light up to show you the current battery level. A green light means you are good to go. Yellow means the battery is getting low and it is worth thinking about charging soon. A red light means the battery is nearly empty and it is time to plug in.</p>"
+          },
+          "blocks": {}
+        },
+        "q6": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How do I charge the JUUL 1 device?",
+            "answer": "<p>Charging JUUL 1 is very straightforward. Place the device onto the magnetic USB charging dock. Make sure it connects securely. You will notice the LED light up during charging to let you know it is working. Once fully charged the light will turn solid green.</p>"
+          },
+          "blocks": {}
+        },
+        "q7": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How do I know if my JUUL 1 device is genuine and authentic?",
+            "answer": "<p>Always buy your JUUL 1 Kit from a trusted and authorized vape store in the UAE. Genuine JUUL devices come in properly sealed premium packaging with all the correct branding and labeling.</p>"
+          },
+          "blocks": {}
+        },
+        "q8": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Is the JUUL 1 Kit compliant with UAE regulations?",
+            "answer": "<p>Yes. The JUUL 1 Kit and compatible JUUL pods available in our store are fully compliant with ESMA regulations and UAE vape safety standards. The available pod flavors including Virginia Tobacco and Menthol are approved for sale in the UAE market.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ],
+      "settings": {
+        "eyebrow": "Got Questions?",
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "floating_socials": {
+      "type": "floating-socials",
+      "settings": {
+        "label": "Live chat",
+        "whatsapp_label": "WhatsApp",
+        "whatsapp_url": "https://wa.me/971581499880",
+        "messenger_label": "Messenger",
+        "messenger_url": "https://m.me/juuluae",
+        "phone_label": "Call Us",
+        "phone_number": "+971581499880"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "features",
+    "rich_description",
+    "tech_specs",
+    "recommendations",
+    "reviews",
+    "faq",
+    "floating_socials"
+  ]
+}

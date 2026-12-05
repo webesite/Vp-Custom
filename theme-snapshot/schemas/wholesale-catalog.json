@@ -1,0 +1,158 @@
+{
+  "settings": {
+    "brand_color": "#10b981",
+    "heading": "Product Catalog Preview",
+    "subtitle": "Premium inventory available for wholesale bulk orders across the UAE.",
+    "products_limit": 8,
+    "card_badge": "Wholesale Ready",
+    "availability_label": "Availability",
+    "in_stock_label": "In Stock",
+    "out_of_stock_label": "On Request",
+    "inquire_label": "Inquire for Pricing",
+    "show_login_button": true,
+    "login_label": "Login for Prices",
+    "discount_namespace": "custom",
+    "discount_key": "discount_percentage",
+    "discount_badge_label": "Wholesale Off",
+    "price_from_label": "From"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Wholesale catalog",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Accent color",
+        "default": "#10b981"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Product Catalog Preview"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Premium inventory available for wholesale bulk orders across the UAE."
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection",
+        "info": "Used as the product source when no products are selected below."
+      },
+      {
+        "type": "product_list",
+        "id": "product_list",
+        "label": "Products",
+        "limit": 12,
+        "info": "Products shown in the slider. Leave empty to show products from the collection above."
+      },
+      {
+        "type": "range",
+        "id": "products_limit",
+        "label": "Maximum products to show",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "header",
+        "content": "Card labels"
+      },
+      {
+        "type": "text",
+        "id": "card_badge",
+        "label": "Card badge label",
+        "info": "Shown on every card. Leave empty to hide.",
+        "default": "Wholesale Ready"
+      },
+      {
+        "type": "text",
+        "id": "availability_label",
+        "label": "Availability label",
+        "default": "Availability"
+      },
+      {
+        "type": "text",
+        "id": "in_stock_label",
+        "label": "In stock label",
+        "default": "In Stock"
+      },
+      {
+        "type": "text",
+        "id": "out_of_stock_label",
+        "label": "Out of stock label",
+        "default": "On Request"
+      },
+      {
+        "type": "text",
+        "id": "inquire_label",
+        "label": "Inquire button label",
+        "default": "Inquire for Pricing"
+      },
+      {
+        "type": "url",
+        "id": "inquire_url",
+        "label": "Inquire button link",
+        "info": "Defaults to #apply (the application form section)."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_login_button",
+        "label": "Show \"login for prices\" button",
+        "info": "Shown to visitors who are not logged in. Logged-in customers see their price instead.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "login_label",
+        "label": "Login button label",
+        "default": "Login for Prices"
+      },
+      {
+        "type": "header",
+        "content": "Customer discount"
+      },
+      {
+        "type": "paragraph",
+        "content": "Logged-in customers see prices reduced by their discount metafield. Display only — add a matching customer-based discount (Shopify Function, automatic discount, or B2B catalog) so checkout charges the same amount."
+      },
+      {
+        "type": "text",
+        "id": "discount_namespace",
+        "label": "Metafield namespace",
+        "default": "custom"
+      },
+      {
+        "type": "text",
+        "id": "discount_key",
+        "label": "Metafield key",
+        "info": "Customer metafield holding the percent off, e.g. 15 for 15%. Its definition must be readable by the storefront.",
+        "default": "discount_percentage"
+      },
+      {
+        "type": "text",
+        "id": "discount_badge_label",
+        "label": "Discount badge label",
+        "default": "Wholesale Off"
+      },
+      {
+        "type": "text",
+        "id": "price_from_label",
+        "label": "\"From\" price prefix",
+        "info": "Used when a product's variants have different prices.",
+        "default": "From"
+      }
+    ],
+    "blocks": []
+  }
+}

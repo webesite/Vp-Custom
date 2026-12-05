@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "eyebrow": "SEO & Navigation",
+    "heading": "HTML Sitemap",
+    "heading_tag": "h1",
+    "subtitle": "Explore our full website structure including store pages, product collections, guides, and policies."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "HTML Sitemap",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow Badge",
+        "default": "SEO & Navigation"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "HTML Sitemap"
+      },
+      {
+        "type": "select",
+        "id": "heading_tag",
+        "label": "Heading Tag",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          }
+        ],
+        "default": "h1"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Explore our full website structure including store pages, product collections, guides, and policies."
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "settings": {
+    "hero_badge": "The Ultimate Online Store",
+    "hero_heading": "Dubai's #1 Online",
+    "hero_accent": "Vape Marketplace",
+    "hero_subtitle": "Experience seamless online shopping. We bring the world's most premium vape brands directly to your doorstep with unmatched speed and security.",
+    "journey_heading": "Redefining Digital Retail",
+    "journey_body": "<p>What started as a vision to make authentic vaping products easily accessible has evolved into a state-of-the-art e-commerce platform. We've built an infrastructure designed entirely around the customer's shopping experience.</p><p>From real-time inventory syncing to intelligent logistics and secure checkout gateways, our store is engineered to provide a flawless, hassle-free online buying journey from cart to doorstep.</p>",
+    "stats": "1,500+|Products Listed\n50k+|Orders Shipped\n30k+|Happy Customers\n99.9%|Delivery Success",
+    "features_heading": "Built For Online Shoppers",
+    "features": "Secure Payments|Encrypted transactions via card or Cash on Delivery.\nExpress Shipping|Same-day delivery in Dubai, next-day across UAE.\nBuyer Protection|100% authenticity guarantee on all catalog items.\nEasy Returns|Hassle-free 7-day return policy for unopened products.",
+    "catalog_heading": "Unrivaled Catalog",
+    "catalog_body": "We stock everything from starter kits and disposable pods to premium e-liquids and advanced mods. Our inventory is synced in real-time, meaning if you can add it to your cart, it's sitting in our warehouse ready to ship.",
+    "catalog_cta": "Browse Categories",
+    "support_heading": "24/7 Live Support",
+    "support_body": "Got a question about a product or your order status? Our dedicated e-commerce support team is online 24/7 to assist you via chat or email.",
+    "perks_heading": "Why Shop Here?",
+    "perks": "Instant order confirmation and live tracking links\nAutomated stock alerts for sold-out items\nExclusive loyalty points on every purchase\nMobile-optimized, blazing-fast storefront\nWholesale & bulk order discounts available",
+    "reviews_heading": "What Online Shoppers Say",
+    "reviews": "Fastest Checkout|The website is so fast. Found my Juul pods, checked out in 1 minute, and got it delivered the same evening.|Tariq A.\nGreat Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D.",
+    "payments_badge": "100% Secure Checkout",
+    "payments_heading": "Trusted Payment Methods",
+    "payments_body": "We accept all major global and local payment methods. Your payment details are encrypted using industry-leading 256-bit SSL security to ensure complete peace of mind.",
+    "payments": "Visa & Mastercard\nApple Pay\nGoogle Pay\nCash on Delivery",
+    "cta_heading": "Ready to Fill Your Cart?",
+    "cta_body": "Browse our catalog, add your favorite pods to the cart, and experience the most streamlined checkout in the industry.",
+    "cta_label": "Start Shopping Now"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "About us",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Hero"
+      },
+      {
+        "type": "text",
+        "id": "hero_badge",
+        "label": "Badge",
+        "default": "The Ultimate Online Store"
+      },
+      {
+        "type": "text",
+        "id": "hero_heading",
+        "label": "Heading",
+        "default": "Dubai's #1 Online"
+      },
+      {
+        "type": "text",
+        "id": "hero_accent",
+        "label": "Heading accent (gradient)",
+        "default": "Vape Marketplace"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_subtitle",
+        "label": "Subtitle",
+        "default": "Experience seamless online shopping. We bring the world's most premium vape brands directly to your doorstep with unmatched speed and security."
+      },
+      {
+        "type": "header",
+        "content": "Journey"
+      },
+      {
+        "type": "text",
+        "id": "journey_heading",
+        "label": "Heading",
+        "default": "Redefining Digital Retail"
+      },
+      {
+        "type": "richtext",
+        "id": "journey_body",
+        "label": "Body",
+        "default": "<p>What started as a vision to make authentic vaping products easily accessible has evolved into a state-of-the-art e-commerce platform. We've built an infrastructure designed entirely around the customer's shopping experience.</p><p>From real-time inventory syncing to intelligent logistics and secure checkout gateways, our store is engineered to provide a flawless, hassle-free online buying journey from cart to doorstep.</p>"
+      },
+      {
+        "type": "textarea",
+        "id": "stats",
+        "label": "Stats (value|label per line)",
+        "default": "1,500+|Products Listed\n50k+|Orders Shipped\n30k+|Happy Customers\n99.9%|Delivery Success"
+      },
+      {
+        "type": "header",
+        "content": "Core features"
+      },
+      {
+        "type": "text",
+        "id": "features_heading",
+        "label": "Heading",
+        "default": "Built For Online Shoppers"
+      },
+      {
+        "type": "textarea",
+        "id": "features",
+        "label": "Features (Title|text per line)",
+        "default": "Secure Payments|Encrypted transactions via card or Cash on Delivery.\nExpress Shipping|Same-day delivery in Dubai, next-day across UAE.\nBuyer Protection|100% authenticity guarantee on all catalog items.\nEasy Returns|Hassle-free 7-day return policy for unopened products."
+      },
+      {
+        "type": "header",
+        "content": "Catalog showcase"
+      },
+      {
+        "type": "text",
+        "id": "catalog_heading",
+        "label": "Heading",
+        "default": "Unrivaled Catalog"
+      },
+      {
+        "type": "textarea",
+        "id": "catalog_body",
+        "label": "Body",
+        "default": "We stock everything from starter kits and disposable pods to premium e-liquids and advanced mods. Our inventory is synced in real-time, meaning if you can add it to your cart, it's sitting in our warehouse ready to ship."
+      },
+      {
+        "type": "text",
+        "id": "catalog_cta",
+        "label": "Button label",
+        "default": "Browse Categories"
+      },
+      {
+        "type": "header",
+        "content": "Support + perks"
+      },
+      {
+        "type": "text",
+        "id": "support_heading",
+        "label": "Support heading",
+        "default": "24/7 Live Support"
+      },
+      {
+        "type": "textarea",
+        "id": "support_body",
+        "label": "Support text",
+        "default": "Got a question about a product or your order status? Our dedicated e-commerce support team is online 24/7 to assist you via chat or email."
+      },
+      {
+        "type": "text",
+        "id": "perks_heading",
+        "label": "Perks heading",
+        "default": "Why Shop Here?"
+      },
+      {
+        "type": "textarea",
+        "id": "perks",
+        "label": "Perks (one per line)",
+        "default": "Instant order confirmation and live tracking links\nAutomated stock alerts for sold-out items\nExclusive loyalty points on every purchase\nMobile-optimized, blazing-fast storefront\nWholesale & bulk order discounts available"
+      },
+      {
+        "type": "header",
+        "content": "Reviews"
+      },
+      {
+        "type": "text",
+        "id": "reviews_heading",
+        "label": "Heading",
+        "default": "What Online Shoppers Say"
+      },
+      {
+        "type": "textarea",
+        "id": "reviews",
+        "label": "Reviews (Title|text|author per line)",
+        "default": "Fastest Checkout|The website is so fast. Found my Juul pods, checked out in 1 minute, and got it delivered the same evening.|Tariq A.\nGreat Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D."
+      },
+      {
+        "type": "header",
+        "content": "Payments"
+      },
+      {
+        "type": "text",
+        "id": "payments_badge",
+        "label": "Badge",
+        "default": "100% Secure Checkout"
+      },
+      {
+        "type": "text",
+        "id": "payments_heading",
+        "label": "Heading",
+        "default": "Trusted Payment Methods"
+      },
+      {
+        "type": "textarea",
+        "id": "payments_body",
+        "label": "Body",
+        "default": "We accept all major global and local payment methods. Your payment details are encrypted using industry-leading 256-bit SSL security to ensure complete peace of mind."
+      },
+      {
+        "type": "textarea",
+        "id": "payments",
+        "label": "Payment methods (one per line)",
+        "default": "Visa & Mastercard\nApple Pay\nGoogle Pay\nCash on Delivery"
+      },
+      {
+        "type": "header",
+        "content": "Final CTA"
+      },
+      {
+        "type": "text",
+        "id": "cta_heading",
+        "label": "Heading",
+        "default": "Ready to Fill Your Cart?"
+      },
+      {
+        "type": "textarea",
+        "id": "cta_body",
+        "label": "Body",
+        "default": "Browse our catalog, add your favorite pods to the cart, and experience the most streamlined checkout in the industry."
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Button label",
+        "default": "Start Shopping Now"
+      },
+      {
+        "type": "url",
+        "id": "cta_link",
+        "label": "Button link (default: all products)"
+      }
+    ],
+    "blocks": []
+  }
+}

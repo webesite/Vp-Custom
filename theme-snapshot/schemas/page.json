@@ -1,0 +1,96 @@
+{
+  "settings": {
+    "show_breadcrumb": true,
+    "center_header": false,
+    "title_tag": "h1",
+    "content_width": "page-content--narrow"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_breadcrumb",
+        "label": "Show breadcrumb",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "center_header",
+        "label": "Center page header",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow badge",
+        "info": "Optional small badge above the title."
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "info": "Optional short description under the title."
+      },
+      {
+        "type": "select",
+        "id": "title_tag",
+        "label": "Title HTML tag",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          },
+          {
+            "value": "p",
+            "label": "Paragraph (p)"
+          },
+          {
+            "value": "div",
+            "label": "Div"
+          }
+        ],
+        "default": "h1",
+        "info": "Select heading tag for SEO and heading hierarchy."
+      },
+      {
+        "type": "select",
+        "id": "content_width",
+        "label": "Content width",
+        "options": [
+          {
+            "value": "page-content--narrow",
+            "label": "Narrow (reading width)"
+          },
+          {
+            "value": "page-content--wide",
+            "label": "Wide (full container)"
+          }
+        ],
+        "default": "page-content--narrow"
+      }
+    ],
+    "blocks": []
+  }
+}

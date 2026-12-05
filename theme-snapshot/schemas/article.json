@@ -1,0 +1,78 @@
+{
+  "settings": {
+    "show_breadcrumb": true,
+    "read_time_label": "min read",
+    "share_label": "Share:",
+    "image_ratio": "16 / 9",
+    "show_reading_progress": true,
+    "show_share_rail": true,
+    "show_adjacent_articles": true
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.article",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_breadcrumb",
+        "label": "Show breadcrumb",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "read_time_label",
+        "label": "Read time suffix",
+        "default": "min read"
+      },
+      {
+        "type": "text",
+        "id": "share_label",
+        "label": "Share label",
+        "default": "Share:"
+      },
+      {
+        "type": "select",
+        "id": "image_ratio",
+        "label": "Featured image ratio",
+        "default": "16 / 9",
+        "options": [
+          {
+            "value": "16 / 9",
+            "label": "16:9 (wide)"
+          },
+          {
+            "value": "3 / 2",
+            "label": "3:2"
+          },
+          {
+            "value": "4 / 3",
+            "label": "4:3"
+          },
+          {
+            "value": "21 / 9",
+            "label": "21:9 (cinematic)"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "show_reading_progress",
+        "label": "Show reading progress bar",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_share_rail",
+        "label": "Show sticky share rail on large screens",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_adjacent_articles",
+        "label": "Show previous and next article links",
+        "default": true
+      }
+    ],
+    "blocks": []
+  }
+}

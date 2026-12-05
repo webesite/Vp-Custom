@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "label": "Live chat",
+    "whatsapp_label": "WhatsApp",
+    "whatsapp_url": "https://wa.me/971581499880",
+    "messenger_label": "Messenger",
+    "messenger_url": "https://m.me/juuluae",
+    "phone_label": "Call Us",
+    "phone_number": "+971581499880"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Floating socials",
+    "settings": [
+      {
+        "type": "text",
+        "id": "label",
+        "label": "FAB label",
+        "default": "Live chat"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp label",
+        "default": "WhatsApp"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_url",
+        "label": "WhatsApp URL",
+        "default": "https://wa.me/971581499880"
+      },
+      {
+        "type": "text",
+        "id": "messenger_label",
+        "label": "Messenger label",
+        "default": "Messenger"
+      },
+      {
+        "type": "text",
+        "id": "messenger_url",
+        "label": "Messenger URL",
+        "default": "https://m.me/juuluae"
+      },
+      {
+        "type": "text",
+        "id": "phone_label",
+        "label": "Call label",
+        "default": "Call Us"
+      },
+      {
+        "type": "text",
+        "id": "phone_number",
+        "label": "Phone number",
+        "default": "+971581499880"
+      }
+    ],
+    "blocks": []
+  }
+}

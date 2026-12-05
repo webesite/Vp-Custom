@@ -1,0 +1,440 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "juul2_grid": {
+      "type": "juul2-collection-grid",
+      "settings": {
+        "eyebrow": "Curated Catalog",
+        "heading": "Premium Collections",
+        "heading_tag": "h2",
+        "all_label": "All Products",
+        "buy_label": "Buy",
+        "sold_out_label": "Sold out"
+      }
+    },
+    "juul2_info": {
+      "type": "juul1-info",
+      "settings": {
+        "guide_heading": "Juul 2 pods collection guide",
+        "guide_heading_tag": "h1",
+        "guide_body": "<p>The JUUL 2 is the next latest generation vape pod from JUUL Labs. It follows the same philosophy as JUUL 1 original series. Simple but elegant. No buttons, no complicated settings, nothing to figure out. It is a draw activated vape. insert a pod, inhale, and thats. Buy JUUL 2 Pods in UAE From Vape Pods.</p><p>Juul 2 is updated in every corner. Increased battery capacity, more puff from a single pod, variety of flavour options and the app connectivity. You can connect your device to your smartphone with the JUUL official app. This advanced app changed everything. From remote lock to device location tracking you can do effortlessly. Many more interesting features and controls are there in this JUUL smart app.&nbsp;</p><p>At Vape Pods, we have the JUUL 2 Starter Kit, Genuine JUUL 2 Pods, JUUL 2 products and accessories in one place. The starter kit, replacement pods, device, and accessories all together. Whether you are picking up your first authentic juul kit or searching for your favorite JUULflavors, you can Buy JUUL 2 Pods in UAE right here or Buy Online Juul 2 Device in UAE. &nbsp;Will get the JUUL 2 Device Price in UAE fair and reasonable every time.&nbsp;</p><p>Juul 2 pods have a wide flavor variety. Classic Virginia Tobacco, unique Ruby Menthol and all other fruit flavors are there in the JUUL 2 pod catalog. We have a full flavor collection of JUUL 2 pods. Each pod has 1.2ml of 18mg <a href=\"https://en.wikipedia.org/wiki/Nicotine_salt\"><span style=\"text-decoration:underline\">salt nicotine</span></a> e-liquid. JUUL 2 pods are sealed, pre-filled, and ready to use straight from the box. No refilling, no maintenance, plug and vape.</p><p>Every JUUL 2 product we sell is 100% genuine. All devices, pods and JUUL 2 accessories are sourced through a verified supply chain. You will get everything in original packaging with authentic <a href=\"https://en.wikipedia.org/wiki/Serial_number\"><span style=\"text-decoration:underline\">serial number</span></a> and bar code to verify.&nbsp;</p><p>Get the Best JUUL 2 Pods Online price from us. Authentic JUUL 2 pods don’t mean an overly expensive price tag. We always keep JUUL 2 price fair and competitive according to the UAE vape market. To get the best price and seasonal deal visit us regularly.&nbsp;</p><p>Fast Delivery runs across UAE. Same-day delivery covers Dubai, Abu Dhabi and other major cities. Check our delivery details. Cash on delivery is available if you prefer to pay at the door.</p><p>Shop your favorite JUUL with confidence. Vape Pods is the Best Juul 2 Pod Shop in Dubai. Only genuine stock, transparent pricing, and reliable delivery.</p>",
+        "offer_heading": "What We Offer for Juul 2",
+        "offer_heading_tag": "h2",
+        "offer_items": "Complete Starter Kits : JUUL 2 Device, magnetic charger, and pods in one box. Everything a new user needs to start.\n\nReplacement Pods: Genuine JUUL 2 pods in all available flavors. \n\nJUUL 1 Device: JUUL 2 device, verified and sealed. With USB Charging Dock included.\n\nAll accessories: From USB charging docks to carry cases, we have every JUUL 2 add-ons\n\nVerified Authenticity: Every JUUL 2 pod and device sourced from authorized JUUL Labs supplier.\n\nFast UAE Delivery: Same day delivery in Dubai and other major cities. Fast delivery across UAE",
+        "offer_subheading": "Quality Assured",
+        "offer_subtext": "Original Products. Smooth Experience. UAE‑Wide Delivery"
+      }
+    },
+    "juul2_flavors": {
+      "type": "juul1-flavors",
+      "blocks": {
+        "flavor_1": {
+          "type": "flavor",
+          "settings": {
+            "name": "Virginia Tobacco",
+            "profile": "",
+            "desc": "The JUUL 2 Virginia Tobacco 18mg pods Dubai gets it right in a way that very few pods in the UAE market ever achieve. Virginia Tobacco is one of the most replicated flavors in the vaping world. Most tobacco pods either taste artificial, too sweet, or nothing like the real thing after the first few puffs.",
+            "strength": "18 mg/ml",
+            "price": "Dhs. 60.00",
+            "color": "#a25922"
+          }
+        },
+        "flavor_2": {
+          "type": "flavor",
+          "settings": {
+            "name": "Polar Menthol",
+            "profile": "",
+            "desc": "The Juul 2 pods polar menthol flavor isn't simply cool, it's a layered and multi-phase menthol experience. This is not too light that disappears or too synthetic like mouthwash. The Polar Menthol blend was developed with careful precision. It is a deep, natural ice character that feels genuinely cool rather than chemically manufactured. Clean, intense, and smooth all at once.",
+            "strength": "18 mg/ml",
+            "price": "Dhs. 60.00",
+            "color": "#0361a8"
+          }
+        },
+        "flavor_3": {
+          "type": "flavor",
+          "settings": {
+            "name": "Crisp Menthol",
+            "profile": "",
+            "desc": "Juul Crisp Menthol  pod is a different one of a kind flavor. You can’t match its premium and unique flavor profile with others available in the market. Rather than artificial or chemically. It is a menthol experience that holds up draw after draw without becoming dull or one dimensional.",
+            "strength": "18 mg/ml",
+            "price": "Dhs. 60.00",
+            "color": "#038d4a"
+          }
+        },
+        "flavor_4": {
+          "type": "flavor",
+          "settings": {
+            "name": "Blackcurrant Tobacco",
+            "profile": "",
+            "desc": "Blackcurrant Tobacco sits in its own category within the JUUL 2 pod range. It has a very unique and interesting flavor profile. Many brands attempt this kind of flavour pairing but fewer can manage. The tobacco provides the body and warmth, the blackcurrant adds a tart and fruity depth.",
+            "strength": "18 mg/ml",
+            "price": "Dhs. 60.00",
+            "color": "#5a2631"
+          }
+        }
+      },
+      "block_order": [
+        "flavor_1",
+        "flavor_2",
+        "flavor_3",
+        "flavor_4"
+      ],
+      "settings": {
+        "heading": "Signature Flavors",
+        "pack_note": "2 Pods Per Pack",
+        "strength_label": "Strength"
+      }
+    },
+    "juul2_comparison": {
+      "type": "juul1-comparison",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Battery Capacity",
+            "value_1": "Standard (200mAh)",
+            "value_2": "Enhanced (250mAh+)"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Draw Consistency",
+            "value_1": "Good",
+            "value_2": "Excellent (Smart Draw)"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Indicator",
+            "value_1": "Single LED",
+            "value_2": "Dynamic Smart LED Array"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Pod Capacity",
+            "value_1": "0.7ml",
+            "value_2": "1.2ml (70% more)"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "heading": "Side-by-Side Comparison",
+        "feature_label": "Feature",
+        "col_1_title": "JUUL 1 Classic",
+        "col_2_title": "JUUL 2 Series"
+      }
+    },
+    "juul2_authenticity": {
+      "type": "juul1-authenticity",
+      "blocks": {
+        "check_1": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Check the Packaging",
+            "text": "Authentic JUUL 2 products use sharp, high-quality printing in the packaging. Any blurred text, unusual fonts, or spelling errors is an immediate warning sign."
+          }
+        },
+        "check_2": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Scan the QR Code",
+            "text": "Every genuine JUUL 2 box carries a 3D holographic QR sticker on the top flap. Scan it before you use the product. A real code returns a verified result."
+          }
+        },
+        "check_3": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Inspect the Build Quality",
+            "text": "A real JUUL 2 device and pods feels solid in the hand, clicks pods in cleanly. Low material quality and poor finished loose parts point to a fake."
+          }
+        },
+        "check_4": {
+          "type": "checkpoint",
+          "settings": {
+            "title": "Buy from Trusted Sellers",
+            "text": "The easiest protection is buying from a recognized, authorized retailer. We take full responsibility for every product we sell."
+          }
+        }
+      },
+      "block_order": [
+        "check_1",
+        "check_2",
+        "check_3",
+        "check_4"
+      ],
+      "settings": {
+        "protected_heading": "Stay Protected",
+        "protected_text": "Your safety is more important than a quick sale. Every JUUL 2 device, pod and accessories sold through Vape Pods is sourced directly from authorized JUUL Labs channels. Buy from Vape Pods. You will get genuine products only. Your payment is safe by our secure payment getaways. Age verification is mandatory before any vape products are shipped.",
+        "identify_heading": "How to Identify Genuine Vapes"
+      }
+    },
+    "app_integration": {
+      "type": "app-integration",
+      "settings": {
+        "eyebrow": "Official Companion App · Smart Connectivity",
+        "heading": "Control Your JUUL 2",
+        "heading_accent": "Directly From Your Phone",
+        "subheading": "Discover the smart vaping era. Pair your JUUL 2 via Bluetooth to monitor your battery health, track puff counts, lock your device remotely, and secure age verification in one tap.",
+        "active_badge_label": "Active Screen",
+        "screen_1_image": "shopify://shop_images/juul_2_app_interface.png",
+        "screen_1_label": "Dashboard",
+        "screen_2_image": "shopify://shop_images/Juul_2_App.png",
+        "screen_2_label": "Usage Stats",
+        "screen_3_image": "shopify://shop_images/Untitled_design_15.png",
+        "screen_3_label": "Device Settings",
+        "feature_1_title": "Instant Bluetooth Connect",
+        "feature_1_desc": "The JUUL app pairs with your device in seconds via Bluetooth. Once the initial connection is established, the app reconnects automatically each time you open it with Bluetooth active — no manual pairing required after the first setup.",
+        "feature_2_title": "Usage Insights Dashboard",
+        "feature_2_desc": "A dedicated section within the app logs your daily and weekly puff history, offering a clear picture of your consumption habits over time. This data updates automatically in the background and is accessible from the app home screen.",
+        "feature_3_title": "Device Lock & Find",
+        "feature_3_desc": "Through the app, you can lock the JUUL 2 remotely, non-functional until you unlock it again. This is particularly useful for keeping the device secure in shared spaces. Or when it's out of arm's reach.If the device is misplaced, the JUUL app's locator feature uses Bluetooth signal mapping to show the device's last known position on a map. When in range, it can help guide you back to it with proximity feedback.",
+        "feature_4_title": "Live Battery Monitor",
+        "feature_4_desc": "The app displays your current battery percentage in real time. Updates continuously as you use or charge the device. No more estimating from LED counts alone. The app gives you an exact figure whenever you need it.",
+        "feature_5_title": "Smart Notifications",
+        "feature_5_desc": "Your JUUL 2 Slate Grey can announce itself. One tap in the app triggers an audio alert from the device so you can locate it instantly without turning the room upside down. Useful when it slips between sofa cushions or gets buried on a desk.",
+        "feature_6_title": "Pod Status and E-Liquid Tracker:",
+        "feature_6_desc": "Beyond battery, the app also reads pod authentication data and tracks estimated e-liquid consumption based on your usage patterns. You'll know when a replacement pod is approaching before the device tells you itself.",
+        "download_title": "Sync in Real-time",
+        "download_desc": "Download the official JUUL App to unlock advanced metrics & security.",
+        "google_play_eyebrow": "Get it on",
+        "google_play_label": "Google Play",
+        "google_play_url": "https://play.google.com/store/search?q=juul&c=apps",
+        "web_app_eyebrow": "Access on iPhone",
+        "web_app_label": "Launch Web App",
+        "web_app_url": "https://www.juul.com/"
+      }
+    },
+    "juul2_reviews": {
+      "type": "collection-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author": "Ayham yousef",
+            "rating": 5,
+            "date": "",
+            "comment": "Excellent quality and fast shipping across the UAE. The Slate Grey color looks stylish, the draw is consistent, and the USB-C charging makes everyday use much more convenient.",
+            "tag": "",
+            "helpful": "24"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author": "Tristan Webstar",
+            "rating": 5,
+            "date": "",
+            "comment": "This starter kit is perfect for anyone looking for a simple vaping device. Smooth performance, comfortable grip. I liked it.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author": "Ekaterina Lutsenko",
+            "rating": 5,
+            "date": "",
+            "comment": "I'm really happy with this purchase. This Virginia Tobacco flavor is smooth and balanced with every puff just perfect for me. The 18mg strength suits me perfectly, and the pods arrived sealed and authentic.",
+            "tag": "",
+            "helpful": "24"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "author": "Mark sidey",
+            "rating": 5,
+            "date": "",
+            "comment": "I've been using JUUL 2 Crisp Menthol for weeks, and the flavor stays fresh until the last puff. Genuine pods, excellent overall quality and delivery is so fast as they said.",
+            "tag": "Polar Mint Pods",
+            "helpful": "24"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "author": "James joughin",
+            "rating": 5,
+            "date": "",
+            "comment": "I am Very impressed with the quality of these pods. The Ruby Menthol flavor stays consistent, there's no leaking, and every pod worked perfectly from start to finish. Must try for menthol lovers.",
+            "tag": "",
+            "helpful": "24"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "eyebrow": "100% Genuine Customer Feedback",
+        "heading": "Customer Reviews",
+        "score": "5",
+        "score_note": "Based on 450+ verified deliveries in Dubai & Abu Dhabi.",
+        "score_label": "Verified Average Score",
+        "all_label": "All Reviews",
+        "five_star_label": "5 Stars",
+        "four_star_label": "4 Stars",
+        "highlights_label": "Service Highlights",
+        "highlight_1": "⚡ 3-Hour Dubai Delivery",
+        "highlight_2": "📦 100% Sealed Genuine",
+        "highlight_3": "⭐ Rated 4.9 by users"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q2": {
+          "type": "faq-item",
+          "settings": {
+            "question": "What is JUUL 2?",
+            "answer": "<p>JUUL 2 is the next generation pod system from JUUL Labs. It is a closed pod vape designed for adult smokers looking for a simpler alternative to cigarettes. It runs on nicotine salt pods, connects to the JUUL App, and charges through a magnetic charger. </p>"
+          },
+          "blocks": {}
+        },
+        "q3": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How to use JUUL 2 Device?",
+            "answer": "<p>Slide a JUUL 2 pod into the top of the device until it clicks into place. The LED confirmation light will flash to show it is connected. From there, just draw from the mouthpiece. It is fully draw activated, no buttons involved at any point.</p>"
+          },
+          "blocks": {}
+        },
+        "q4": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How to charge JUUL 2?",
+            "answer": "<p>The JUUL 2 charges using the JUUL 2 Magnetic Charger. Align the device connector with the charging doc and connect the other end to any USB power source. The LED will show charging status and turn solid when the battery is full.</p>"
+          },
+          "blocks": {}
+        },
+        "q5": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How many puffs are in JUUL 2 Pods?",
+            "answer": "<p>Each JUUL 2 pod delivers approximately 400 puffs per pod depending on draw length and frequency. The 1.2 ml capacity is designed to last a reasonable period for regular adult users.</p>"
+          },
+          "blocks": {}
+        },
+        "q6": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How long do JUUL 2 Pods last?",
+            "answer": "<p>For most adult users, one pod lasts one to two days. That depends entirely on how often you use it. Heavier users will go through pods faster while lighter users may stretch one pod further.</p>"
+          },
+          "blocks": {}
+        },
+        "q7": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Are JUUL 2 Pods authentic?",
+            "answer": "<p>Every pod sold through Vape Pods is sourced from verified JUUL Labs supply channels. All products meet ESMA approved vape UAE standards. Batch codes are traceable and the holographic QR sticker on each box is scannable for instant verification.</p>"
+          },
+          "blocks": {}
+        },
+        "q8": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Is JUUL 2 legal in Dubai?",
+            "answer": "<p>Yes. JUUL 2 products meet ESMA standards and are legal for adult purchase in Dubai and across the UAE. Vape Pods only stocks products that meet these requirements.</p>"
+          },
+          "blocks": {}
+        },
+        "faq_item_Vy94Nt": {
+          "type": "faq-item",
+          "settings": {
+            "question": "Are JUUL 1 pods compatible with JUUL 2?",
+            "answer": "<p>No. JUUL 1 pods and JUUL 2 pods are not cross-compatible. The two devices use different pod designs and connections. Always check your device generation before ordering replacement pods.</p>"
+          },
+          "blocks": {}
+        },
+        "faq_item_k3LM4U": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How to connect JUUL 2 to the JUUL App?",
+            "answer": "<p>Download the JUUL App on your phone or open Web App and enable Bluetooth. Open the app, follow the on-screen pairing steps, and hold your JUUL 2 device nearby. Once connected, the app gives you usage tracking and device status through the LED confirmation system.</p>"
+          },
+          "blocks": {}
+        },
+        "faq_item_ccRcrY": {
+          "type": "faq-item",
+          "settings": {
+            "question": "What are the official JUUL 2 flavors in UAE?",
+            "answer": "<p>The current JUUL 2 flavors available in the UAE include Virginia Tobacco, Ruby Menthol, Lychee, Watermelon, Mango, and Menthol pods depending on current stock. Check the Juul 2 flavors Dubai listings on our site for what is available right now as stock can change.</p>"
+          },
+          "blocks": {}
+        },
+        "faq_item_eT7qKQ": {
+          "type": "faq-item",
+          "settings": {
+            "question": "How to refill JUUL 2 Pods?",
+            "answer": "<p>JUUL 2 pods cannot be refilled. They are a closed pod system, sealed at the factory and designed for single use only. Once the e-liquid runs out or the flavor drops off noticeably, the pod is finished. Pull it out of the device, dispose of it properly, and click a fresh pod in. For safety and accurate flavor delivery replace the pod. </p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "faq_item_Vy94Nt",
+        "faq_item_k3LM4U",
+        "faq_item_ccRcrY",
+        "faq_item_eT7qKQ"
+      ],
+      "settings": {
+        "eyebrow": "Got Questions?",
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "floating_socials": {
+      "type": "floating-socials",
+      "settings": {
+        "label": "Live chat",
+        "whatsapp_label": "WhatsApp",
+        "whatsapp_url": "https://wa.me/971581499880",
+        "messenger_label": "Messenger",
+        "messenger_url": "https://m.me/juuluae",
+        "phone_label": "Call Us",
+        "phone_number": "+971581499880"
+      }
+    }
+  },
+  "order": [
+    "juul2_grid",
+    "juul2_info",
+    "juul2_flavors",
+    "juul2_comparison",
+    "juul2_authenticity",
+    "app_integration",
+    "juul2_reviews",
+    "faq",
+    "floating_socials"
+  ]
+}

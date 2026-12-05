@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "eyebrow": "Technical Specifications",
+    "heading_top": "Engineered for",
+    "heading_accent": "Excellence",
+    "subtitle_before": "Precision crafted components ensure a consistent, satisfying experience. Review the detailed specifications of the",
+    "subtitle_after": "below."
+  },
+  "blocks": {
+    "spec": {
+      "icon": "battery",
+      "label": "Battery Capacity",
+      "value": "200 mAh (Classic)"
+    }
+  },
+  "schema": {
+    "name": "JUUL 1 tech specs",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Technical Specifications"
+      },
+      {
+        "type": "text",
+        "id": "heading_top",
+        "label": "Heading line 1",
+        "default": "Engineered for"
+      },
+      {
+        "type": "text",
+        "id": "heading_accent",
+        "label": "Heading accent",
+        "default": "Excellence"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_before",
+        "label": "Subtitle (before product name)",
+        "default": "Precision crafted components ensure a consistent, satisfying experience. Review the detailed specifications of the"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_after",
+        "label": "Subtitle (after product name)",
+        "default": "below."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "spec",
+        "name": "Spec",
+        "settings": [
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "options": [
+              {
+                "value": "battery",
+                "label": "Battery"
+              },
+              {
+                "value": "zap",
+                "label": "Zap"
+              },
+              {
+                "value": "droplet",
+                "label": "Droplet"
+              },
+              {
+                "value": "bluetooth",
+                "label": "Bluetooth"
+              },
+              {
+                "value": "activity",
+                "label": "Activity"
+              },
+              {
+                "value": "shield",
+                "label": "Shield"
+              },
+              {
+                "value": "box",
+                "label": "Box"
+              }
+            ],
+            "default": "battery"
+          },
+          {
+            "type": "text",
+            "id": "label",
+            "label": "Label",
+            "default": "Battery Capacity"
+          },
+          {
+            "type": "text",
+            "id": "value",
+            "label": "Value",
+            "default": "200 mAh (Classic)"
+          }
+        ]
+      }
+    ]
+  }
+}

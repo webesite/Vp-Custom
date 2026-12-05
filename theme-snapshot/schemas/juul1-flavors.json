@@ -1,0 +1,84 @@
+{
+  "settings": {
+    "heading": "3. Signature Flavors",
+    "pack_note": "2 Pods Per Pack",
+    "strength_label": "Strength"
+  },
+  "blocks": {
+    "flavor": {
+      "name": "Ruby Sunset",
+      "profile": "Crisp Red Apple",
+      "desc": "Experience a refreshing burst of crisp, sweet red apples. This flavor perfectly balances a juicy fruitiness with a smooth, satisfying vapor draw on every puff.",
+      "strength": "18 mg/ml",
+      "price": "$17.99",
+      "color": "#EF4444"
+    }
+  },
+  "schema": {
+    "name": "JUUL 1 signature flavors",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "3. Signature Flavors"
+      },
+      {
+        "type": "text",
+        "id": "pack_note",
+        "label": "Pack note",
+        "default": "2 Pods Per Pack"
+      },
+      {
+        "type": "text",
+        "id": "strength_label",
+        "label": "Strength label",
+        "default": "Strength"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "flavor",
+        "name": "Flavor",
+        "settings": [
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Flavor name",
+            "default": "Ruby Sunset"
+          },
+          {
+            "type": "text",
+            "id": "profile",
+            "label": "Taste profile",
+            "default": "Crisp Red Apple"
+          },
+          {
+            "type": "textarea",
+            "id": "desc",
+            "label": "Description",
+            "default": "Experience a refreshing burst of crisp, sweet red apples. This flavor perfectly balances a juicy fruitiness with a smooth, satisfying vapor draw on every puff."
+          },
+          {
+            "type": "text",
+            "id": "strength",
+            "label": "Nicotine strength",
+            "default": "18 mg/ml"
+          },
+          {
+            "type": "text",
+            "id": "price",
+            "label": "Price",
+            "default": "$17.99"
+          },
+          {
+            "type": "color",
+            "id": "color",
+            "label": "Accent color",
+            "default": "#EF4444"
+          }
+        ]
+      }
+    ]
+  }
+}

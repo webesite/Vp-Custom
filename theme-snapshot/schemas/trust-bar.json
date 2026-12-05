@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "item_1_title": "Free Delivery on AED 150+",
+    "item_1_subtitle": "Across all UAE emirates",
+    "item_2_title": "Authentic Products",
+    "item_2_subtitle": "100% genuine guaranteed",
+    "item_3_title": "Fast Shipping UAE",
+    "item_3_subtitle": "Same day dispatch Dubai",
+    "item_4_title": "Age Verified 21+",
+    "item_4_subtitle": "Strict legal compliance"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Trust bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "item_1_title",
+        "label": "Item 1 title",
+        "default": "Free Delivery on AED 150+"
+      },
+      {
+        "type": "text",
+        "id": "item_1_subtitle",
+        "label": "Item 1 subtitle",
+        "default": "Across all UAE emirates"
+      },
+      {
+        "type": "text",
+        "id": "item_2_title",
+        "label": "Item 2 title",
+        "default": "Authentic Products"
+      },
+      {
+        "type": "text",
+        "id": "item_2_subtitle",
+        "label": "Item 2 subtitle",
+        "default": "100% genuine guaranteed"
+      },
+      {
+        "type": "text",
+        "id": "item_3_title",
+        "label": "Item 3 title",
+        "default": "Fast Shipping UAE"
+      },
+      {
+        "type": "text",
+        "id": "item_3_subtitle",
+        "label": "Item 3 subtitle",
+        "default": "Same day dispatch Dubai"
+      },
+      {
+        "type": "text",
+        "id": "item_4_title",
+        "label": "Item 4 title",
+        "default": "Age Verified 21+"
+      },
+      {
+        "type": "text",
+        "id": "item_4_subtitle",
+        "label": "Item 4 subtitle",
+        "default": "Strict legal compliance"
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "autoplay": true,
+    "autoplay_speed": 7,
+    "full_collection_label": "Full Collection"
+  },
+  "blocks": {
+    "slide": {
+      "badge": "GEN 2 ARRIVAL",
+      "title": "JUUL 2",
+      "subtitle": "Next-Gen Vaping.",
+      "accent_color": "#EF4444",
+      "desc": "Intelligent puff-sensors, premium glowing indicators & robust vapor draw. Hand-delivered across Dubai in under 2 hours.",
+      "cta": "Shop JUUL 2",
+      "device_finish": "graphite",
+      "spec_1_label": "Battery",
+      "spec_1_value": "250mAh+",
+      "spec_2_label": "Draw",
+      "spec_2_value": "Auto-Sensor",
+      "spec_3_label": "Indicator",
+      "spec_3_value": "Smart LED",
+      "spec_4_label": "Charge",
+      "spec_4_value": "Fast USB-C"
+    }
+  },
+  "schema": {
+    "name": "Hero 3D carousel",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Slider"
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Auto-rotate slides",
+        "default": true
+      },
+      {
+        "visible_if": "{{ section.settings.autoplay }}",
+        "type": "range",
+        "id": "autoplay_speed",
+        "label": "Change slides every",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "unit": "s",
+        "default": 7
+      },
+      {
+        "type": "header",
+        "content": "Shared"
+      },
+      {
+        "type": "text",
+        "id": "full_collection_label",
+        "label": "Secondary button label",
+        "default": "Full Collection"
+      },
+      {
+        "type": "url",
+        "id": "full_collection_url",
+        "label": "Secondary button link",
+        "info": "Shared by all slides. Defaults to the all products collection when empty."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "limit": 5,
+        "settings": [
+          {
+            "type": "text",
+            "id": "badge",
+            "label": "Badge",
+            "default": "GEN 2 ARRIVAL"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "JUUL 2"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle",
+            "default": "Next-Gen Vaping."
+          },
+          {
+            "type": "select",
+            "id": "accent_color",
+            "label": "Badge & subtitle color",
+            "options": [
+              {
+                "value": "#EF4444",
+                "label": "Red (#EF4444)"
+              },
+              {
+                "value": "#10B981",
+                "label": "Green (#10B981)"
+              }
+            ],
+            "default": "#EF4444"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "desc",
+            "label": "Description",
+            "default": "Intelligent puff-sensors, premium glowing indicators & robust vapor draw. Hand-delivered across Dubai in under 2 hours."
+          },
+          {
+            "type": "text",
+            "id": "cta",
+            "label": "Button label",
+            "default": "Shop JUUL 2"
+          },
+          {
+            "type": "url",
+            "id": "cta_url",
+            "label": "Button link",
+            "info": "Defaults to the all products collection when empty."
+          },
+          {
+            "type": "select",
+            "id": "device_finish",
+            "label": "Device finish",
+            "info": "Color of the rotating 3D device while this slide is active.",
+            "options": [
+              {
+                "value": "graphite",
+                "label": "Graphite"
+              },
+              {
+                "value": "silver",
+                "label": "Silver"
+              },
+              {
+                "value": "gold",
+                "label": "Gold"
+              }
+            ],
+            "default": "graphite"
+          },
+          {
+            "type": "header",
+            "content": "Floating specs"
+          },
+          {
+            "type": "text",
+            "id": "spec_1_label",
+            "label": "Spec 1 label",
+            "default": "Battery"
+          },
+          {
+            "type": "text",
+            "id": "spec_1_value",
+            "label": "Spec 1 value",
+            "default": "250mAh+"
+          },
+          {
+            "type": "text",
+            "id": "spec_2_label",
+            "label": "Spec 2 label",
+            "default": "Draw"
+          },
+          {
+            "type": "text",
+            "id": "spec_2_value",
+            "label": "Spec 2 value",
+            "default": "Auto-Sensor"
+          },
+          {
+            "type": "text",
+            "id": "spec_3_label",
+            "label": "Spec 3 label",
+            "default": "Indicator"
+          },
+          {
+            "type": "text",
+            "id": "spec_3_value",
+            "label": "Spec 3 value",
+            "default": "Smart LED"
+          },
+          {
+            "type": "text",
+            "id": "spec_4_label",
+            "label": "Spec 4 label",
+            "default": "Charge"
+          },
+          {
+            "type": "text",
+            "id": "spec_4_value",
+            "label": "Spec 4 value",
+            "default": "Fast USB-C"
+          }
+        ]
+      }
+    ]
+  }
+}

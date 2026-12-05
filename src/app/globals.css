@@ -1,0 +1,6 @@
+/* Order matches layout/theme.liquid: critical.css → tailwind.css → section stylesheets */
+@import "../styles/theme-critical.css";
+@import "../styles/theme-tailwind.css";
+@import "../styles/theme-sections.css";
+@import "../styles/theme-snippets.css";
+@import "../styles/port.css";

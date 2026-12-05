@@ -1,0 +1,5 @@
+/*
+ * Rules the Liquid theme expressed inline (onmouseover handlers, inline
+ * <style> in JS) that have no class in the compiled theme CSS.
+ */
+.vp-hover-red:hover { color: #ef4444; }

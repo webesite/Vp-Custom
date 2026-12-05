@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "eyebrow": "Got Questions?",
+    "heading": "Frequently Asked Questions"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "FAQ",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Got Questions?"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Frequently Asked Questions"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "faq-item"
+      }
+    ]
+  }
+}

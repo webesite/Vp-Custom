@@ -1,0 +1,108 @@
+{
+  "settings": {
+    "eyebrow": "Shop by Category",
+    "heading": "Official UAE Collections",
+    "card_cta_label": "Explore Category",
+    "card_1_title": "Juul 1 Series",
+    "card_1_desc": "Classic compact devices & signature pods",
+    "card_1_count": "4 Products",
+    "card_2_title": "Juul 2 Series",
+    "card_2_desc": "Smart next-gen technology & enhanced flavors",
+    "card_2_count": "8 Products"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Shop by category",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Shop by Category"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Official UAE Collections"
+      },
+      {
+        "type": "text",
+        "id": "card_cta_label",
+        "label": "Card button label",
+        "default": "Explore Category"
+      },
+      {
+        "type": "header",
+        "content": "Card 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_1_image",
+        "label": "Card 1 image"
+      },
+      {
+        "type": "text",
+        "id": "card_1_title",
+        "label": "Card 1 title",
+        "default": "Juul 1 Series"
+      },
+      {
+        "type": "text",
+        "id": "card_1_desc",
+        "label": "Card 1 description",
+        "default": "Classic compact devices & signature pods"
+      },
+      {
+        "type": "text",
+        "id": "card_1_count",
+        "label": "Card 1 count badge",
+        "default": "4 Products"
+      },
+      {
+        "type": "url",
+        "id": "card_1_url",
+        "label": "Card 1 link",
+        "info": "Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "Card 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_2_image",
+        "label": "Card 2 image"
+      },
+      {
+        "type": "text",
+        "id": "card_2_title",
+        "label": "Card 2 title",
+        "default": "Juul 2 Series"
+      },
+      {
+        "type": "text",
+        "id": "card_2_desc",
+        "label": "Card 2 description",
+        "default": "Smart next-gen technology & enhanced flavors"
+      },
+      {
+        "type": "text",
+        "id": "card_2_count",
+        "label": "Card 2 count badge",
+        "default": "8 Products"
+      },
+      {
+        "type": "url",
+        "id": "card_2_url",
+        "label": "Card 2 link",
+        "info": "Defaults to the all products collection when empty."
+      }
+    ],
+    "blocks": []
+  }
+}

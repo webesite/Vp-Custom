@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "product_title_heading_tag": "h2"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "t:general.product",
+    "settings": [
+      {
+        "type": "select",
+        "id": "product_title_heading_tag",
+        "label": "Product Title Heading Tag (HTML)",
+        "options": [
+          {
+            "value": "h2",
+            "label": "H2 (Default)"
+          },
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "p",
+            "label": "Paragraph (p)"
+          }
+        ],
+        "default": "h2"
+      }
+    ],
+    "blocks": []
+  }
+}

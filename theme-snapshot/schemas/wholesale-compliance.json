@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "brand_color": "#10b981",
+    "eyebrow": "Regulatory Standards",
+    "heading": "100% Compliant & Verified Operations",
+    "text": "We operate in absolute compliance with UAE and regional standards. All products in our catalog hold certifications from ESMA and local health authorities, ensuring hassle-free distribution for your business.",
+    "text_2": "We support clean, legal digital retail and only partner with registered business entities who hold valid commercial registrations in their respective countries."
+  },
+  "blocks": {
+    "requirement": {
+      "icon": "file-text",
+      "title": "Valid Trade License Required",
+      "text": "Commercial registration or trade licenses are verified before B2B account onboarding."
+    }
+  },
+  "schema": {
+    "name": "Wholesale compliance",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Accent color",
+        "default": "#10b981"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Regulatory Standards"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "100% Compliant & Verified Operations"
+      },
+      {
+        "type": "textarea",
+        "id": "text",
+        "label": "Paragraph 1",
+        "default": "We operate in absolute compliance with UAE and regional standards. All products in our catalog hold certifications from ESMA and local health authorities, ensuring hassle-free distribution for your business."
+      },
+      {
+        "type": "textarea",
+        "id": "text_2",
+        "label": "Paragraph 2",
+        "default": "We support clean, legal digital retail and only partner with registered business entities who hold valid commercial registrations in their respective countries."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "requirement",
+        "name": "Requirement",
+        "settings": [
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "default": "file-text",
+            "options": [
+              {
+                "value": "file-text",
+                "label": "Document"
+              },
+              {
+                "value": "shield-check",
+                "label": "Shield check"
+              },
+              {
+                "value": "alert-circle",
+                "label": "Alert"
+              },
+              {
+                "value": "globe",
+                "label": "Globe"
+              },
+              {
+                "value": "package",
+                "label": "Package"
+              },
+              {
+                "value": "clock",
+                "label": "Clock"
+              },
+              {
+                "value": "users",
+                "label": "Users"
+              },
+              {
+                "value": "truck",
+                "label": "Truck"
+              },
+              {
+                "value": "trending-up",
+                "label": "Trending up"
+              },
+              {
+                "value": "headphones",
+                "label": "Headphones"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Valid Trade License Required"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text",
+            "default": "Commercial registration or trade licenses are verified before B2B account onboarding."
+          }
+        ]
+      }
+    ]
+  }
+}

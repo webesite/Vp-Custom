@@ -1,0 +1,53 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact": {
+      "type": "contact-us",
+      "settings": {
+        "heading_top": "Get In",
+        "heading_accent": "Touch",
+        "subtitle": "Have questions about our products or need wholesale information? We're here to help. Reach out to us anytime.",
+        "phone_title": "Call Us",
+        "phone": "+971581499880",
+        "phone_sub": "Mon-Sat, 10am - 8pm",
+        "email_title": "Email Us",
+        "email": "vapepods.ae@gmail.com",
+        "email_sub": "24/7 Online Support",
+        "visit_title": "Visit Us",
+        "visit_detail": "Al barsha 1, Al Maheri building Dubai",
+        "visit_sub": "United Arab Emirates",
+        "social_heading": "Follow Us",
+        "social_facebook": "",
+        "social_twitter": "",
+        "social_instagram": "",
+        "social_linkedin": "",
+        "submit_label": "Send Message",
+        "success_message": "Thanks for reaching out! We'll get back to you as soon as possible."
+      }
+    },
+    "floating_socials": {
+      "type": "floating-socials",
+      "settings": {
+        "label": "Live chat",
+        "whatsapp_label": "WhatsApp",
+        "whatsapp_url": "https://wa.me/971581499880",
+        "messenger_label": "Messenger",
+        "messenger_url": "https://m.me/juuluae",
+        "phone_label": "Call Us",
+        "phone_number": "+971581499880"
+      }
+    }
+  },
+  "order": [
+    "contact",
+    "floating_socials"
+  ]
+}

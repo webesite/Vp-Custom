@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "guide_heading": "1. Collection Guide",
+    "guide_heading_tag": "h2",
+    "guide_body": "<p>Welcome to our premium collection of vapes, pods, and starter kits. Navigating the world of vaping can be overwhelming, but we've structured our catalog to make your shopping experience seamless. Whether you're a beginner looking for a simple <strong>Classic kit</strong> or an experienced user upgrading to the <strong>Original Series</strong>, our collection guide ensures you find exactly what you need.</p><p>We source only <strong>100% genuine products</strong> directly from authorized manufacturers. Our hand-picked selection guarantees optimal vapor consistency, unmatched flavor profiles, and top-tier battery safety. Each product in our catalog undergoes strict quality checks before making it to our shelves.</p><p>Use our intuitive filters above to narrow down your search by device generation, flavor profiles (ranging from Classic Menthol to Tropical Mango), and essential accessories like fast-charging magnetic docks or tactical carrying cases. If you're unsure where to start, check out our best-sellers or use the Side-by-Side Comparison tool below to find the perfect match for your lifestyle.</p>",
+    "offer_heading": "2. What We Offer",
+    "offer_heading_tag": "h2",
+    "offer_items": "Authentic Starter Kits designed for ease of use.\nPre-filled Replacement Pods in multiple nicotine strengths.\nAdvanced JUUL 2 Devices with smart LED indicators.\nPremium accessories like carrying cases and magnetic chargers.",
+    "offer_subheading": "Unmatched Variety",
+    "offer_subtext": "We curate only the highest-rated devices and flavors verified by thousands of daily users across the UAE."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "JUUL 1 collection info",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Collection guide"
+      },
+      {
+        "type": "text",
+        "id": "guide_heading",
+        "label": "Heading",
+        "default": "1. Collection Guide"
+      },
+      {
+        "type": "select",
+        "id": "guide_heading_tag",
+        "label": "Guide Heading HTML Tag",
+        "default": "h2",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "p",
+            "label": "Paragraph (p)"
+          }
+        ]
+      },
+      {
+        "type": "richtext",
+        "id": "guide_body",
+        "label": "Body",
+        "default": "<p>Welcome to our premium collection of vapes, pods, and starter kits. Navigating the world of vaping can be overwhelming, but we've structured our catalog to make your shopping experience seamless. Whether you're a beginner looking for a simple <strong>Classic kit</strong> or an experienced user upgrading to the <strong>Original Series</strong>, our collection guide ensures you find exactly what you need.</p><p>We source only <strong>100% genuine products</strong> directly from authorized manufacturers. Our hand-picked selection guarantees optimal vapor consistency, unmatched flavor profiles, and top-tier battery safety. Each product in our catalog undergoes strict quality checks before making it to our shelves.</p><p>Use our intuitive filters above to narrow down your search by device generation, flavor profiles (ranging from Classic Menthol to Tropical Mango), and essential accessories like fast-charging magnetic docks or tactical carrying cases. If you're unsure where to start, check out our best-sellers or use the Side-by-Side Comparison tool below to find the perfect match for your lifestyle.</p>"
+      },
+      {
+        "type": "header",
+        "content": "What we offer"
+      },
+      {
+        "type": "text",
+        "id": "offer_heading",
+        "label": "Heading",
+        "default": "2. What We Offer"
+      },
+      {
+        "type": "select",
+        "id": "offer_heading_tag",
+        "label": "Offer Heading HTML Tag",
+        "default": "h2",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          }
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "offer_items",
+        "label": "List items (one per line)",
+        "default": "Authentic Starter Kits designed for ease of use.\nPre-filled Replacement Pods in multiple nicotine strengths.\nAdvanced JUUL 2 Devices with smart LED indicators.\nPremium accessories like carrying cases and magnetic chargers."
+      },
+      {
+        "type": "text",
+        "id": "offer_subheading",
+        "label": "Subheading",
+        "default": "Unmatched Variety"
+      },
+      {
+        "type": "textarea",
+        "id": "offer_subtext",
+        "label": "Subheading text",
+        "default": "We curate only the highest-rated devices and flavors verified by thousands of daily users across the UAE."
+      }
+    ],
+    "blocks": []
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "eyebrow": "Engineered Perfection",
+    "heading": "Uncompromising Standards",
+    "subheading": "Every millimeter of the JUUL is optimized for reliability and seamless comfort. Built with medical-grade alloys and pure elements.",
+    "feature_1_title": "100% Authentic",
+    "feature_1_desc": "Direct brand sourcing ensures guaranteed safety and zero counterfeit products.",
+    "feature_2_title": "Express UAE Shipping",
+    "feature_2_desc": "Same-day courier dispatch inside Dubai and rapid next-day delivery to other emirates.",
+    "feature_3_title": "Age Compliant",
+    "feature_3_desc": "Strict age 21+ verification compliance at checkout and upon delivery for adult smokers.",
+    "feature_4_title": "Guaranteed Best Price",
+    "feature_4_desc": "Enjoy authentic vaping systems at highly competitive retail pricing and bulk deals."
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Features",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Engineered Perfection"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Uncompromising Standards"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Every millimeter of the JUUL is optimized for reliability and seamless comfort. Built with medical-grade alloys and pure elements."
+      },
+      {
+        "type": "header",
+        "content": "Feature 1"
+      },
+      {
+        "type": "text",
+        "id": "feature_1_title",
+        "label": "Feature 1 title",
+        "default": "100% Authentic"
+      },
+      {
+        "type": "textarea",
+        "id": "feature_1_desc",
+        "label": "Feature 1 description",
+        "default": "Direct brand sourcing ensures guaranteed safety and zero counterfeit products."
+      },
+      {
+        "type": "header",
+        "content": "Feature 2"
+      },
+      {
+        "type": "text",
+        "id": "feature_2_title",
+        "label": "Feature 2 title",
+        "default": "Express UAE Shipping"
+      },
+      {
+        "type": "textarea",
+        "id": "feature_2_desc",
+        "label": "Feature 2 description",
+        "default": "Same-day courier dispatch inside Dubai and rapid next-day delivery to other emirates."
+      },
+      {
+        "type": "header",
+        "content": "Feature 3"
+      },
+      {
+        "type": "text",
+        "id": "feature_3_title",
+        "label": "Feature 3 title",
+        "default": "Age Compliant"
+      },
+      {
+        "type": "textarea",
+        "id": "feature_3_desc",
+        "label": "Feature 3 description",
+        "default": "Strict age 21+ verification compliance at checkout and upon delivery for adult smokers."
+      },
+      {
+        "type": "header",
+        "content": "Feature 4"
+      },
+      {
+        "type": "text",
+        "id": "feature_4_title",
+        "label": "Feature 4 title",
+        "default": "Guaranteed Best Price"
+      },
+      {
+        "type": "textarea",
+        "id": "feature_4_desc",
+        "label": "Feature 4 description",
+        "default": "Enjoy authentic vaping systems at highly competitive retail pricing and bulk deals."
+      }
+    ],
+    "blocks": []
+  }
+}
