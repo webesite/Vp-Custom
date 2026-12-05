@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { SectionProps } from "../index";
 import { str, bool } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
@@ -41,7 +42,7 @@ export default async function ProductRecommendations({ section, ctx }: SectionPr
                     <WishlistButton handle={rec.handle} className="j1-wishlist-btn absolute top-3 right-3 z-10 p-2.5 rounded-full border transition-all bg-white hover:bg-zinc-100 border-zinc-200 text-zinc-400 hover:text-zinc-700 cursor-pointer">
                       <HeartIcon />
                     </WishlistButton>
-                    <a href={rec.url} className="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] group-hover:-rotate-[5deg]">
+                    <Link href={rec.url} className="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] group-hover:-rotate-[5deg]">
                       {rec.image ? (
                         <CardImage url={rec.image.url} alt={rec.image.alt || rec.title} width={rec.image.width} height={rec.image.height} className="object-contain w-full h-full drop-shadow-xl" />
                       ) : (
@@ -53,15 +54,15 @@ export default async function ProductRecommendations({ section, ctx }: SectionPr
                           <span className="block w-full h-1 bg-zinc-800 rounded-full"></span>
                         </span>
                       )}
-                    </a>
+                    </Link>
                     <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:flex items-center justify-center gap-3 pointer-events-none">
-                      <a href={rec.url} aria-label={`View ${rec.title}`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><EyeIcon /></a>
+                      <Link href={rec.url} aria-label={`View ${rec.title}`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><EyeIcon /></Link>
                       {rec.available && (
                         <AddToCartButton quiet type="submit" lines={lines} ariaLabel={`Add ${rec.title} to cart`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><CartIcon /></AddToCartButton>
                       )}
                     </div>
                     <div className="flex sm:hidden absolute bottom-3 right-3 z-10 gap-2">
-                      <a href={rec.url} aria-label={`View ${rec.title}`} className="p-2.5 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md cursor-pointer"><EyeIcon /></a>
+                      <Link href={rec.url} aria-label={`View ${rec.title}`} className="p-2.5 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md cursor-pointer"><EyeIcon /></Link>
                       {rec.available && (
                         <AddToCartButton quiet type="submit" lines={lines} ariaLabel={`Add ${rec.title} to cart`} className="p-2.5 rounded-full bg-zinc-950 text-white shadow-md cursor-pointer"><CartIcon /></AddToCartButton>
                       )}
@@ -73,7 +74,7 @@ export default async function ProductRecommendations({ section, ctx }: SectionPr
                       <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{rec.productType || "pods"}</span>
                     </div>
                     <h3 className="text-base font-bold leading-snug min-h-[2.75rem] line-clamp-2 transition-colors text-zinc-900">
-                      <a href={rec.url} className="hover:text-success cursor-pointer">{rec.title}</a>
+                      <Link href={rec.url} className="hover:text-success cursor-pointer">{rec.title}</Link>
                     </h3>
                     <p className="text-[11px] sm:text-xs font-light leading-relaxed line-clamp-2 text-zinc-500">{truncateWords(rec.description, 18)}</p>
                   </div>

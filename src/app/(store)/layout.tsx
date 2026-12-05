@@ -12,6 +12,7 @@ import { getT } from "@/lib/theme/i18n";
 import { CartProvider } from "@/components/cart/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { WishlistProvider } from "@/components/wishlist/WishlistContext";
+import { NavigationProgress } from "@/components/ui/NavigationProgress";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -86,6 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body>
+        <NavigationProgress />
         <CartProvider>
           <WishlistProvider labels={{ added: t("general.wishlist.added"), removed: t("general.wishlist.removed"), view: t("general.wishlist.view_link") }}>
             {announcements.length > 0 && (

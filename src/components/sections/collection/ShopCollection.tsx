@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { SectionProps } from "../index";
 import { bool, num, str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
@@ -160,21 +161,21 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
                       <WishlistButton handle={product.handle} className="j1-wishlist-btn absolute top-3 right-3 z-10 p-2.5 rounded-full border transition-all bg-white hover:bg-zinc-100 border-zinc-200 text-zinc-400 hover:text-zinc-700 cursor-pointer">
                         <HeartIcon />
                       </WishlistButton>
-                      <a href={product.url} className="w-full h-full flex items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
+                      <Link href={product.url} className="w-full h-full flex items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
                         {product.image ? (
                           <CardImage url={product.image.url} alt={product.image.alt || product.title} width={product.image.width} height={product.image.height} className="object-contain w-full h-full drop-shadow-md" />
                         ) : (
                           <PlaceholderSvg name="product-1" className="object-contain w-full h-full" />
                         )}
-                      </a>
+                      </Link>
                       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:flex items-center justify-center gap-3 pointer-events-none">
-                        <a href={product.url} aria-label={`View ${product.title}`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><EyeIcon /></a>
+                        <Link href={product.url} aria-label={`View ${product.title}`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><EyeIcon /></Link>
                         {product.available && (
                           <AddToCartButton quiet type="submit" lines={lines} ariaLabel={`Add ${product.title} to cart`} className="pointer-events-auto p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><CartIcon /></AddToCartButton>
                         )}
                       </div>
                       <div className="flex sm:hidden absolute bottom-3 right-3 z-10 gap-2">
-                        <a href={product.url} aria-label={`View ${product.title}`} className="p-2.5 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md cursor-pointer"><EyeIcon /></a>
+                        <Link href={product.url} aria-label={`View ${product.title}`} className="p-2.5 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md cursor-pointer"><EyeIcon /></Link>
                         {product.available && (
                           <AddToCartButton quiet type="submit" lines={lines} ariaLabel={`Add ${product.title} to cart`} className="p-2.5 rounded-full bg-zinc-950 text-white shadow-md cursor-pointer"><CartIcon /></AddToCartButton>
                         )}
@@ -186,7 +187,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
                         {product.productType && <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{product.productType}</span>}
                       </div>
                       <h3 className="text-base font-bold leading-snug min-h-[2.75rem] line-clamp-2 transition-colors text-zinc-900">
-                        <a href={product.url} className="product-title-link transition-colors cursor-pointer vp-hover-red" style={{ transition: "color 0.2s ease" }}>{product.title}</a>
+                        <Link href={product.url} className="product-title-link transition-colors cursor-pointer vp-hover-red" style={{ transition: "color 0.2s ease" }}>{product.title}</Link>
                       </h3>
                       <p className="text-[11px] sm:text-xs font-light leading-relaxed line-clamp-2 text-zinc-500">{truncateWords(product.description, 18)}</p>
                     </div>

@@ -8,6 +8,7 @@ import { getSiteSettings } from "@/lib/data/site-config";
 import { getThemeSettings } from "@/lib/theme/store";
 import { imageUrl } from "@/lib/theme/settings";
 import { sql } from "@/lib/db";
+import { NavigationProgress } from "@/components/ui/NavigationProgress";
 import { AdminShell } from "./_components/shell";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +37,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <html lang="en">
       <body className="vp-admin">
+        <NavigationProgress />
         {me ? (
           <AdminShell newOrders={newOrders} me={{ name: me.name, isOwner: me.isOwner, perms: me.perms }} demoMode={isAdminDemoMode()} logoUrl={logoUrl}>
             {children}
