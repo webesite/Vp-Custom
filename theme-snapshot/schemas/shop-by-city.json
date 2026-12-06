@@ -1,0 +1,123 @@
+{
+  "settings": {
+    "eyebrow": "Across the UAE",
+    "heading": "Shop by City",
+    "subheading": "",
+    "count_label": "products",
+    "icon": "pin"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Shop by city / brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Across the UAE"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Shop by City"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "count_label",
+        "label": "Product count word",
+        "default": "products"
+      },
+      {
+        "type": "select",
+        "id": "icon",
+        "label": "Card icon",
+        "options": [
+          {
+            "value": "pin",
+            "label": "Location pin"
+          },
+          {
+            "value": "tag",
+            "label": "Tag"
+          }
+        ],
+        "default": "pin"
+      },
+      {
+        "type": "header",
+        "content": "City 1"
+      },
+      {
+        "type": "collection",
+        "id": "city_1_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
+        "type": "text",
+        "id": "city_1_label",
+        "label": "Label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "City 2"
+      },
+      {
+        "type": "collection",
+        "id": "city_2_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
+        "type": "text",
+        "id": "city_2_label",
+        "label": "Label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "City 3"
+      },
+      {
+        "type": "collection",
+        "id": "city_3_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
+        "type": "text",
+        "id": "city_3_label",
+        "label": "Label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "City 4"
+      },
+      {
+        "type": "collection",
+        "id": "city_4_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
+        "type": "text",
+        "id": "city_4_label",
+        "label": "Label",
+        "info": "Leave empty to use the collection title."
+      }
+    ]
+  }
+}

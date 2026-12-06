@@ -62,6 +62,12 @@
         "id": "full_collection_url",
         "label": "Secondary button link",
         "info": "Shared by all slides. Defaults to the all products collection when empty."
+      },
+      {
+        "type": "text",
+        "id": "background_word",
+        "label": "Large background word",
+        "info": "Leave empty to hide."
       }
     ],
     "blocks": [
@@ -70,6 +76,12 @@
         "name": "Slide",
         "limit": 5,
         "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "Shown instead of the drawn device."
+          },
           {
             "type": "text",
             "id": "badge",

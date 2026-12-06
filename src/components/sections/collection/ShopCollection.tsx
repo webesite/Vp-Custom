@@ -107,6 +107,8 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
               <div id={`shop-suggest-${section.id}`} data-shop-suggest className="hidden absolute top-full left-0 right-0 mt-2 z-30 rounded-2xl border border-zinc-200 bg-white shadow-xl overflow-hidden"></div>
             </form>
 
+            {/* JUUL 1 / JUUL 2 filter: hidden when both labels are empty */}
+            {(str(s, "juul1_label") || str(s, "juul2_label")) && (
             <div className="relative min-w-0">
               <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-hide" role="group" aria-label={str(s, "generation_label")}>
                 <span className="text-[10px] uppercase font-bold tracking-wider mr-2 hidden sm:inline text-zinc-400">{str(s, "generation_label")}:</span>
@@ -116,6 +118,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
               </div>
               <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent sm:hidden" aria-hidden="true"></div>
             </div>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-dashed border-zinc-200">
@@ -150,7 +153,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
                     data-version={version}
                   >
                     <div className="w-full aspect-square sm:aspect-auto sm:h-56 rounded-2xl border relative overflow-hidden flex items-center justify-center transition-colors bg-zinc-50 border-zinc-100">
-                      {version === "juul2" ? (
+                      {!str(s, `${version}_tag`) ? null : version === "juul2" ? (
                         <span className="absolute top-3 left-3 z-10 border backdrop-blur-md text-[8px] uppercase font-black tracking-widest px-2 py-0.5 rounded-full bg-[#EF4444]/10 border-[#EF4444]/20 text-[#EF4444]">{str(s, "juul2_tag")}</span>
                       ) : (
                         <span className="absolute top-3 left-3 z-10 border backdrop-blur-md text-[8px] uppercase font-black tracking-widest px-2 py-0.5 rounded-full bg-brand/10 border-brand/20 text-brand">{str(s, "juul1_tag")}</span>

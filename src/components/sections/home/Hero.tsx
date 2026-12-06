@@ -1,6 +1,6 @@
 import type { SectionProps } from "../index";
 import { orderedBlocks } from "@/lib/theme/store";
-import { bool, linkUrl, num, str } from "@/lib/theme/settings";
+import { bool, imageUrl, linkUrl, num, str } from "@/lib/theme/settings";
 import { getContentItems } from "@/lib/data/site-config";
 import { HeroClient, type HeroSlide } from "./HeroClient";
 
@@ -18,6 +18,7 @@ export default async function Hero({ section }: SectionProps) {
     ctaUrl: linkUrl(str(b.settings, "cta_url"), "/collections/all"),
     finish: str(b.settings, "device_finish", "graphite"),
     specs: [1, 2, 3, 4].map((n) => ({ label: str(b.settings, `spec_${n}_label`), value: str(b.settings, `spec_${n}_value`) })),
+    image: str(b.settings, "image") ? imageUrl(str(b.settings, "image"), 900) : "",
   }));
 
   const dbSlides = await getContentItems("hero_slide").catch(() => []);
@@ -35,6 +36,7 @@ export default async function Hero({ section }: SectionProps) {
           ctaUrl: linkUrl(m.fields.button_link || fb?.ctaUrl || "/collections/all", "/collections/all"),
           finish: fb?.finish || "graphite",
           specs: fb?.specs || [],
+          image: fb?.image || "",
         };
       })
     : themeSlides;
@@ -47,6 +49,7 @@ export default async function Hero({ section }: SectionProps) {
       interval={num(s, "autoplay_speed", 7) * 1000}
       fullLabel={str(s, "full_collection_label")}
       fullUrl={linkUrl(str(s, "full_collection_url"), "/collections/all")}
+      backgroundWord={str(s, "background_word")}
     />
   );
 }

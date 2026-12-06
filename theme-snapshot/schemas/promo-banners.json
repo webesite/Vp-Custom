@@ -1,0 +1,221 @@
+{
+  "settings": {
+    "count_label": "products",
+    "banner_1_cta": "Shop now",
+    "banner_1_style": "dark",
+    "banner_2_cta": "Shop now",
+    "banner_2_style": "rose",
+    "banner_3_cta": "Shop now",
+    "banner_3_style": "rose"
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Promo banners",
+    "settings": [
+      {
+        "type": "text",
+        "id": "count_label",
+        "label": "Product count word",
+        "default": "products"
+      },
+      {
+        "type": "header",
+        "content": "Banner 1"
+      },
+      {
+        "type": "collection",
+        "id": "banner_1_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this banner."
+      },
+      {
+        "type": "text",
+        "id": "banner_1_eyebrow",
+        "label": "Eyebrow",
+        "info": "Leave empty to show the product count."
+      },
+      {
+        "type": "text",
+        "id": "banner_1_title",
+        "label": "Title",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "textarea",
+        "id": "banner_1_text",
+        "label": "Text",
+        "info": "Leave empty to use the collection description."
+      },
+      {
+        "type": "text",
+        "id": "banner_1_cta",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "text",
+        "id": "banner_1_url",
+        "label": "Link",
+        "info": "Leave empty to link to the collection."
+      },
+      {
+        "type": "select",
+        "id": "banner_1_style",
+        "label": "Colour",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "brand",
+            "label": "Brand green"
+          },
+          {
+            "value": "rose",
+            "label": "Rose"
+          }
+        ],
+        "default": "dark"
+      },
+      {
+        "type": "image_picker",
+        "id": "banner_1_image",
+        "label": "Image",
+        "info": "Leave empty to use the collection's product images."
+      },
+      {
+        "type": "header",
+        "content": "Banner 2"
+      },
+      {
+        "type": "collection",
+        "id": "banner_2_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this banner."
+      },
+      {
+        "type": "text",
+        "id": "banner_2_eyebrow",
+        "label": "Eyebrow",
+        "info": "Leave empty to show the product count."
+      },
+      {
+        "type": "text",
+        "id": "banner_2_title",
+        "label": "Title",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "textarea",
+        "id": "banner_2_text",
+        "label": "Text",
+        "info": "Leave empty to use the collection description."
+      },
+      {
+        "type": "text",
+        "id": "banner_2_cta",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "text",
+        "id": "banner_2_url",
+        "label": "Link",
+        "info": "Leave empty to link to the collection."
+      },
+      {
+        "type": "select",
+        "id": "banner_2_style",
+        "label": "Colour",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "brand",
+            "label": "Brand green"
+          },
+          {
+            "value": "rose",
+            "label": "Rose"
+          }
+        ],
+        "default": "rose"
+      },
+      {
+        "type": "image_picker",
+        "id": "banner_2_image",
+        "label": "Image",
+        "info": "Leave empty to use the collection's product images."
+      },
+      {
+        "type": "header",
+        "content": "Banner 3"
+      },
+      {
+        "type": "collection",
+        "id": "banner_3_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this banner."
+      },
+      {
+        "type": "text",
+        "id": "banner_3_eyebrow",
+        "label": "Eyebrow",
+        "info": "Leave empty to show the product count."
+      },
+      {
+        "type": "text",
+        "id": "banner_3_title",
+        "label": "Title",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "textarea",
+        "id": "banner_3_text",
+        "label": "Text",
+        "info": "Leave empty to use the collection description."
+      },
+      {
+        "type": "text",
+        "id": "banner_3_cta",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "text",
+        "id": "banner_3_url",
+        "label": "Link",
+        "info": "Leave empty to link to the collection."
+      },
+      {
+        "type": "select",
+        "id": "banner_3_style",
+        "label": "Colour",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "brand",
+            "label": "Brand green"
+          },
+          {
+            "value": "rose",
+            "label": "Rose"
+          }
+        ],
+        "default": "rose"
+      },
+      {
+        "type": "image_picker",
+        "id": "banner_3_image",
+        "label": "Image",
+        "info": "Leave empty to use the collection's product images."
+      }
+    ]
+  }
+}

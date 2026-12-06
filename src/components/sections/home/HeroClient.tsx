@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type HeroSlide = {
   id: string; badge: string; title: string; subtitle: string; accent: string; desc: string;
   cta: string; ctaUrl: string; finish: string; specs: { label: string; value: string }[];
+  /** Product photo shown instead of the drawn device (already a resolved URL). */
+  image?: string;
 };
 
 const FINISHES: Record<string, { front: string; back: string; side: string }> = {
@@ -26,7 +28,7 @@ const Sparkle = () => (
   <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg>
 );
 
-export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, fullUrl }: { sectionId: string; slides: HeroSlide[]; autoplay: boolean; interval: number; fullLabel: string; fullUrl: string }) {
+export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, fullUrl, backgroundWord = "" }: { sectionId: string; slides: HeroSlide[]; autoplay: boolean; interval: number; fullLabel: string; fullUrl: string; backgroundWord?: string }) {
   const total = slides.length;
   const [cur, setCur] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
@@ -63,9 +65,11 @@ export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, f
         ))}
       </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none font-black tracking-tighter hidden sm:block text-zinc-200/30" style={{ fontSize: "clamp(160px,22vw,380px)", lineHeight: 1 }} aria-hidden="true">
-        JUUL
-      </div>
+      {backgroundWord && (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none font-black tracking-tighter hidden sm:block text-zinc-200/30" style={{ fontSize: "clamp(160px,22vw,380px)", lineHeight: 1, whiteSpace: "nowrap" }} aria-hidden="true">
+          {backgroundWord}
+        </div>
+      )}
 
       <div
         className="hero-glow-orb absolute top-1/4 left-1/2 -translate-x-1/2 w-[280px] h-[280px] sm:w-[700px] sm:h-[700px] rounded-full pointer-events-none transition-colors duration-1000 will-change-transform"
@@ -162,6 +166,25 @@ export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, f
               ))}
             </div>
 
+            {active.image ? (
+              <div className="relative z-10 flex items-center justify-center pointer-events-none" style={{ width: "min(78vw, 420px)", height: "min(78vw, 420px)" }}>
+                <div className="hero-halo absolute left-1/2 top-1/2 rounded-full pointer-events-none" style={{ width: "90%", height: "90%", background: `radial-gradient(circle,${accent} 0%,transparent 65%)`, opacity: 0.22, transform: "translate(-50%,-50%)", filter: "blur(10px)" }}></div>
+                {slides.map((b, i) =>
+                  b.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={b.id}
+                      src={b.image}
+                      alt={b.title}
+                      width={840}
+                      height={840}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      style={{ position: "absolute", inset: "6%", width: "88%", height: "88%", objectFit: "contain", borderRadius: "2rem", background: "#fff", padding: "6%", boxShadow: "0 30px 60px rgba(9,9,11,0.18)", opacity: i === cur ? 1 : 0, transform: i === cur ? "rotate(-4deg) scale(1)" : "rotate(-10deg) scale(0.92)", transition: "opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1)" }}
+                    />
+                  ) : null,
+                )}
+              </div>
+            ) : (
             <div className="relative z-10 w-[44px] h-[340px] flex items-center justify-center pointer-events-none will-change-transform scale-[0.85] sm:scale-[1.15] lg:scale-[1.35]" style={{ perspective: "1200px" }}>
               <div className="hero-halo absolute left-1/2 top-1/2 w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] rounded-full transition-colors duration-700 pointer-events-none" style={{ background: `radial-gradient(circle,${accent} 0%,transparent 65%)`, opacity: 0.2, transform: "translate(-50%,-50%) translateZ(-40px)", filter: "blur(10px)" }}></div>
               <div className="absolute top-[102%] left-1/2 -translate-x-1/2 w-[54px] h-[24px] rounded-[50%]" style={{ background: "rgba(0,0,0,0.15)", boxShadow: "0 0 15px 5px rgba(0,0,0,0.1)", transform: "translateY(40px) rotateX(90deg)", filter: "blur(4px)" }}></div>
@@ -181,7 +204,6 @@ export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, f
                   <div className="w-full h-[15%] bg-zinc-950 relative rounded-t-[2px] border-b-[1.5px] border-black/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.02)]"></div>
                   <div className="hero-device-back w-full flex-1 relative rounded-b-[2px] shadow-[inset_0_0_12px_rgba(0,0,0,0.3)]" style={{ background: finish.back }}>
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-zinc-950 rotate-45 border-[1.5px] border-black/40 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]"></div>
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[7px] tracking-widest opacity-40 rotate-90 font-black text-black select-none">JUUL</div>
                   </div>
                 </div>
 
@@ -195,6 +217,7 @@ export function HeroClient({ sectionId, slides, autoplay, interval, fullLabel, f
                 ))}
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>

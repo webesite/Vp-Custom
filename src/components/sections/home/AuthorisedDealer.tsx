@@ -56,7 +56,7 @@ export default async function AuthorisedDealer({ section }: SectionProps) {
                 <div className="relative z-10 flex flex-col items-center text-center p-3">
                   <svg className="w-8 h-8 text-brand mb-1.5 animate-pulse" style={{ filter: "drop-shadow(0 2px 8px color-mix(in srgb, var(--color-brand) 40%, transparent))" }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
                   <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.22em] text-brand leading-none">OFFICIAL</span>
-                  <span className="text-[10px] sm:text-[11.5px] font-black uppercase tracking-[0.12em] text-white mt-1 leading-none">JUUL</span>
+                  <span className="text-[10px] sm:text-[11.5px] font-black uppercase tracking-[0.12em] text-white mt-1 leading-none">{str(s, "shield_label", "JUUL")}</span>
                   <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.22em] text-brand mt-1 leading-none">GUARANTEE</span>
                   <div className="w-7 h-px bg-brand/30 my-1.5"></div>
                   <span className="text-[6.5px] sm:text-[7.5px] font-mono tracking-widest text-zinc-400 uppercase">ESTD 2021</span>

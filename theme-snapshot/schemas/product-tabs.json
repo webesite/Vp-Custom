@@ -1,0 +1,139 @@
+{
+  "settings": {
+    "eyebrow": "Shop Online",
+    "heading": "Shop the Range",
+    "subheading": "",
+    "view_all_label": "View all",
+    "add_to_cart_label": "Add to cart",
+    "products_limit": 8
+  },
+  "blocks": {},
+  "schema": {
+    "name": "Product tabs",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section header"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Shop Online"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Shop the Range"
+      },
+      {
+        "type": "textarea",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "view_all_label",
+        "label": "View all button label",
+        "default": "View all"
+      },
+      {
+        "type": "text",
+        "id": "add_to_cart_label",
+        "label": "Add to cart label",
+        "default": "Add to cart"
+      },
+      {
+        "type": "range",
+        "id": "products_limit",
+        "label": "Products per tab",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "header",
+        "content": "Tab 1"
+      },
+      {
+        "type": "collection",
+        "id": "tab_1_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this tab."
+      },
+      {
+        "type": "text",
+        "id": "tab_1_label",
+        "label": "Tab label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "Tab 2"
+      },
+      {
+        "type": "collection",
+        "id": "tab_2_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this tab."
+      },
+      {
+        "type": "text",
+        "id": "tab_2_label",
+        "label": "Tab label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "Tab 3"
+      },
+      {
+        "type": "collection",
+        "id": "tab_3_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this tab."
+      },
+      {
+        "type": "text",
+        "id": "tab_3_label",
+        "label": "Tab label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "Tab 4"
+      },
+      {
+        "type": "collection",
+        "id": "tab_4_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this tab."
+      },
+      {
+        "type": "text",
+        "id": "tab_4_label",
+        "label": "Tab label",
+        "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "header",
+        "content": "Tab 5"
+      },
+      {
+        "type": "collection",
+        "id": "tab_5_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this tab."
+      },
+      {
+        "type": "text",
+        "id": "tab_5_label",
+        "label": "Tab label",
+        "info": "Leave empty to use the collection title."
+      }
+    ]
+  }
+}

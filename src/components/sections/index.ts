@@ -16,6 +16,9 @@ import Juul360Viewer from "./home/Juul360Viewer";
 import HappyClients from "./home/HappyClients";
 import BlogSection from "./home/BlogSection";
 import FloatingSocials from "./home/FloatingSocials";
+import ProductTabs from "./home/ProductTabs";
+import PromoBanners from "./home/PromoBanners";
+import ShopByCity from "./home/ShopByCity";
 import ShopCollection from "./collection/ShopCollection";
 import { Juul1CollectionGrid, Juul2CollectionGrid } from "./collection/CollectionGrid";
 import Juul1Info from "./collection/Juul1Info";
@@ -84,6 +87,9 @@ export const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   "happy-clients": HappyClients,
   "blog-section": BlogSection,
   "floating-socials": FloatingSocials,
+  "product-tabs": ProductTabs,
+  "promo-banners": PromoBanners,
+  "shop-by-city": ShopByCity,
   collection: ShopCollection,
   "juul1-collection-grid": Juul1CollectionGrid,
   "juul2-collection-grid": Juul2CollectionGrid,

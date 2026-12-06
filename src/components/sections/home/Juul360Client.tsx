@@ -18,7 +18,7 @@ const ICONS = [
 
 const specIndex = (r: number) => (r >= 315 || r < 45 ? 0 : r < 135 ? 1 : r < 225 ? 2 : 3);
 
-export function Juul360Client({ sectionId, text, specs }: { sectionId: string; text: { canvasLabel: string; eyebrow: string; heading: string; subheading: string; colorLabel: string }; specs: { title: string; desc: string }[] }) {
+export function Juul360Client({ sectionId, text, specs, image = "", imageAlt = "" }: { sectionId: string; text: { canvasLabel: string; eyebrow: string; heading: string; subheading: string; colorLabel: string }; specs: { title: string; desc: string }[]; image?: string; imageAlt?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const device = useRef<HTMLDivElement>(null);
   const readout = useRef<HTMLSpanElement>(null);
@@ -96,6 +96,28 @@ export function Juul360Client({ sectionId, text, specs }: { sectionId: string; t
               <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
               Click &amp; Drag Left-Right to Spin
             </span>
+            {image ? (
+            /* Product photo on a spinning card: the front shows the photo, the back shows it mirrored */
+            <div ref={device} data-j360-device className="relative flex items-center justify-center pointer-events-none transition-all duration-75" style={{ width: 280, height: 340, transformStyle: "preserve-3d", perspective: "1200px", transform: `scale(${zoom})` }}>
+              <div className="absolute left-1/2 -translate-x-1/2 rounded-[50%]" style={{ top: "100%", width: 180, height: 24, background: "rgba(0,0,0,0.12)", filter: "blur(8px)" }}></div>
+              <div ref={box} data-j360-box className="absolute inset-0 w-full h-full" style={{ transformStyle: "preserve-3d", transform: "rotateY(0deg)" }}>
+                {[0, 180].map((deg) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={deg}
+                    src={image}
+                    alt={deg ? "" : imageAlt}
+                    aria-hidden={deg ? true : undefined}
+                    draggable={false}
+                    width={840}
+                    height={840}
+                    loading="lazy"
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: deg ? "rotateY(180deg) scaleX(-1)" : "translateZ(1px)", mixBlendMode: "multiply", filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.18))" }}
+                  />
+                ))}
+              </div>
+            </div>
+            ) : (
             <div ref={device} data-j360-device className="relative w-[44px] h-[340px] flex items-center justify-center pointer-events-none transition-all duration-75" style={{ transformStyle: "preserve-3d", perspective: "1200px", transform: `scale(${zoom})` }}>
               <div className="absolute top-[102%] left-1/2 -translate-x-1/2 w-[54px] h-[24px] rounded-[50%]" style={{ background: "rgba(0,0,0,0.15)", boxShadow: "0 0 15px 5px rgba(0,0,0,0.1)", transform: "translateY(10px) rotateX(90deg)", filter: "blur(4px)" }}></div>
               <div ref={box} data-j360-box className="absolute inset-0 w-full h-full" style={{ transformStyle: "preserve-3d", transform: "rotateY(0deg)" }}>
@@ -112,7 +134,6 @@ export function Juul360Client({ sectionId, text, specs }: { sectionId: string; t
                   <div className="w-full h-[15%] bg-zinc-950 relative rounded-t-[2px] border-b-[1.5px] border-black/60 shadow-[inset_0_2px_4px_rgba(255,255,255,0.02)]"></div>
                   <div className="w-full flex-1 relative rounded-b-[2px] shadow-[inset_0_0_12px_rgba(0,0,0,0.3)]" style={{ background: "linear-gradient(160deg, #a1a1aa, #d4d4d8)" }}>
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-zinc-950 rotate-45 border-[1.5px] border-black/40 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]"></div>
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[7px] tracking-widest opacity-40 rotate-90 font-black text-black select-none">JUUL</div>
                   </div>
                 </div>
                 {[{ t: "rotateY(-90deg) translateZ(22px)", f: "brightness(0.65)", b: "border-r" }, { t: "rotateY(90deg) translateZ(22px)", f: "brightness(0.4)", b: "border-l" }].map((face, i) => (
@@ -125,6 +146,7 @@ export function Juul360Client({ sectionId, text, specs }: { sectionId: string; t
                 ))}
               </div>
             </div>
+            )}
           </div>
           <div className="w-full max-w-sm mt-6 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4">

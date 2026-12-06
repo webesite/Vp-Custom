@@ -19,6 +19,17 @@
     "name": "360 viewer",
     "settings": [
       {
+        "type": "image_picker",
+        "id": "device_image",
+        "label": "Device image",
+        "info": "Product photo to spin. Leave empty to show the drawn device."
+      },
+      {
+        "type": "text",
+        "id": "device_image_alt",
+        "label": "Device image alt text"
+      },
+      {
         "type": "text",
         "id": "canvas_label",
         "label": "Canvas label",
