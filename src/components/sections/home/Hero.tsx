@@ -1,8 +1,9 @@
 import type { SectionProps } from "../index";
 import { orderedBlocks } from "@/lib/theme/store";
-import { bool, imageUrl, linkUrl, num, str } from "@/lib/theme/settings";
+import { bool, imageUrl, linkUrl, num, refHandle, str } from "@/lib/theme/settings";
+import { getCollectionProducts } from "@/lib/data/products";
 import { getContentItems } from "@/lib/data/site-config";
-import { HeroClient, type HeroSlide } from "./HeroClient";
+import { HeroClient, type HeroSide, type HeroSlide } from "./HeroClient";
 
 /** sections/hero.liquid */
 export default async function Hero({ section }: SectionProps) {
@@ -41,8 +42,30 @@ export default async function Hero({ section }: SectionProps) {
       })
     : themeSlides;
 
+  // two promo cards beside the slider, each filled from a collection unless overridden
+  const sideSlots = [1, 2].map((n) => ({ n, handle: refHandle(str(s, `side_${n}_collection`)) })).filter((c) => c.handle);
+  const sideData = await Promise.all(sideSlots.map((c) => getCollectionProducts(c.handle, 1).catch(() => ({ collection: null, products: [] }))));
+  const sides: HeroSide[] = sideSlots
+    .map((c, k) => ({ ...c, ...sideData[k] }))
+    .filter((c) => c.collection)
+    .map((c) => {
+      const own = str(s, `side_${c.n}_image`);
+      const first = c.products.find((p) => p.image);
+      return {
+        id: `side-${c.n}`,
+        eyebrow: str(s, `side_${c.n}_eyebrow`),
+        title: str(s, `side_${c.n}_title`) || c.collection!.title,
+        text: str(s, `side_${c.n}_text`),
+        cta: str(s, `side_${c.n}_cta`, "Shop now"),
+        url: linkUrl(str(s, `side_${c.n}_url`), c.collection!.url),
+        image: own ? imageUrl(own, 500) : first ? imageUrl(first.image!.url, 500) : "",
+        tone: c.n === 2 ? "brand" : "light",
+      };
+    });
+
   return (
     <HeroClient
+      sides={sides}
       sectionId={section.id}
       slides={slides}
       autoplay={bool(s, "autoplay")}

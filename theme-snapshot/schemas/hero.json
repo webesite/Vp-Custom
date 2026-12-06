@@ -24,7 +24,7 @@
     }
   },
   "schema": {
-    "name": "Hero 3D carousel",
+    "name": "Hero slider + promo cards",
     "settings": [
       {
         "type": "header",
@@ -64,10 +64,92 @@
         "info": "Shared by all slides. Defaults to the all products collection when empty."
       },
       {
+        "type": "header",
+        "content": "Promo card 1 (white)"
+      },
+      {
+        "type": "collection",
+        "id": "side_1_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
         "type": "text",
-        "id": "background_word",
-        "label": "Large background word",
-        "info": "Leave empty to hide."
+        "id": "side_1_eyebrow",
+        "label": "Small label"
+      },
+      {
+        "type": "text",
+        "id": "side_1_title",
+        "label": "Title",
+        "info": "Defaults to the collection title."
+      },
+      {
+        "type": "textarea",
+        "id": "side_1_text",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "side_1_cta",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "side_1_url",
+        "label": "Button link",
+        "info": "Defaults to the collection."
+      },
+      {
+        "type": "image_picker",
+        "id": "side_1_image",
+        "label": "Image",
+        "info": "Defaults to the collection's first product photo."
+      },
+      {
+        "type": "header",
+        "content": "Promo card 2 (green)"
+      },
+      {
+        "type": "collection",
+        "id": "side_2_collection",
+        "label": "Collection",
+        "info": "Leave empty to hide this card."
+      },
+      {
+        "type": "text",
+        "id": "side_2_eyebrow",
+        "label": "Small label"
+      },
+      {
+        "type": "text",
+        "id": "side_2_title",
+        "label": "Title",
+        "info": "Defaults to the collection title."
+      },
+      {
+        "type": "textarea",
+        "id": "side_2_text",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "side_2_cta",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "side_2_url",
+        "label": "Button link",
+        "info": "Defaults to the collection."
+      },
+      {
+        "type": "image_picker",
+        "id": "side_2_image",
+        "label": "Image",
+        "info": "Defaults to the collection's first product photo."
       }
     ],
     "blocks": [
@@ -80,7 +162,7 @@
             "type": "image_picker",
             "id": "image",
             "label": "Product image",
-            "info": "Shown instead of the drawn device."
+            "info": "Shown floating on the right, and as the slide thumbnail."
           },
           {
             "type": "text",
