@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export type ClientCartLine = import("@/lib/data/cart").CartLine;
 export type ClientCart = {
@@ -33,6 +34,14 @@ async function call(body?: unknown): Promise<ClientCart | null> {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<ClientCart | null>(null);
   const [isOpen, setOpen] = useState(false);
+  const pathname = usePathname();
+  // the checkout and cart pages already show the cart, so the drawer never opens there
+  const onCartPage = /^\/(checkout|cart)(\/|$)/.test(pathname ?? "");
+
+  // close the drawer whenever the page changes (e.g. after "Proceed to checkout")
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const refresh = useCallback(async () => {
     try {
@@ -56,9 +65,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const add = useCallback(async (lines: AddLine[], openAfter = true) => {
     const c = await call({ action: "add", lines });
     setCart(c);
-    if (openAfter) setOpen(true);
+    if (openAfter && !onCartPage) setOpen(true);
     return c;
-  }, []);
+  }, [onCartPage]);
 
   const changeLine = useCallback(async (lineId: string, quantity: number) => {
     try {
@@ -77,14 +86,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       cart,
       count: cart?.totalQuantity ?? 0,
       isOpen,
-      openDrawer: () => setOpen(true),
+      // on checkout the header cart icon goes to the full cart page instead
+      openDrawer: () => {
+        if (!onCartPage) setOpen(true);
+        else if (pathname?.startsWith("/checkout")) window.location.assign("/cart");
+      },
       closeDrawer: () => setOpen(false),
       add,
       changeLine,
       setNote,
       refresh,
     }),
-    [cart, isOpen, add, changeLine, setNote, refresh],
+    [cart, isOpen, add, changeLine, setNote, refresh, onCartPage, pathname],
   );
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }

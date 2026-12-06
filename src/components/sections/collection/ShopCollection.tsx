@@ -76,6 +76,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     compare: p.compareAtPrice,
     available: p.available,
     variantId: p.variant?.available ? p.variant.id : null,
+    needsChoice: [p.metafields["vape.flavors"], p.metafields["vape.nicotine_options"]].some((m) => Array.isArray(m) && m.length > 0),
     ...(() => {
       const opts = options.get(parseGid(p.id, "Product") ?? 0) ?? {};
       const rest = Object.fromEntries(Object.entries(opts).filter(([name]) => !isColour(name)));

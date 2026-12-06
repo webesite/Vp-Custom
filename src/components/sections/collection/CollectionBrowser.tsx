@@ -18,6 +18,8 @@ export type BrowserItem = {
   compare: number;
   available: boolean;
   variantId: string | null;
+  /** Has flavours / nicotine to pick, so the card sends the customer to the product page. */
+  needsChoice?: boolean;
   /** Colour families, e.g. ["black", "blue"]. */
   colours: string[];
   /** Other variant options by name, e.g. { Flavour: ["Mint", "Mango"], "Nicotine Strength": ["20mg"] }. */
@@ -427,7 +429,9 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
                         <span className="vp-bs-card__now">{money(p.price)}</span>
                         {pct > 0 && <span className="vp-bs-card__was">{money(p.compare)}</span>}
                       </div>
-                      {p.available && p.variantId ? (
+                      {p.available && p.needsChoice ? (
+                        <Link href={p.url} className="vp-bs-card__add">Choose flavour</Link>
+                      ) : p.available && p.variantId ? (
                         <AddToCartButton lines={[{ merchandiseId: p.variantId, quantity: 1 }]} ariaLabel={`Add ${p.title} to cart`} className="vp-bs-card__add">
                           <Icon d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0" className="vp-bs-card__bag" />
                           {labels.addToCart}
