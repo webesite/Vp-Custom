@@ -12,7 +12,7 @@
 .vp-hero__layout {
   display: grid;
   gap: 16px;
-  max-width: 1360px;
+  max-width: var(--site-max, 1360px);
   margin: 0 auto;
 }
 @media (min-width: 1024px) {
@@ -356,4 +356,9 @@
   .vp-hero__media img,
   .vp-hero__card,
   .vp-hero__card-img { transition: none; transform: none; }
+}
+
+/* line the hero up with the floating header (92% wide from 640px) */
+@media (min-width: 640px) {
+  .vp-hero { padding-left: 4vw; padding-right: 4vw; }
 }

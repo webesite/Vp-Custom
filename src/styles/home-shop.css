@@ -6,7 +6,7 @@
 .vp-shop--white { background: #fff; }
 .vp-shop--soft { background: #fafafa; border-top: 1px solid rgb(228 228 231 / .8); border-bottom: 1px solid rgb(228 228 231 / .8); }
 .vp-shop--tight { padding: 1rem 0 2rem; }
-.vp-shop__inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+.vp-shop__inner { max-width: var(--site-max, 80rem); margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 640px) { .vp-shop { padding: 4rem 0; } .vp-shop__inner { padding: 0 1.5rem; } .vp-shop--tight { padding: 1rem 0 3rem; } }
 @media (min-width: 1024px) { .vp-shop { padding: 5rem 0; } }
 

@@ -3,6 +3,7 @@ import type { SectionProps } from "../index";
 import { linkUrl, refHandle, str } from "@/lib/theme/settings";
 import { getCollectionProducts } from "@/lib/data/products";
 import { ShopImage } from "@/components/ui/ShopImage";
+import { ShopSectionHeader } from "./shop/ProductCardMini";
 
 const STYLES = new Set(["dark", "brand", "rose"]);
 
@@ -32,8 +33,9 @@ export default async function PromoBanners({ section }: SectionProps) {
     });
   if (!banners.length) return null;
   return (
-    <section className="vp-shop vp-shop--white vp-shop--tight">
+    <section className={`vp-shop vp-shop--white${str(s, "heading") ? "" : " vp-shop--tight"}`}>
       <div className="vp-shop__inner">
+        {str(s, "heading") && <ShopSectionHeader eyebrow={str(s, "eyebrow")} heading={str(s, "heading")} subheading={str(s, "subheading")} />}
         <div className={`vp-promos vp-promos--${banners.length}`}>
           {banners.map((b) => (
             <Link key={b.n} href={b.href} className={`vp-promo vp-promo--${b.style}`}>
