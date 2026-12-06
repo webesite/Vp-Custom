@@ -48,6 +48,7 @@ export interface SiteSettings {
     addLabel?: string;
     buyLabel?: string;
     showWhatsapp?: boolean;
+    showColour?: boolean;
     whatsappNumber?: string;
   };
   collectionPage?: {

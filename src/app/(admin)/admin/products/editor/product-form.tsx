@@ -390,6 +390,10 @@ export function ProductForm({
     })),
   );
   const [related, setRelated] = useState<{ handle: string; title: string }[]>(src?.related || []);
+  const [addons, setAddons] = useState<{ handle: string; title: string }[]>(src?.addons || []);
+  const [addQuery, setAddQuery] = useState("");
+  const [addResults, setAddResults] = useState<{ handle: string; title: string }[]>([]);
+  const [addBusy, setAddBusy] = useState(false);
   const [relQuery, setRelQuery] = useState("");
   const [relResults, setRelResults] = useState<{ handle: string; title: string }[]>([]);
   const [relBusy, setRelBusy] = useState(false);
@@ -417,7 +421,7 @@ export function ProductForm({
   }, [
     title, handle, description, status, vendor, productType, tags, seoTitle, seoDescription,
     collectionIds, media, options, rows, specs, customSpecs, featuredSpecKeys, nicotineOptions,
-    flavors, featureCards, faqs, reviews, related,
+    flavors, featureCards, faqs, reviews, related, addons,
   ]);
 
   useEffect(() => {
@@ -527,6 +531,15 @@ export function ProductForm({
     if (r.ok) setRelResults(r.products);
   }
 
+  async function searchAddons() {
+    const q = addQuery.trim();
+    if (!q) return;
+    setAddBusy(true);
+    const r = await searchRelatedProductsAction(q, handle);
+    setAddBusy(false);
+    if (r.ok) setAddResults(r.products);
+  }
+
   /* ---------- save ---------- */
   async function save() {
     if (!title.trim()) return notify(false, "Title is required.");
@@ -601,6 +614,7 @@ export function ProductForm({
         verified: rv.verified,
       })),
       relatedHandles: related.map((x) => x.handle),
+      addonHandles: addons.map((x) => x.handle),
     });
 
     setSaving(false);
@@ -1597,6 +1611,52 @@ export function ProductForm({
               <Field label="Brand (vendor)"><input value={vendor} onChange={(e) => setVendor(e.target.value)} className={inputCls} /></Field>
               <Field label="Product type"><input value={productType} onChange={(e) => setProductType(e.target.value)} className={inputCls} /></Field>
               <Field label="Tags" hint="Comma separated. Some collections pick products by tag (e.g. IQOS)."><input value={tags} onChange={(e) => setTags(e.target.value)} className={inputCls} /></Field>
+            </div>
+          </Panel>
+
+          <Panel title="Add-ons" desc="Extras customers can tick on the product page (pods, coils, charger). They are added to the cart together with this product.">
+            <div className="space-y-2">
+              {addons.map((r) => (
+                <div key={r.handle} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-1.5 text-sm">
+                  <span className="flex-1 truncate text-slate-700">{r.title}</span>
+                  <button type="button" onClick={() => setAddons((l) => l.filter((x) => x.handle !== r.handle))} className="rounded p-0.5 text-slate-400 hover:text-rose-600" aria-label={`Remove ${r.title}`}><X size={14} /></button>
+                </div>
+              ))}
+              <div className="flex gap-2">
+                <input
+                  value={addQuery}
+                  onChange={(e) => setAddQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      searchAddons();
+                    }
+                  }}
+                  placeholder="Search products to add"
+                  className={inputCls}
+                />
+                <button type="button" onClick={searchAddons} className="rounded-lg bg-slate-900 px-3 text-white hover:bg-slate-700" aria-label="Search">
+                  {addBusy ? <Loader2 size={15} className="animate-spin" /> : <Search size={15} />}
+                </button>
+              </div>
+              {addResults.length > 0 && (
+                <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-100">
+                  {addResults.map((p) => (
+                    <button
+                      type="button"
+                      key={p.handle}
+                      onClick={() => {
+                        setAddons((l) => (l.some((x) => x.handle === p.handle) ? l : [...l, p]));
+                        setAddResults([]);
+                        setAddQuery("");
+                      }}
+                      className="block w-full truncate px-3 py-1.5 text-left text-sm text-slate-700 hover:bg-emerald-50"
+                    >
+                      {p.title}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </Panel>
 

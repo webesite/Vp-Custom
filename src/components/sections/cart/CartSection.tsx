@@ -6,6 +6,8 @@ import { formatMoney } from "@/lib/money-format";
 import { liquidFloat } from "@/lib/liquid";
 import { ShopImage } from "@/components/ui/ShopImage";
 import { CartPageControl } from "./CartPageControl";
+import { lineChoices } from "@/lib/cart-display";
+import { getSiteSettings } from "@/lib/data/site-config";
 
 const BAG = <svg className="w-9 h-9 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>;
 const ARROW = (cls: string) => <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
@@ -17,6 +19,7 @@ export default async function CartSection({ section, ctx }: SectionProps) {
   const cart = ctx?.cart ?? null;
   const t = await getT();
   const fmt = await getMoneyFormats();
+  const showColour = (await getSiteSettings()).productPage?.showColour === true;
   const money = (n: number) => formatMoney(n, fmt.money);
   const itemCount = cart?.totalQuantity ?? 0;
   const totalCents = Math.round((cart?.total ?? 0) * 100);
@@ -89,9 +92,7 @@ export default async function CartSection({ section, ctx }: SectionProps) {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <a href={item.url} className="text-sm font-bold text-zinc-900 hover:text-brand transition-colors line-clamp-2">{item.productTitle}</a>
-                            {item.options.length > 0 && !item.defaultVariantOnly && (
-                              <p className="text-xs text-zinc-400 mt-0.5">{item.options.map((o) => `${o.name}: ${o.value}`).join(" · ")}</p>
-                            )}
+                            {lineChoices(item, showColour) && <p className="text-xs text-zinc-500 mt-0.5">{lineChoices(item, showColour)}</p>}
                           </div>
                           <button type="button" data-cart-remove aria-label={t("cart.remove_item", { title: item.productTitle })} className="flex-shrink-0 p-1.5 rounded-full transition-colors cursor-pointer hover:bg-brand/10 text-zinc-400 hover:text-brand">
                             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>

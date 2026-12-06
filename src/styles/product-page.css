@@ -511,3 +511,111 @@
   .vp-pd__main img { animation: none; }
   .vp-pd__bar { transition: none; }
 }
+
+/* option label (dropdown options) */
+.vp-pd__opt-label { display: block; margin-bottom: 10px; font-size: 14px; color: #52525b; }
+.vp-pd__opt-label b { color: #09090b; }
+.vp-pd__opt.is-missing .vp-pd__opt-label b { color: #dc2626; }
+
+/* dropdown */
+.vp-dd { position: relative; }
+.vp-dd__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1.5px solid #e4e4e7;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  color: #09090b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.vp-dd__btn:hover { border-color: #a1a1aa; }
+.vp-dd.is-open .vp-dd__btn,
+.vp-dd__btn:focus-visible {
+  outline: 0;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 14%, transparent);
+}
+.vp-dd.is-invalid .vp-dd__btn { border-color: #dc2626; background: #fffafa; }
+.vp-dd__cur { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vp-dd__cur i, .vp-dd__opt i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+.vp-dd__cur img, .vp-dd__opt img { flex: none; width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+.vp-dd__ph { font-weight: 600; color: #a1a1aa; }
+.vp-dd__chev { flex: none; width: 18px; height: 18px; color: #71717a; transition: transform 0.2s ease; }
+.vp-dd.is-open .vp-dd__chev { transform: rotate(180deg); }
+.vp-dd__list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 16px;
+  border: 1px solid #e4e4e7;
+  background: #fff;
+  box-shadow: 0 24px 48px -16px rgba(16, 24, 20, 0.28);
+  animation: vpDdIn 0.15s ease;
+}
+@keyframes vpDdIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.vp-dd__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #27272a;
+  cursor: pointer;
+}
+.vp-dd__opt span { flex: 1; min-width: 0; }
+.vp-dd__opt small { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #a1a1aa; }
+.vp-dd__opt.is-active { background: #f4f4f5; }
+.vp-dd__opt.is-on { color: #09090b; background: color-mix(in srgb, var(--color-brand) 8%, #fff); }
+.vp-dd__opt.is-off { color: #a1a1aa; cursor: not-allowed; }
+.vp-dd__opt.is-off span { text-decoration: line-through; }
+.vp-dd__tick { width: 16px; height: 16px; color: var(--color-brand); }
+
+/* nicotine strength: segmented buttons */
+.vp-pd__seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.vp-pd__seg-btn {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid #e4e4e7;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  color: #27272a;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.vp-pd__seg-btn:hover { border-color: #a1a1aa; }
+.vp-pd__seg-btn.is-on {
+  border-color: var(--color-brand);
+  color: #fff;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-brand) 92%, #fff), color-mix(in srgb, var(--color-brand) 80%, #064e3b));
+}
+
+/* add-on text */
+.vp-pd__addon { background: #fff; }
+.vp-pd__addon.is-on { background: color-mix(in srgb, var(--color-brand) 5%, #fff); }
+.vp-pd__addon-text { flex: 1; min-width: 0; display: grid; }
+.vp-pd__addon-text small { font-size: 12px; color: #a1a1aa; }
+.vp-pd__addon.is-on .vp-pd__addon-text small { color: var(--color-brand); font-weight: 700; }
+.vp-pd__addon-img { width: 48px; height: 48px; padding: 4px; border-radius: 12px; background: #f6f7f6; }
+
+/* "you may also like" sits under the product page */
+.vp-recs { background: #fff; }

@@ -5,7 +5,7 @@ import { getProductsByHandles } from "@/lib/data/products";
 import { productRefHandles } from "@/lib/data/product";
 import { metafieldTag } from "@/lib/data/metafields";
 import { stripHtml, truncateWordsLiquid } from "@/lib/liquid";
-import { getSiteSettings } from "@/lib/data/site-config";
+import { getFlavorsForStore, getSiteSettings } from "@/lib/data/site-config";
 import { getWhatsappNumber } from "@/lib/data/contact";
 import { sql } from "@/lib/db";
 import { imageUrl } from "@/lib/theme/settings";
@@ -54,6 +54,14 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   const addons = (await getProductsByHandles(productRefHandles(product.metafields["custom.addons"]))).slice(0, 3);
   const hasRating = Boolean(product.rating);
   const pp = siteSettings.productPage ?? {};
+  // flavours picked for this product in the admin product editor (ids of admin → Flavours entries)
+  const flavourIds = Array.isArray(product.metafields["vape.flavors"]) ? (product.metafields["vape.flavors"] as unknown[]).map(String) : [];
+  const flavours = flavourIds.length
+    ? (await getFlavorsForStore()).filter((f) => flavourIds.includes(f.id) || flavourIds.includes(f.id.split("/").pop() || ""))
+    : [];
+  const strengths = Array.isArray(product.metafields["vape.nicotine_options"])
+    ? (product.metafields["vape.nicotine_options"] as unknown[]).map((x) => String(x).trim()).filter(Boolean)
+    : [];
   const whatsapp = pp.showWhatsapp === false ? "" : await getWhatsappNumber(pp.whatsappNumber);
   const badges = (pp.trustBadges ?? []).filter((b) => b?.title?.trim());
   const lowStockRaw = String(pp.lowStockAt ?? "").trim();
@@ -81,7 +89,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           shortDesc={stripHtml(shortDesc).trim()}
           rating={hasRating ? product.rating : null}
           gallery={product.gallery.map((g) => ({ ...g, alt: g.alt || product.title }))}
-          options={product.options}
+          options={product.options.map((o) => ({ ...o, hidden: pp.showColour !== true && /^colou?rs?$/i.test(o.name.trim()) }))}
           variants={product.variants}
           initialVariantId={variant?.id ?? null}
           specs={keySpecPills}
@@ -89,6 +97,8 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
             .filter((a) => a.variant?.id && a.variant.available)
             .map((a) => ({ variantId: a.variant!.id, title: a.title, price: a.variant!.price, image: a.image ? imageUrl(a.image.url, 120) : null }))}
           addonsHeading={str(s, "addons_heading")}
+          flavours={flavours.map((f) => ({ name: f.name, color: f.color, image: f.image, inStock: f.inStock }))}
+          strengths={strengths}
           badges={badges.length ? badges : bullets.map((b) => ({ icon: b, title: b, sub: "" }))}
           moneyFormat={fmt.money}
           labels={{

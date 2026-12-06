@@ -516,6 +516,7 @@ function ProductTab({ s }: { s: S }) {
       deliveryNote: s.deliveryNote || "",
       lowStockAt: numStr(s.lowStockAt),
       showWhatsapp: s.showWhatsapp !== false,
+      showColour: s.showColour === true,
       whatsappNumber: s.whatsappNumber || "",
     },
     "productPage.save"
@@ -538,6 +539,9 @@ function ProductTab({ s }: { s: S }) {
           </Field>
           <Field label="WhatsApp order number" hint="With country code, e.g. 971501234567. Empty = store phone.">
             <input value={v.whatsappNumber} onChange={(e) => setV({ ...v, whatsappNumber: e.target.value })} className={inputCls} />
+          </Field>
+          <Field label="Colour choice" hint="Off: the colour buttons are hidden and the first in-stock colour is used.">
+            <Toggle checked={v.showColour} onChange={(c) => setV({ ...v, showColour: c })} label={v.showColour ? "Shown" : "Hidden"} />
           </Field>
           <Field label="WhatsApp order button">
             <Toggle checked={v.showWhatsapp} onChange={(c) => setV({ ...v, showWhatsapp: c })} label={v.showWhatsapp ? "Shown" : "Hidden"} />

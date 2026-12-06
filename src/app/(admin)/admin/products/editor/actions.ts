@@ -95,6 +95,7 @@ export interface SaveProductInput {
   faqs: { question: string; answer: string; position: number }[];
   reviews: { id?: string; author: string; rating: number; title: string; body: string; verified: boolean }[];
   relatedHandles: string[];
+  addonHandles?: string[];
 }
 
 const NUMBER_SPECS = new Set(["puffs", "sweetness", "cooling", "throat_hit"]);
@@ -330,6 +331,17 @@ export async function saveProductEditorAction(
           "DELETE FROM metafields WHERE owner_type = 'product' AND owner_id = $1 AND namespace = 'custom' AND key = 'related_products'",
           [pid],
         );
+      }
+
+      // 8b. Add-ons -> custom.addons (list.product_reference)
+      if (input.addonHandles) {
+        const addRows = input.addonHandles.length
+          ? (await c.query<{ id: string; handle: string }>("SELECT id::text, handle FROM products WHERE handle = ANY($1::text[])", [input.addonHandles])).rows
+          : [];
+        const addBy = new Map(addRows.map((r) => [r.handle, gid("Product", r.id)]));
+        const addGids = input.addonHandles.map((h) => addBy.get(h)).filter((x): x is string => Boolean(x));
+        if (addGids.length) await upsertMf("custom", "addons", "list.product_reference", JSON.stringify(addGids));
+        else await c.query("DELETE FROM metafields WHERE owner_type = 'product' AND owner_id = $1 AND namespace = 'custom' AND key = 'addons'", [pid]);
       }
 
       // 9. Sync product_reviews

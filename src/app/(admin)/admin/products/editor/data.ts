@@ -93,6 +93,8 @@ export interface AdminProductDetail {
   featureCards: AdminProductFeatureCard[];
   reviews: AdminProductReview[];
   related: { handle: string; title: string }[];
+  /** custom.addons: products offered as tick-box extras on the product page. */
+  addons: { handle: string; title: string }[];
 }
 
 export async function editorContext(): Promise<EditorContext> {
@@ -237,6 +239,7 @@ export async function getAdminProductDetail(numericId: string): Promise<AdminPro
 
   const vape: Record<string, string> = {};
   let relatedRaw = "";
+  let addonsRaw = "";
   let legacyRelatedRaw = "";
   let legacyFaqRaw = "";
   let legacyReviewsRaw = "";
@@ -250,6 +253,8 @@ export async function getAdminProductDetail(numericId: string): Promise<AdminPro
       vape[m.key] = m.value;
     } else if (m.namespace === "custom" && m.key === "related_products") {
       relatedRaw = m.value;
+    } else if (m.namespace === "custom" && m.key === "addons") {
+      addonsRaw = m.value;
     } else if (m.namespace === "custom" && m.key === "product_recommendations") {
       legacyRelatedRaw = m.value;
     } else if (m.namespace === "custom" && m.key === "product_faq") {
@@ -492,6 +497,18 @@ export async function getAdminProductDetail(numericId: string): Promise<AdminPro
       .filter((x): x is AdminProductFeatureCard => Boolean(x));
   }
 
+  const refsToProducts = async (raw: string) => {
+    try {
+      const ids = (JSON.parse(raw) as unknown[]).map((g) => Number(/(\d+)$/.exec(String(g))?.[1] ?? 0)).filter((n) => n > 0);
+      if (!ids.length) return [];
+      const rows = await sql<{ id: string; handle: string; title: string }>("SELECT id::text, handle, title FROM products WHERE id = ANY($1::bigint[])", [ids]);
+      const byId = new Map(rows.map((r) => [Number(r.id), { handle: r.handle, title: r.title }]));
+      return ids.map((i) => byId.get(i)).filter((x): x is { handle: string; title: string } => Boolean(x));
+    } catch {
+      return [];
+    }
+  };
+  const addons = addonsRaw ? await refsToProducts(addonsRaw) : [];
   let related: { handle: string; title: string }[] = [];
   const effRelatedRaw = relatedRaw || legacyRelatedRaw;
   if (effRelatedRaw) {
@@ -543,5 +560,6 @@ export async function getAdminProductDetail(numericId: string): Promise<AdminPro
     featureCards,
     reviews,
     related,
+    addons,
   };
 }

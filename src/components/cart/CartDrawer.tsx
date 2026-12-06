@@ -1,5 +1,6 @@
 "use client";
 
+import { lineChoices } from "@/lib/cart-display";
 import Link from "next/link";
 import { fmtMoney, useCart } from "./CartContext";
 
@@ -8,7 +9,7 @@ const BagIcon = ({ className }: { className: string }) => (
 );
 
 /** snippets/cart-drawer.liquid */
-export function CartDrawer() {
+export function CartDrawer({ showColour = false }: { showColour?: boolean }) {
   const { cart, count, isOpen, closeDrawer, changeLine } = useCart();
   const lines = cart?.lines ?? [];
   return (
@@ -65,7 +66,7 @@ export function CartDrawer() {
                 </div>
                 <div className="min-w-0 flex-1 text-left">
                   <p className="w-full text-xs font-bold text-zinc-800 line-clamp-2">{item.productTitle}</p>
-                  {!item.defaultVariantOnly && item.variantTitle && <p className="w-full text-[11px] font-semibold text-zinc-500">{item.variantTitle}</p>}
+                  {lineChoices(item, showColour) && <p className="w-full text-[11px] font-semibold text-zinc-500">{lineChoices(item, showColour)}</p>}
                   <p className="text-[11px] font-black mt-1 text-zinc-900">{fmtMoney(item.lineTotal)}</p>
                   <div className="mt-2 inline-flex items-center rounded-full border border-zinc-200 bg-white">
                     <button type="button" onClick={() => changeLine(item.id, Math.max(0, item.quantity - 1))} aria-label="Decrease quantity" className="w-7 h-7 flex items-center justify-center rounded-full transition-colors cursor-pointer text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100">

@@ -17,6 +17,88 @@ export type BuyBoxVariant = {
 };
 export type BuyBoxAddon = { variantId: string; title: string; price: number; image: string | null };
 export type BuyBoxBadge = { icon: string; title: string; sub: string };
+export type BuyBoxFlavour = { name: string; color: string; image: string; inStock: boolean };
+
+type DropItem = { value: string; label: string; dot?: string | null; image?: string; disabled?: boolean; note?: string };
+
+/** Accessible custom dropdown (button + listbox) so each choice can show a colour dot or picture. */
+function Dropdown({ id, items, value, onChange, placeholder, invalid }: { id: string; items: DropItem[]; value: string; onChange: (v: string) => void; placeholder: string; invalid?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const cur = items.find((i) => i.value === value);
+
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: MouseEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("mousedown", off);
+    return () => document.removeEventListener("mousedown", off);
+  }, [open]);
+  useEffect(() => {
+    if (open) list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const openList = () => {
+    setActive(Math.max(0, items.findIndex((i) => i.value === value)));
+    setOpen(true);
+  };
+  const choose = (i: number) => {
+    const it = items[i];
+    if (!it || it.disabled) return;
+    onChange(it.value);
+    setOpen(false);
+  };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (!open && ["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      openList();
+      return;
+    }
+    if (!open) return;
+    if (e.key === "Escape") { e.preventDefault(); setOpen(false); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(items.length - 1, a + 1)); }
+    if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(active); }
+  };
+
+  return (
+    <div className={`vp-dd${open ? " is-open" : ""}${invalid ? " is-invalid" : ""}`} ref={root}>
+      <button type="button" id={id} className="vp-dd__btn" aria-haspopup="listbox" aria-expanded={open} onClick={() => (open ? setOpen(false) : openList())} onKeyDown={onKey}>
+        {cur ? (
+          <span className="vp-dd__cur">
+            {cur.image ? <img src={cur.image} alt="" /> : cur.dot ? <i style={{ background: cur.dot }} /> : null}
+            {cur.label}
+          </span>
+        ) : (
+          <span className="vp-dd__ph">{placeholder}</span>
+        )}
+        <Svg d="m6 9 6 6 6-6" className="vp-dd__chev" />
+      </button>
+      {open && (
+        <ul className="vp-dd__list" role="listbox" ref={list} aria-labelledby={id} tabIndex={-1}>
+          {items.map((it, i) => (
+            <li
+              key={it.value}
+              role="option"
+              data-i={i}
+              aria-selected={it.value === value}
+              aria-disabled={it.disabled || undefined}
+              className={`vp-dd__opt${i === active ? " is-active" : ""}${it.value === value ? " is-on" : ""}${it.disabled ? " is-off" : ""}`}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => choose(i)}
+            >
+              {it.image ? <img src={it.image} alt="" /> : it.dot ? <i style={{ background: it.dot }} /> : null}
+              <span>{it.label}</span>
+              {it.note && <small>{it.note}</small>}
+              {it.value === value && <Svg d="M20 6 9 17l-5-5" className="vp-dd__tick" />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export type BuyBoxProps = {
   title: string;
@@ -27,12 +109,17 @@ export type BuyBoxProps = {
   shortDesc: string;
   rating: { avg: number; count: number } | null;
   gallery: { url: string; alt: string; width: number; height: number }[];
-  options: { name: string; values: string[] }[];
+  /** `hidden` options are picked automatically (first in-stock variant) and not shown. */
+  options: { name: string; values: string[]; hidden?: boolean }[];
   variants: BuyBoxVariant[];
   initialVariantId: string | null;
   specs: { label: string; value: string }[];
   addons: BuyBoxAddon[];
   addonsHeading: string;
+  /** Flavours linked to this product (admin → Flavours + product editor), chosen from a dropdown. */
+  flavours: BuyBoxFlavour[];
+  /** Nicotine strengths set on the product (admin product editor). */
+  strengths: string[];
   badges: BuyBoxBadge[];
   moneyFormat: string;
   labels: { add: string; buy: string; soldOut: string; deliveryNote: string; vatNote: string };
@@ -87,6 +174,8 @@ const SWATCH: [RegExp, string][] = [
   [/brown|mocha|bronze|cocoa/i, "#92400e"],
 ];
 const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
+/** Long lists and flavours use a dropdown; short lists stay as buttons. */
+const asDropdown = (name: string, count: number) => /flavou?r|taste/i.test(name) || count > 8;
 const swatchOf = (v: string) => SWATCH.find(([r]) => r.test(v))?.[1] ?? null;
 
 export function ProductBuyBox(p: BuyBoxProps) {
@@ -100,6 +189,8 @@ export function ProductBuyBox(p: BuyBoxProps) {
   const [busy, setBusy] = useState<"add" | "buy" | null>(null);
   const [done, setDone] = useState(false);
   const [needPick, setNeedPick] = useState(false);
+  const [flavour, setFlavour] = useState(p.flavours.length === 1 && p.flavours[0].inStock ? p.flavours[0].name : "");
+  const [strength, setStrength] = useState(p.strengths.length === 1 ? p.strengths[0] : "");
   const [slide, setSlide] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [showBar, setShowBar] = useState(false);
@@ -177,12 +268,17 @@ export function ProductBuyBox(p: BuyBoxProps) {
   const stockLeft = variant?.quantity ?? null;
   const maxQty = stockLeft != null && stockLeft > 0 ? Math.min(stockLeft, 20) : 20;
   const low = available && stockLeft != null && p.lowStockAt > 0 && stockLeft <= p.lowStockAt;
-  const selectionText = p.options.map((o, i) => picked[i]).filter(Boolean).join(" / ");
+  const selectionText = [...p.options.map((o, i) => (o.hidden ? "" : picked[i])), flavour, strength].filter(Boolean).join(" / ");
 
   useEffect(() => setQty((q) => Math.min(q, maxQty)), [maxQty]);
 
+  const missing = [
+    ...p.options.filter((o, i) => !o.hidden && !picked[i]).map((o) => o.name.toLowerCase()),
+    ...(p.flavours.length && !flavour ? ["flavour"] : []),
+    ...(p.strengths.length && !strength ? ["nicotine strength"] : []),
+  ];
   async function submit(mode: "add" | "buy") {
-    if (!variant) {
+    if (!variant || missing.length) {
       setNeedPick(true);
       buyRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -190,7 +286,14 @@ export function ProductBuyBox(p: BuyBoxProps) {
     if (!available || busy) return;
     setBusy(mode);
     const lines: AddLine[] = [
-      { merchandiseId: variant.id, quantity: qty },
+      {
+        merchandiseId: variant.id,
+        quantity: qty,
+        attributes: [
+          ...(flavour ? [{ key: "Flavour", value: flavour }] : []),
+          ...(strength ? [{ key: "Nicotine", value: strength }] : []),
+        ],
+      },
       ...p.addons.filter((a) => addons.includes(a.variantId)).map((a) => ({ merchandiseId: a.variantId, quantity: qty })),
     ];
     try {
@@ -291,7 +394,28 @@ export function ProductBuyBox(p: BuyBoxProps) {
 
         {/* options */}
         {p.options.map((o, idx) => {
+          if (o.hidden) return null;
           const colour = isColourOption(o.name);
+          if (asDropdown(o.name, o.values.length)) {
+            return (
+              <div key={o.name} className={`vp-pd__opt${needPick && !picked[idx] ? " is-missing" : ""}`}>
+                <label className="vp-pd__opt-label" htmlFor={`opt-${idx}`}>
+                  {o.name}: <b>{picked[idx] || "Choose one"}</b>
+                </label>
+                <Dropdown
+                  id={`opt-${idx}`}
+                  value={picked[idx] ?? ""}
+                  onChange={(v) => pick(idx, v)}
+                  placeholder={`Choose ${o.name.toLowerCase()}`}
+                  invalid={needPick && !picked[idx]}
+                  items={o.values.map((v) => {
+                    const st = valueState(idx, v);
+                    return { value: v, label: v, dot: colour ? swatchOf(v) : null, disabled: st === "none", note: st === "soldout" ? "Sold out" : undefined };
+                  })}
+                />
+              </div>
+            );
+          }
           return (
             <fieldset key={o.name} className={`vp-pd__opt${needPick && !picked[idx] ? " is-missing" : ""}`}>
               <legend>
@@ -321,6 +445,40 @@ export function ProductBuyBox(p: BuyBoxProps) {
           );
         })}
 
+        {p.flavours.length > 0 && (
+          <div className={`vp-pd__opt${needPick && !flavour ? " is-missing" : ""}`}>
+            <label className="vp-pd__opt-label" htmlFor="opt-flavour">
+              Flavour: <b>{flavour || "Choose your flavour"}</b>
+            </label>
+            <Dropdown
+              id="opt-flavour"
+              value={flavour}
+              onChange={(v) => {
+                setFlavour(v);
+                setNeedPick(false);
+              }}
+              placeholder={`Choose from ${p.flavours.length} flavours`}
+              invalid={needPick && !flavour}
+              items={p.flavours.map((f) => ({ value: f.name, label: f.name, dot: f.color || "#10b981", image: f.image || undefined, disabled: !f.inStock, note: f.inStock ? undefined : "Sold out" }))}
+            />
+          </div>
+        )}
+
+        {p.strengths.length > 0 && (
+          <fieldset className={`vp-pd__opt${needPick && !strength ? " is-missing" : ""}`}>
+            <legend>
+              Nicotine strength: <b>{strength || "Choose one"}</b>
+            </legend>
+            <div className="vp-pd__seg" role="radiogroup">
+              {p.strengths.map((n) => (
+                <button key={n} type="button" role="radio" aria-checked={strength === n} className={`vp-pd__seg-btn${strength === n ? " is-on" : ""}`} onClick={() => { setStrength(n); setNeedPick(false); }}>
+                  {n}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         {p.addons.length > 0 && (
           <fieldset className="vp-pd__addons">
             <legend>{p.addonsHeading || "Add to your order"}</legend>
@@ -331,7 +489,10 @@ export function ProductBuyBox(p: BuyBoxProps) {
                   <input type="checkbox" checked={on} onChange={() => setAddons((x) => (on ? x.filter((y) => y !== a.variantId) : [...x, a.variantId]))} />
                   <span className="vp-pd__addon-box" aria-hidden="true"><Svg d="M20 6 9 17l-5-5" /></span>
                   {a.image && <ShopImage src={a.image} width={80} alt="" className="vp-pd__addon-img" />}
-                  <span className="vp-pd__addon-title">{a.title}</span>
+                  <span className="vp-pd__addon-text">
+                    <span className="vp-pd__addon-title">{a.title}</span>
+                    <small>{on ? "Added to your order" : "Tap to add"}</small>
+                  </span>
                   <span className="vp-pd__addon-price">+{money(a.price)}</span>
                 </label>
               );
@@ -363,7 +524,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
               {busy === "buy" ? "Going to checkout…" : p.labels.buy}
             </button>
           )}
-          {needPick && <p className="vp-pd__warn" role="alert">Please choose {p.options.filter((_, i) => !picked[i]).map((o) => o.name.toLowerCase()).join(" and ") || "an option"} first.</p>}
+          {needPick && missing.length > 0 && <p className="vp-pd__warn" role="alert">Please choose your {missing.join(" and ")} first.</p>}
           {p.whatsapp && (
             <a className="vp-pd__wa" href={`https://wa.me/${p.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>

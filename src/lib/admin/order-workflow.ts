@@ -64,6 +64,7 @@ type RawOrderLine = {
   quantity?: number;
   price?: number | string;
   image?: string;
+  attributes?: { key?: string; value?: string }[];
 };
 
 type RawOrderRow = {
@@ -133,7 +134,13 @@ function toListItem(r: RawOrderRow): OrderListItem {
 
   const lines: OrderLineItem[] = rawLines.map((l) => ({
     title: l.title || "Item",
-    variant: l.variantTitle || "",
+    // customer choices (Flavour, Nicotine) sit next to the variant so the packer sees them
+    variant: [
+      l.variantTitle && l.variantTitle !== "Default Title" ? l.variantTitle : "",
+      ...(Array.isArray(l.attributes) ? l.attributes : []).filter((a) => a?.key && a.value && !a.key.startsWith("_")).map((a) => `${a.key}: ${a.value}`),
+    ]
+      .filter(Boolean)
+      .join(" · "),
     quantity: Number(l.quantity || 1),
     productId: String(l.productId || ""),
     productNumericId: extractNum(l.productId),

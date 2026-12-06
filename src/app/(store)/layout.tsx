@@ -98,7 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SiteHeader />
             {children}
             <SiteFooter />
-            <CartDrawer />
+            <CartDrawer showColour={siteSettings.productPage?.showColour === true} />
           </WishlistProvider>
         </CartProvider>
 

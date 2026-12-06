@@ -6,6 +6,7 @@ import { getSiteSettings } from "@/lib/data/site-config";
 import { getWhatsappNumber } from "@/lib/data/contact";
 import { EMIRATES, shippingFor } from "@/lib/data/orders";
 import { imageUrl } from "@/lib/theme/settings";
+import { lineChoices } from "@/lib/cart-display";
 import { CheckoutForm } from "./CheckoutForm";
 
 export const metadata: Metadata = { title: { absolute: "Checkout" }, robots: { index: false } };
@@ -46,7 +47,7 @@ export default async function CheckoutPage() {
       lines={cart.lines.map((l) => ({
         id: l.id,
         title: l.productTitle,
-        variant: l.defaultVariantOnly ? "" : l.variantTitle,
+        variant: lineChoices(l, site.productPage?.showColour === true),
         quantity: l.quantity,
         total: l.lineTotal,
         image: l.image ? imageUrl(l.image, 160) : null,
