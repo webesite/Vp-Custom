@@ -3,6 +3,8 @@ import { redirectOrNotFound } from "@/lib/data/redirects";
 import { resolveSections } from "@/lib/theme/store";
 import { getResourceTemplate } from "@/lib/theme/assignments";
 import { getBlog } from "@/lib/data/content";
+import { getBlogArticlesPage } from "@/lib/data/blog";
+import { notFound } from "next/navigation";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogJsonLd } from "@/lib/seo/jsonld";
@@ -28,6 +30,8 @@ export default async function BlogRoute({ params, searchParams }: Props) {
   const { page } = await searchParams;
   const blog = await getBlog(handle);
   if (!blog) return redirectOrNotFound(`/blogs/${handle}`);
+  // a blog whose articles are all drafted is hidden too
+  if (!(await getBlogArticlesPage(blog.handle, 1))?.articles.length) notFound();
   const { name, template } = await getResourceTemplate("blog", null);
   return (
     <>
