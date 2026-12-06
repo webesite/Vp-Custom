@@ -24,7 +24,8 @@ export async function proxy(req: NextRequest) {
     return withNoIndex(NextResponse.next());
   }
 
-  if (pathname === "/unlock" || pathname.startsWith("/api/unlock")) {
+  // The admin API checks the admin session itself; the storefront lock must not block admin login/uploads.
+  if (pathname === "/unlock" || pathname.startsWith("/api/unlock") || pathname.startsWith("/api/admin-panel")) {
     return withNoIndex(NextResponse.next());
   }
 

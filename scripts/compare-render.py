@@ -4,8 +4,11 @@ and the number of links/images, and reports differences.
 Usage: python scripts/compare-render.py [--base http://localhost:3100] [-v] pages/contact blogs/news ...
        python scripts/compare-render.py all-pages | all-blog
 """
-import sys, re, json, difflib, urllib.request, urllib.error
-from bs4 import BeautifulSoup
+import sys, re, json, difflib, urllib.request, urllib.error, os
+if os.environ.get("SITE_UNLOCK"):  # storefront lock (SITE_LOCK_PASSWORD) cookie
+    _o = urllib.request.build_opener(); _o.addheaders = [("Cookie", "vp_site_unlock=" + os.environ["SITE_UNLOCK"])]
+    urllib.request.install_opener(_o)
+from bs4 import BeautifulSoup, Comment
 
 args = sys.argv[1:]
 base = "http://localhost:3100"
@@ -22,8 +25,37 @@ for a in args:
     else: urls.append("/" + a.lstrip("/"))
 
 
+def unstream(s):
+    """Apply React streaming swaps: <template id="B:n"> (Suspense fallback slot) gets the content
+    streamed later in <div hidden id="S:n">, as the browser does with $RC("B:n", "S:n")."""
+    for _ in range(50):
+        chunks = s.select('div[hidden][id^="S:"]')
+        done = False
+        for d in chunks:
+            n = d["id"][2:]
+            t = s.find("template", id="B:" + n)  # $RC: Suspense boundary (fallback follows the template)
+            seg = t is None
+            if seg:
+                t = s.find("template", id="P:" + n)  # $RS: plain segment placeholder
+            if t is None:
+                continue
+            if not seg:
+                # drop the fallback that follows the template up to the boundary end marker
+                nxt = t.next_sibling
+                while nxt is not None and not (isinstance(nxt, Comment) and nxt.strip() == "/$"):
+                    cur, nxt = nxt, nxt.next_sibling
+                    cur.extract()
+            for child in list(d.contents):
+                t.insert_before(child.extract())
+            t.decompose(); d.decompose(); done = True
+            break
+        if not done:
+            break
+    return s
+
+
 def sections(html):
-    s = BeautifulSoup(html, "lxml")
+    s = unstream(BeautifulSoup(html, "lxml"))
     out = {}
     for e in s.select('[id^="shopify-section-template--"]'):
         key = re.sub(r"^shopify-section-template--[^_]+(?:_[^_]+)*?__", "", e["id"]).split("__")[-1]

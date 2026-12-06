@@ -185,6 +185,46 @@ CREATE TABLE IF NOT EXISTS redirects (
   target  text NOT NULL
 );
 
+-- Like Shopify: changing a URL handle adds a 301 from the old URL to the new one (redirects only
+-- apply when the old URL would 404). Redirects that pointed at the old URL are moved to the new one
+-- so no chains form. Runs for every save path (editor, bulk edit, imports).
+CREATE OR REPLACE FUNCTION redirect_on_handle_change() RETURNS trigger AS $$
+DECLARE
+  old_path text;
+  new_path text;
+BEGIN
+  -- (blog_id is read only inside the articles branch: PL/pgSQL fails on fields the row lacks)
+  IF TG_TABLE_NAME = 'articles' THEN
+    old_path := '/blogs/' || (SELECT handle FROM blogs WHERE id = OLD.blog_id) || '/' || OLD.handle;
+    new_path := '/blogs/' || (SELECT handle FROM blogs WHERE id = NEW.blog_id) || '/' || NEW.handle;
+  ELSE
+    old_path := '/' || TG_TABLE_NAME || '/' || OLD.handle;
+    new_path := '/' || TG_TABLE_NAME || '/' || NEW.handle;
+  END IF;
+  IF old_path IS NULL OR new_path IS NULL OR lower(old_path) = lower(new_path) THEN
+    RETURN NEW;
+  END IF;
+  UPDATE redirects SET target = new_path WHERE lower(target) = lower(old_path);
+  DELETE FROM redirects WHERE lower(path) = lower(new_path);  -- the new URL is live again
+  INSERT INTO redirects (path, target) VALUES (old_path, new_path)
+    ON CONFLICT (path) DO UPDATE SET target = EXCLUDED.target;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS products_handle_redirect ON products;
+CREATE TRIGGER products_handle_redirect AFTER UPDATE OF handle ON products
+  FOR EACH ROW EXECUTE FUNCTION redirect_on_handle_change();
+DROP TRIGGER IF EXISTS collections_handle_redirect ON collections;
+CREATE TRIGGER collections_handle_redirect AFTER UPDATE OF handle ON collections
+  FOR EACH ROW EXECUTE FUNCTION redirect_on_handle_change();
+DROP TRIGGER IF EXISTS pages_handle_redirect ON pages;
+CREATE TRIGGER pages_handle_redirect AFTER UPDATE OF handle ON pages
+  FOR EACH ROW EXECUTE FUNCTION redirect_on_handle_change();
+DROP TRIGGER IF EXISTS articles_handle_redirect ON articles;
+CREATE TRIGGER articles_handle_redirect AFTER UPDATE OF handle, blog_id ON articles
+  FOR EACH ROW EXECUTE FUNCTION redirect_on_handle_change();
+
 -- Theme JSON (templates/*.json, sections/*-group.json, config/settings_data.json).
 CREATE TABLE IF NOT EXISTS theme_files (
   filename    text PRIMARY KEY,

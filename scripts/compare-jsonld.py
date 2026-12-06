@@ -3,7 +3,10 @@ data-import/live-scrape/live-jsonld.json. Image URLs are compared by file name (
 and Shopify variant ids (masked as <ID> in the capture) are ignored.
 Usage: python scripts/compare-jsonld.py [--base http://localhost:3100] [--map imgmap.json] [-v] [url-prefix ...]
 """
-import sys, re, json, urllib.request
+import sys, re, json, urllib.request, os
+if os.environ.get("SITE_UNLOCK"):  # storefront lock (SITE_LOCK_PASSWORD) cookie
+    _o = urllib.request.build_opener(); _o.addheaders = [("Cookie", "vp_site_unlock=" + os.environ["SITE_UNLOCK"])]
+    urllib.request.install_opener(_o)
 from bs4 import BeautifulSoup
 
 args = sys.argv[1:]
