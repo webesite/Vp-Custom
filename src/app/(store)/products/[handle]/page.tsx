@@ -9,6 +9,11 @@ import { productJsonLd } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ handle: string }> };
 
+/** Rendered on first visit, then served from the cache (ISR) until an admin save purges its data tags. */
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { handle } = await params;
   const product = await getProduct(handle);
