@@ -30,6 +30,40 @@
         "info": "Select the menu to show in the header. Leave empty to use the built-in links."
       },
       {
+        "type": "paragraph",
+        "content": "Give a menu item sub-links in Admin → Menus and it opens as a dropdown (mega menu) with those links."
+      },
+      {
+        "type": "text",
+        "id": "mega_heading",
+        "label": "Dropdown heading",
+        "default": "Shop by brand"
+      },
+      {
+        "type": "text",
+        "id": "mega_card_label",
+        "label": "Dropdown card small text",
+        "default": "Best sellers"
+      },
+      {
+        "type": "text",
+        "id": "mega_card_title",
+        "label": "Dropdown card title",
+        "default": "Top pod kits in the UAE"
+      },
+      {
+        "type": "text",
+        "id": "mega_card_button",
+        "label": "Dropdown card button",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "mega_card_url",
+        "label": "Dropdown card link",
+        "info": "Defaults to the Best Sellers collection."
+      },
+      {
         "type": "header",
         "content": "Brand wordmark"
       },

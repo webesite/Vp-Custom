@@ -6,31 +6,53 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 
+export type NavLink = { title: string; url: string; items: { title: string; url: string }[] };
+
+export type MegaCard = { heading: string; label: string; title: string; button: string; url: string };
+
 type Props = {
   sectionId: string;
   shopName: string;
   logo: { src: string; srcSet: string; width: number; widthMobile: number } | null;
   wordmark: [string, string, string] | string[];
-  menu: { title: string; url: string }[];
+  menu: NavLink[];
+  mega: MegaCard;
   ctaLabel: string;
   ctaUrl: string;
   wishlistLabel: string;
 };
 
-const FALLBACK_LINKS = [
-  { title: "Juul 1", url: "/collections/all" },
-  { title: "Juul 2", url: "/collections/all" },
-  { title: "Wholesale", url: "/collections/all" },
-  { title: "About", url: "#features" },
-  { title: "Contact", url: "#contact-section" },
+const FALLBACK_LINKS: NavLink[] = [
+  { title: "Pod Kits", url: "/collections/all", items: [] },
+  { title: "About", url: "/pages/about-us", items: [] },
+  { title: "Contact", url: "/pages/contact", items: [] },
 ];
 
-/** Client half of sections/header.liquid (scroll-hide, mobile drawer, live counts). */
+const Icon = ({ d, className = "vp-hd__svg" }: { d: string[]; className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d.map((x, i) => (
+      <path key={i} d={x} />
+    ))}
+  </svg>
+);
+const CHEVRON = ["m6 9 6 6 6-6"];
+const ARROW = ["M5 12h14", "m12 5 7 7-7 7"];
+
+/** Two-letter badge for a brand link ("Lost Vape" → "LV", "Uwell" → "UW"). */
+function initials(title: string) {
+  const words = title.trim().split(/\s+/);
+  return (words.length > 1 ? words[0][0] + words[1][0] : title.slice(0, 2)).toUpperCase();
+}
+
+/** Client half of the header section: scroll-hide, mega menu, mobile drawer, live counts. */
 export function HeaderNav(p: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [mega, setMega] = useState<number | null>(null);
+  const [sub, setSub] = useState<number | null>(null);
   const lastY = useRef(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { count: cartCount, openDrawer } = useCart();
   const { count: wishCount } = useWishlist();
   const links = p.menu.length ? p.menu : FALLBACK_LINKS;
@@ -42,80 +64,112 @@ export function HeaderNav(p: Props) {
       if (y > lastY.current && y > 50) {
         setHidden(true);
         setOpen(false);
+        setMega(null);
       } else setHidden(false);
       lastY.current = y;
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMega(null);
+        setOpen(false);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setMega(null);
+  }, [pathname]);
 
-  const isActive = (url: string) => url !== "#" && !url.startsWith("#") && (url === pathname || (url !== "/" && pathname === url.split("?")[0]));
+  const path = (url: string) => url.split(/[?#]/)[0];
+  const isActive = (l: { url: string; items?: { url: string }[] }) =>
+    !l.url.startsWith("#") && (path(l.url) === pathname || (l.items ?? []).some((c) => path(c.url) === pathname));
+
+  const hoverAt = useRef(0);
+  const openMega = (i: number) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMega((m) => {
+      if (m !== i) hoverAt.current = Date.now();
+      return i;
+    });
+  };
+  // a click right after hover-open keeps it open (mouse users); otherwise it toggles (touch, keyboard)
+  const clickMega = (i: number) => setMega((m) => (m === i && Date.now() - hoverAt.current > 400 ? null : i));
+  const closeMegaSoon = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setMega(null), 160);
+  };
+
+  const megaLink = mega !== null ? links[mega] : null;
 
   return (
+    <>
+    {/* pages leave ~96px for the floating header; this keeps a gap below the taller pill */}
+    <div className="vp-hd-spacer" aria-hidden="true" />
     <nav
       id={`header-${p.sectionId}`}
       data-scroll-hide
-      className={`header-nav fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50 rounded-2xl sm:rounded-full backdrop-blur-2xl border transition-colors py-3 px-6 bg-white/75 border-zinc-200/80 shadow-[0_15px_40px_rgba(0,0,0,0.06)] text-zinc-950${hidden ? " is-hidden" : ""}`}
+      className={`header-nav vp-hd fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50${hidden ? " is-hidden" : ""}${open ? " is-open" : ""}`}
+      onMouseLeave={closeMegaSoon}
     >
-      <div className="flex items-center justify-between h-12 relative w-full min-w-0">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="cursor-pointer flex items-center gap-1 group select-none" aria-label={p.shopName}>
-            {p.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={p.logo.src}
-                srcSet={p.logo.srcSet}
-                sizes={`${p.logo.width}px`}
-                alt={p.shopName}
-                loading="eager"
-                className="header-logo h-auto w-auto object-contain"
-                style={{ ["--logo-w" as string]: `${p.logo.width}px`, ["--logo-w-mobile" as string]: `${p.logo.widthMobile}px` }}
-              />
-            ) : (
-              <>
-                <Wordmark parts={p.wordmark} className="text-lg sm:text-xl" />
-                <span className="w-1.5 h-1.5 rounded-full animate-ping bg-brand ml-3.5"></span>
-              </>
-            )}
-          </Link>
-        </div>
+      <div className="vp-hd__bar">
+        <Link href="/" className="vp-hd__brand group" aria-label={p.shopName}>
+          {p.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={p.logo.src}
+              srcSet={p.logo.srcSet}
+              sizes={`${p.logo.width}px`}
+              alt={p.shopName}
+              loading="eager"
+              className="header-logo h-auto w-auto object-contain"
+              style={{ ["--logo-w" as string]: `${p.logo.width}px`, ["--logo-w-mobile" as string]: `${p.logo.widthMobile}px` }}
+            />
+          ) : (
+            <Wordmark parts={p.wordmark} className="text-lg sm:text-xl" />
+          )}
+        </Link>
 
-        <div className="hidden md:flex items-center gap-0.5 min-w-0 overflow-hidden">
+        <ul className="vp-hd__links">
           {links.map((link, i) => {
-            const active = isActive(link.url);
+            const active = isActive(link);
+            const hasMega = link.items.length > 0;
+            if (!hasMega) {
+              return (
+                <li key={i}>
+                  <Link href={link.url} aria-current={active ? "page" : undefined} className={`vp-hd__link${active ? " is-active" : ""}`} onMouseEnter={() => setMega(null)}>
+                    {link.title}
+                  </Link>
+                </li>
+              );
+            }
             return (
-              <Link
-                key={i}
-                href={link.url}
-                aria-current={active ? "page" : undefined}
-                className={`relative text-sm font-extrabold tracking-wider uppercase transition-all py-2 px-3 lg:px-5 rounded-full cursor-pointer whitespace-nowrap ${
-                  active
-                    ? "bg-brand border border-brand shadow-sm text-white"
-                    : "text-zinc-700 hover:text-brand border border-transparent hover:backdrop-blur-md hover:bg-white/40 hover:border-white/30"
-                }`}
-              >
-                <span className="relative z-10">{link.title}</span>
-              </Link>
+              <li key={i} onMouseEnter={() => openMega(i)}>
+                <button
+                  type="button"
+                  className={`vp-hd__link${active ? " is-active" : ""}${mega === i ? " is-hover" : ""}`}
+                  aria-expanded={mega === i}
+                  aria-controls={`header-mega-${p.sectionId}`}
+                  onClick={() => clickMega(i)}
+                >
+                  {link.title}
+                  <Icon d={CHEVRON} className="vp-hd__chev" />
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <Link
-            href="/pages/wishlist"
-            data-wishlist-count-link
-            className="relative p-2.5 rounded-full border transition-all cursor-pointer group bg-zinc-50 border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100"
-            aria-label={p.wishlistLabel}
-          >
-            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"></path>
-            </svg>
-            <span
-              data-wishlist-count
-              className={`absolute -top-1 -right-1 text-[9px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-lg bg-zinc-950 text-white shadow-zinc-950/20${wishCount === 0 ? " hidden" : ""}`}
-            >
+        <div className="vp-hd__actions">
+          <Link href="/pages/wishlist" data-wishlist-count-link className="vp-hd__icon" aria-label={p.wishlistLabel}>
+            <Icon d={["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"]} />
+            <span data-wishlist-count className="vp-hd__count" hidden={wishCount === 0}>
               {wishCount}
             </span>
           </Link>
@@ -127,31 +181,21 @@ export function HeaderNav(p: Props) {
               e.preventDefault();
               openDrawer();
             }}
-            className="relative p-2.5 rounded-full border transition-all cursor-pointer group bg-zinc-50 border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100"
+            className="vp-hd__icon"
             aria-label="Cart"
           >
-            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span
-              data-cart-count
-              className={`absolute -top-1 -right-1 text-[9px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-lg bg-zinc-950 text-white shadow-zinc-950/20${cartCount === 0 ? " hidden" : ""}`}
-            >
+            <Icon d={["M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z", "M3 6h18", "M16 10a4 4 0 0 1-8 0"]} />
+            <span data-cart-count className="vp-hd__count" hidden={cartCount === 0}>
               {cartCount}
             </span>
           </a>
 
-          <Link
-            href={p.ctaUrl}
-            className="hidden lg:flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest px-5 py-2.5 rounded-full cursor-pointer transition-all hover:scale-[1.03] shadow-sm whitespace-nowrap bg-zinc-950 hover:bg-brand text-white"
-          >
-            {p.ctaLabel}
-            <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </Link>
+          {p.ctaLabel && (
+            <Link href={p.ctaUrl} className="vp-hd__cta">
+              {p.ctaLabel}
+              <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+            </Link>
+          )}
 
           <button
             type="button"
@@ -159,53 +203,112 @@ export function HeaderNav(p: Props) {
             aria-expanded={open}
             aria-controls={`header-drawer-${p.sectionId}`}
             onClick={() => setOpen((o) => !o)}
-            className="md:hidden p-2.5 rounded-full border transition-colors cursor-pointer bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-950"
-            aria-label="Menu"
+            className="vp-hd__icon vp-hd__burger"
+            aria-label={open ? "Close menu" : "Menu"}
           >
-            <svg className={`w-4 h-4${open ? " hidden" : ""}`} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 12h16"></path>
-              <path d="M4 6h16"></path>
-              <path d="M4 18h16"></path>
-            </svg>
-            <svg className={`w-4 h-4${open ? "" : " hidden"}`} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
-            </svg>
+            <Icon d={open ? ["M18 6 6 18", "m6 6 12 12"] : ["M4 7h16", "M4 12h16", "M4 17h10"]} />
           </button>
         </div>
       </div>
 
+      {/* desktop mega menu: the sub-links of the hovered menu item (admin → Menus) */}
       <div
-        id={`header-drawer-${p.sectionId}`}
-        data-mobile-drawer
-        hidden={!open}
-        className="md:hidden mt-4 p-3 rounded-2xl backdrop-blur-2xl bg-white/70 border border-zinc-200/70 shadow-lg space-y-2"
+        id={`header-mega-${p.sectionId}`}
+        className={`vp-hd__mega${megaLink ? " is-open" : ""}`}
+        onMouseEnter={() => mega !== null && openMega(mega)}
+        hidden={!megaLink}
       >
-        {links.map((link, i) => {
-          const active = isActive(link.url);
-          return (
-            <Link
-              key={i}
-              href={link.url}
-              aria-current={active ? "page" : undefined}
-              className={`block w-full text-left py-2 px-3 pl-3 rounded-xl text-sm font-extrabold tracking-widest uppercase transition-all cursor-pointer ${
-                active
-                  ? "bg-brand border border-brand shadow-sm text-white"
-                  : "text-zinc-500 hover:text-brand border border-transparent hover:backdrop-blur-md hover:bg-white/40 hover:border-white/30"
-              }`}
-            >
-              {link.title}
-            </Link>
-          );
-        })}
-        <Link
-          href={p.ctaUrl}
-          className="w-full text-center font-bold py-3 rounded-full text-[10px] uppercase tracking-widest block cursor-pointer transition-colors shadow-sm bg-zinc-950 hover:bg-brand text-white"
-        >
-          {p.ctaLabel}
-        </Link>
+        {megaLink && (
+          <div className="vp-hd__mega-inner">
+            <div className="vp-hd__mega-main">
+              <p className="vp-hd__cap">{p.mega.heading || megaLink.title}</p>
+              <ul className="vp-hd__grid">
+                {megaLink.items.map((c, j) => (
+                  <li key={j}>
+                    <Link href={c.url} className={`vp-hd__item${path(c.url) === pathname ? " is-active" : ""}`}>
+                      <span className="vp-hd__badge" aria-hidden="true">
+                        {initials(c.title)}
+                      </span>
+                      <span className="vp-hd__item-title">{c.title}</span>
+                      <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm vp-hd__item-arrow" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {!megaLink.url.startsWith("#") && (
+                <Link href={megaLink.url} className="vp-hd__all">
+                  View all {megaLink.title}
+                  <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+                </Link>
+              )}
+            </div>
+            {p.mega.title && (
+              <Link href={p.mega.url} className="vp-hd__card">
+                <span>
+                  {p.mega.label && <span className="vp-hd__card-label">{p.mega.label}</span>}
+                  <span className="vp-hd__card-title">{p.mega.title}</span>
+                </span>
+                {p.mega.button && (
+                  <span className="vp-hd__card-btn">
+                    {p.mega.button}
+                    <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+                  </span>
+                )}
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* mobile drawer */}
+      <div id={`header-drawer-${p.sectionId}`} data-mobile-drawer hidden={!open} className="vp-hd__drawer">
+        <ul>
+          {links.map((link, i) => {
+            const active = isActive(link);
+            if (!link.items.length) {
+              return (
+                <li key={i}>
+                  <Link href={link.url} aria-current={active ? "page" : undefined} className={`vp-hd__row${active ? " is-active" : ""}`}>
+                    {link.title}
+                    <Icon d={["m9 18 6-6-6-6"]} className="vp-hd__svg vp-hd__svg--sm vp-hd__row-icon" />
+                  </Link>
+                </li>
+              );
+            }
+            const expanded = sub === i;
+            return (
+              <li key={i}>
+                <button type="button" className={`vp-hd__row${active || expanded ? " is-active" : ""}`} aria-expanded={expanded} onClick={() => setSub(expanded ? null : i)}>
+                  {link.title}
+                  <Icon d={CHEVRON} className={`vp-hd__svg vp-hd__svg--sm vp-hd__row-icon${expanded ? " is-up" : ""}`} />
+                </button>
+                {expanded && (
+                  <div className="vp-hd__subgrid">
+                    {link.items.map((c, j) => (
+                      <Link key={j} href={c.url} className="vp-hd__chip">
+                        {c.title}
+                      </Link>
+                    ))}
+                    {!link.url.startsWith("#") && (
+                      <Link href={link.url} className="vp-hd__chip vp-hd__chip--all">
+                        View all
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {p.ctaLabel && (
+          <Link href={p.ctaUrl} className="vp-hd__cta vp-hd__cta--block">
+            {p.ctaLabel}
+            <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+          </Link>
+        )}
       </div>
     </nav>
+    </>
   );
 }
 

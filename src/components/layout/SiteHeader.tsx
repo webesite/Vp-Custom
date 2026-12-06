@@ -40,7 +40,14 @@ export async function SiteHeader() {
         shopName={shop.name}
         logo={logo}
         wordmark={[str(s, "wordmark_part_1"), str(s, "wordmark_part_2"), str(s, "wordmark_part_3")]}
-        menu={menu.map((l) => ({ title: l.title, url: l.url }))}
+        menu={menu.map((l) => ({ title: l.title, url: l.url, items: l.items.map((c) => ({ title: c.title, url: c.url })) }))}
+        mega={{
+          heading: str(s, "mega_heading") || "Shop by brand",
+          label: str(s, "mega_card_label") || "Best sellers",
+          title: str(s, "mega_card_title") || "Top pod kits in the UAE",
+          button: str(s, "mega_card_button") || "Shop now",
+          url: linkUrl(str(s, "mega_card_url"), "/collections/best-sellers"),
+        }}
         ctaLabel={str(s, "cta_label")}
         ctaUrl={linkUrl(str(s, "cta_url"), "/collections/all")}
         wishlistLabel={t("general.wishlist.title")}
