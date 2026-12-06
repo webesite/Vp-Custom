@@ -1,0 +1,419 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useCart, type AddLine } from "@/components/cart/CartContext";
+import { formatMoney } from "@/lib/money-format";
+import { ShopImage } from "@/components/ui/ShopImage";
+
+export type BuyBoxVariant = {
+  id: string;
+  title: string;
+  price: number;
+  compareAtPrice: number;
+  available: boolean;
+  quantity: number | null;
+  options: string[];
+  image: string | null;
+};
+export type BuyBoxAddon = { variantId: string; title: string; price: number; image: string | null };
+export type BuyBoxBadge = { icon: string; title: string; sub: string };
+
+export type BuyBoxProps = {
+  title: string;
+  vendor: string;
+  vendorUrl: string | null;
+  badge: string;
+  subtitle: string;
+  shortDesc: string;
+  rating: { avg: number; count: number } | null;
+  gallery: { url: string; alt: string; width: number; height: number }[];
+  options: { name: string; values: string[] }[];
+  variants: BuyBoxVariant[];
+  initialVariantId: string | null;
+  specs: { label: string; value: string }[];
+  addons: BuyBoxAddon[];
+  addonsHeading: string;
+  badges: BuyBoxBadge[];
+  moneyFormat: string;
+  labels: { add: string; buy: string; soldOut: string; deliveryNote: string; vatNote: string };
+  lowStockAt: number;
+  whatsapp: string;
+  pageUrl: string;
+};
+
+/* small inline icon set for admin trust badges (by lucide-style name) */
+const ICONS: Record<string, string> = {
+  truck: "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14M7 18a2 2 0 1 0 0 .01M17 18a2 2 0 1 0 0 .01",
+  shield: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4",
+  return: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5",
+  clock: "M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20",
+  card: "M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20",
+  cash: "M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6",
+  headset: "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3",
+  check: "M20 6 9 17l-5-5",
+};
+function iconFor(name: string) {
+  const n = name.toLowerCase();
+  if (/truck|ship|deliver/.test(n)) return ICONS.truck;
+  if (/shield|badge|authentic|lock|secure/.test(n)) return ICONS.shield;
+  if (/rotate|return|refund|undo/.test(n)) return ICONS.return;
+  if (/clock|time|fast|zap/.test(n)) return ICONS.clock;
+  if (/credit|card|wallet/.test(n)) return ICONS.card;
+  if (/cash|banknote|coin|money/.test(n)) return ICONS.cash;
+  if (/head|support|phone|chat|message/.test(n)) return ICONS.headset;
+  return ICONS.check;
+}
+const Svg = ({ d, className = "" }: { d: string; className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+const WA_PATH =
+  "M.057 24l1.687-6.163A11.867 11.867 0 0 1 .157 11.892C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z";
+
+/** Words in a colour value → swatch colour, so colour pills get a dot. */
+const SWATCH: [RegExp, string][] = [
+  [/black|carbon|midnight|knight|shadow/i, "#18181b"],
+  [/white|ivory|pearl/i, "#f4f4f5"],
+  [/silver|grey|gray|metal|platinum/i, "#a1a1aa"],
+  [/blue|teal|navy|cyan|sapphire/i, "#2563eb"],
+  [/green|mint|forest|moss/i, "#16a34a"],
+  [/red|ruby/i, "#dc2626"],
+  [/pink|rose/i, "#ec4899"],
+  [/purple|violet|lilac|lavender/i, "#8b5cf6"],
+  [/orange|coral/i, "#f97316"],
+  [/yellow|lemon/i, "#facc15"],
+  [/gold|champagne|amber/i, "#ca8a04"],
+  [/brown|mocha|bronze|cocoa/i, "#92400e"],
+];
+const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
+const swatchOf = (v: string) => SWATCH.find(([r]) => r.test(v))?.[1] ?? null;
+
+export function ProductBuyBox(p: BuyBoxProps) {
+  const { add } = useCart();
+  const money = (n: number) => formatMoney(n, p.moneyFormat);
+
+  const initial = p.variants.find((v) => v.id === p.initialVariantId) ?? p.variants.find((v) => v.available) ?? p.variants[0] ?? null;
+  const [picked, setPicked] = useState<string[]>(initial?.options ?? []);
+  const [qty, setQty] = useState(1);
+  const [addons, setAddons] = useState<string[]>([]);
+  const [busy, setBusy] = useState<"add" | "buy" | null>(null);
+  const [done, setDone] = useState(false);
+  const [needPick, setNeedPick] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+  const buyRef = useRef<HTMLDivElement>(null);
+
+  const variant = useMemo(
+    () => (p.options.length ? p.variants.find((v) => p.options.every((_, i) => v.options[i] === picked[i])) ?? null : initial),
+    [p.variants, p.options, picked, initial],
+  );
+
+  // gallery: product images, with variant images moved in when they are not already there
+  const images = useMemo(() => {
+    const list = [...p.gallery];
+    for (const v of p.variants) if (v.image && !list.some((g) => g.url === v.image)) list.push({ url: v.image, alt: v.title, width: 0, height: 0 });
+    return list;
+  }, [p.gallery, p.variants]);
+  useEffect(() => {
+    if (!variant?.image) return;
+    const i = images.findIndex((g) => g.url === variant.image);
+    if (i >= 0) setSlide(i);
+  }, [variant, images]);
+
+  // the mobile bar shows once the main buttons scroll out of view
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(false);
+      if (e.key === "ArrowRight") setSlide((s) => (s + 1) % images.length);
+      if (e.key === "ArrowLeft") setSlide((s) => (s - 1 + images.length) % images.length);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [zoom, images.length]);
+
+  /** Is `value` at option `idx` buyable together with the other picks? */
+  const valueState = (idx: number, value: string) => {
+    const matches = p.variants.filter((v) => v.options[idx] === value && p.options.every((_, j) => j === idx || !picked[j] || v.options[j] === picked[j]));
+    if (!matches.length) return "none" as const;
+    return matches.some((v) => v.available) ? ("ok" as const) : ("soldout" as const);
+  };
+  const pick = (idx: number, value: string) => {
+    setNeedPick(false);
+    setDone(false);
+    setPicked((cur) => {
+      const next = [...cur];
+      next[idx] = value;
+      // if that combination does not exist, jump to the closest one that does
+      if (!p.variants.some((v) => p.options.every((_, j) => v.options[j] === next[j]))) {
+        const alt = p.variants.find((v) => v.options[idx] === value && v.available) ?? p.variants.find((v) => v.options[idx] === value);
+        if (alt) return [...alt.options];
+      }
+      return next;
+    });
+  };
+
+  const price = variant?.price ?? 0;
+  const compare = variant && variant.compareAtPrice > price ? variant.compareAtPrice : 0;
+  const pct = compare ? Math.round(((compare - price) * 100) / compare) : 0;
+  const addonTotal = p.addons.filter((a) => addons.includes(a.variantId)).reduce((s, a) => s + a.price, 0);
+  const total = (price + addonTotal) * qty;
+  const available = Boolean(variant?.available);
+  const stockLeft = variant?.quantity ?? null;
+  const maxQty = stockLeft != null && stockLeft > 0 ? Math.min(stockLeft, 20) : 20;
+  const low = available && stockLeft != null && p.lowStockAt > 0 && stockLeft <= p.lowStockAt;
+  const selectionText = p.options.map((o, i) => picked[i]).filter(Boolean).join(" / ");
+
+  useEffect(() => setQty((q) => Math.min(q, maxQty)), [maxQty]);
+
+  async function submit(mode: "add" | "buy") {
+    if (!variant) {
+      setNeedPick(true);
+      buyRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (!available || busy) return;
+    setBusy(mode);
+    const lines: AddLine[] = [
+      { merchandiseId: variant.id, quantity: qty },
+      ...p.addons.filter((a) => addons.includes(a.variantId)).map((a) => ({ merchandiseId: a.variantId, quantity: qty })),
+    ];
+    try {
+      await add(lines, mode === "add");
+      if (mode === "buy") window.location.href = "/checkout";
+      else {
+        setDone(true);
+        setTimeout(() => setDone(false), 2500);
+      }
+    } catch {
+      window.location.href = "/cart";
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const waText = encodeURIComponent(`Hi, I'd like to order:\n${p.title}${selectionText ? ` (${selectionText})` : ""} x ${qty}\n${p.pageUrl}`);
+  const current = images[slide] ?? images[0];
+
+  return (
+    <div className="vp-pd__grid">
+      {/* ---------- gallery ---------- */}
+      <div className="vp-pd__gallery">
+        <div className="vp-pd__stage">
+          {pct > 0 && <span className="vp-pd__sale">-{pct}%</span>}
+          {current ? (
+            <button type="button" className="vp-pd__main" onClick={() => setZoom(true)} aria-label="Zoom image">
+              <ShopImage key={current.url} src={current.url} width={1000} alt={current.alt || p.title} loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 100vw, 50vw" />
+            </button>
+          ) : (
+            <div className="vp-pd__main" />
+          )}
+          {images.length > 1 && (
+            <>
+              <button type="button" className="vp-pd__arrow vp-pd__arrow--prev" aria-label="Previous image" onClick={() => setSlide((s) => (s - 1 + images.length) % images.length)}>
+                <Svg d="m15 18-6-6 6-6" />
+              </button>
+              <button type="button" className="vp-pd__arrow vp-pd__arrow--next" aria-label="Next image" onClick={() => setSlide((s) => (s + 1) % images.length)}>
+                <Svg d="m9 18 6-6-6-6" />
+              </button>
+              <span className="vp-pd__counter">{slide + 1} / {images.length}</span>
+            </>
+          )}
+        </div>
+        {images.length > 1 && (
+          <div className="vp-pd__thumbs" role="list">
+            {images.map((g, i) => (
+              <button key={g.url} type="button" role="listitem" className={`vp-pd__thumb${i === slide ? " is-on" : ""}`} onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
+                <ShopImage src={g.url} width={160} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ---------- buy box ---------- */}
+      <div className="vp-pd__info">
+        <div className="vp-pd__eyebrow">
+          {p.vendor && (p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : <span>{p.vendor}</span>)}
+          {p.badge && <span className="vp-pd__badge">{p.badge}</span>}
+        </div>
+        <h1 className="vp-pd__title">{p.title}</h1>
+        {p.subtitle && <p className="vp-pd__subtitle">{p.subtitle}</p>}
+
+        <div className="vp-pd__meta">
+          {p.rating && p.rating.count > 0 && (
+            <a href="#reviews" className="vp-pd__rating" aria-label={`Rated ${p.rating.avg.toFixed(1)} out of 5`}>
+              <span className="vp-pd__stars" style={{ "--r": `${(p.rating.avg / 5) * 100}%` } as React.CSSProperties} aria-hidden="true">★★★★★</span>
+              <b>{p.rating.avg.toFixed(1)}</b>
+              <span>({p.rating.count} {p.rating.count === 1 ? "review" : "reviews"})</span>
+            </a>
+          )}
+          <span className={`vp-pd__stock${available ? (low ? " is-low" : "") : " is-out"}`}>
+            <i aria-hidden="true" />
+            {!variant ? "Choose an option" : !available ? p.labels.soldOut : low ? `Only ${stockLeft} left` : "In stock, ready to ship"}
+          </span>
+        </div>
+
+        <div className="vp-pd__price">
+          <span className="vp-pd__now">{money(price)}</span>
+          {compare > 0 && <s className="vp-pd__was">{money(compare)}</s>}
+          {compare > 0 && <span className="vp-pd__save">Save {money(compare - price)}</span>}
+        </div>
+        {p.labels.vatNote && <p className="vp-pd__vat">{p.labels.vatNote}</p>}
+
+        {p.shortDesc && <p className="vp-pd__desc">{p.shortDesc}</p>}
+
+        {p.specs.length > 0 && (
+          <dl className="vp-pd__specs">
+            {p.specs.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {/* options */}
+        {p.options.map((o, idx) => {
+          const colour = isColourOption(o.name);
+          return (
+            <fieldset key={o.name} className={`vp-pd__opt${needPick && !picked[idx] ? " is-missing" : ""}`}>
+              <legend>
+                {o.name}: <b>{picked[idx] || "Choose one"}</b>
+              </legend>
+              <div className="vp-pd__values">
+                {o.values.map((v) => {
+                  const st = valueState(idx, v);
+                  const on = picked[idx] === v;
+                  const dot = colour ? swatchOf(v) : null;
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      className={`vp-pd__value${on ? " is-on" : ""}${st !== "ok" ? " is-out" : ""}`}
+                      aria-pressed={on}
+                      onClick={() => pick(idx, v)}
+                      title={st === "soldout" ? `${v} (sold out)` : v}
+                    >
+                      {dot && <i style={{ background: dot }} aria-hidden="true" />}
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          );
+        })}
+
+        {p.addons.length > 0 && (
+          <fieldset className="vp-pd__addons">
+            <legend>{p.addonsHeading || "Add to your order"}</legend>
+            {p.addons.map((a) => {
+              const on = addons.includes(a.variantId);
+              return (
+                <label key={a.variantId} className={`vp-pd__addon${on ? " is-on" : ""}`}>
+                  <input type="checkbox" checked={on} onChange={() => setAddons((x) => (on ? x.filter((y) => y !== a.variantId) : [...x, a.variantId]))} />
+                  <span className="vp-pd__addon-box" aria-hidden="true"><Svg d="M20 6 9 17l-5-5" /></span>
+                  {a.image && <ShopImage src={a.image} width={80} alt="" className="vp-pd__addon-img" />}
+                  <span className="vp-pd__addon-title">{a.title}</span>
+                  <span className="vp-pd__addon-price">+{money(a.price)}</span>
+                </label>
+              );
+            })}
+          </fieldset>
+        )}
+
+        <div className="vp-pd__buy" ref={buyRef}>
+          <div className="vp-pd__row">
+            <div className="vp-pd__qty" aria-label="Quantity">
+              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">−</button>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={maxQty}
+                value={qty}
+                onChange={(e) => setQty(Math.max(1, Math.min(maxQty, parseInt(e.target.value, 10) || 1)))}
+                aria-label="Quantity"
+              />
+              <button type="button" onClick={() => setQty((q) => Math.min(maxQty, q + 1))} disabled={qty >= maxQty} aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" className={`vp-pd__add${done ? " is-done" : ""}`} onClick={() => submit("add")} disabled={!!variant && !available}>
+              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : `${p.labels.add} · ${money(total)}`}
+            </button>
+          </div>
+          {(!variant || available) && (
+            <button type="button" className="vp-pd__now-btn" onClick={() => submit("buy")}>
+              {busy === "buy" ? "Going to checkout…" : p.labels.buy}
+            </button>
+          )}
+          {needPick && <p className="vp-pd__warn" role="alert">Please choose {p.options.filter((_, i) => !picked[i]).map((o) => o.name.toLowerCase()).join(" and ") || "an option"} first.</p>}
+          {p.whatsapp && (
+            <a className="vp-pd__wa" href={`https://wa.me/${p.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
+              Order on WhatsApp
+            </a>
+          )}
+          {p.labels.deliveryNote && (
+            <p className="vp-pd__delivery">
+              <Svg d={ICONS.truck} />
+              {p.labels.deliveryNote}
+            </p>
+          )}
+        </div>
+
+        {p.badges.length > 0 && (
+          <ul className="vp-pd__badges">
+            {p.badges.map((b, i) => (
+              <li key={i}>
+                <span className="vp-pd__badge-icon"><Svg d={iconFor(b.icon || b.title)} /></span>
+                <span>
+                  <b>{b.title}</b>
+                  {b.sub && <small>{b.sub}</small>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* ---------- mobile sticky bar ---------- */}
+      <div className={`vp-pd__bar${showBar ? " is-on" : ""}`} aria-hidden={!showBar}>
+        <div className="vp-pd__bar-info">
+          <b>{money(total)}</b>
+          <span>{selectionText || p.title}</span>
+        </div>
+        <button type="button" onClick={() => submit("add")} disabled={!!variant && !available} tabIndex={showBar ? 0 : -1}>
+          {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added ✓" : p.labels.add}
+        </button>
+      </div>
+
+      {zoom && current && (
+        <div className="vp-pd__zoom" role="dialog" aria-modal="true" aria-label={p.title} onClick={() => setZoom(false)}>
+          <button type="button" className="vp-pd__zoom-close" aria-label="Close" onClick={() => setZoom(false)}>
+            <Svg d="M18 6 6 18M6 6l12 12" />
+          </button>
+          <span className="vp-pd__zoom-img" onClick={(e) => e.stopPropagation()}>
+            <ShopImage src={current.url} width={1600} alt={current.alt || p.title} />
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

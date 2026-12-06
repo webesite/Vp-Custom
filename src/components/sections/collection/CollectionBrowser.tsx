@@ -33,6 +33,20 @@ export type BrowserLabels = {
   reset: string;
   /** Shop money format, e.g. "Dhs. {{amount}}". */
   moneyFormat: string;
+  /** Admin → Settings → Collection page. */
+  showColour: boolean;
+  showBrand: boolean;
+  showPrice: boolean;
+  perPage: number;
+  /** Sort id → label overrides; an empty label hides that sort. */
+  sortLabels: Record<string, string>;
+};
+
+/** Variant options shown first, in this order: what vape buyers pick by. */
+const OPTION_PRIORITY = [/flavou?r|taste/i, /strength|nicotine|mg/i, /quantity|pack|size|puff|capacity|ml/i];
+const optionRank = (name: string) => {
+  const i = OPTION_PRIORITY.findIndex((r) => r.test(name));
+  return i < 0 ? OPTION_PRIORITY.length : i;
 };
 
 /** Colour families shown as swatches, in display order. */
@@ -60,7 +74,6 @@ const SORTS = [
 ] as const;
 type SortId = (typeof SORTS)[number]["id"];
 
-const PAGE = 12;
 
 type Filters = { q: string; brands: string[]; colours: string[]; opts: Record<string, string[]>; stock: boolean; sale: boolean; min: number | null; max: number | null };
 const EMPTY: Filters = { q: "", brands: [], colours: [], opts: {}, stock: false, sale: false, min: null, max: null };
@@ -98,6 +111,7 @@ const X = "M18 6 6 18M6 6l12 12";
 export function CollectionBrowser({ products, labels }: { products: BrowserItem[]; labels: BrowserLabels }) {
   const [f, setF] = useState<Filters>(EMPTY);
   const [sort, setSort] = useState<SortId>("featured");
+  const PAGE = labels.perPage > 0 ? labels.perPage : 12;
   const [shown, setShown] = useState(PAGE);
   const [drawer, setDrawer] = useState(false);
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -117,7 +131,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
     for (const p of products) for (const name of Object.keys(p.options)) uses.set(name, (uses.get(name) ?? 0) + 1);
     return [...uses.keys()]
       .filter((name) => new Set(products.flatMap((p) => p.options[name] ?? [])).size > 1)
-      .sort((a, b) => (uses.get(b) ?? 0) - (uses.get(a) ?? 0) || a.localeCompare(b));
+      .sort((a, b) => optionRank(a) - optionRank(b) || (uses.get(b) ?? 0) - (uses.get(a) ?? 0) || a.localeCompare(b));
   }, [products]);
 
   // read filters from the URL once (shareable links), then keep the URL in step
@@ -153,7 +167,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
   }, [f, sort, hydrated]);
 
-  useEffect(() => setShown(PAGE), [f, sort]);
+  useEffect(() => setShown(PAGE), [f, sort, PAGE]);
 
   // mobile filter sheet: lock page scroll, close on Escape
   useEffect(() => {
@@ -249,57 +263,6 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
         )}
       </div>
 
-      {brandFacet.length > 1 && (
-        <details className="vp-cb-group" open>
-          <summary className="vp-cb-group__title">Brand</summary>
-          <ul className="vp-cb-list">
-            {brandFacet.map((b) => (
-              <li key={b.id}>
-                <label className={`vp-cb-check${b.count === 0 && !f.brands.includes(b.id) ? " is-empty" : ""}`}>
-                  <input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => setF((x) => ({ ...x, brands: toggle(x.brands, b.id) }))} />
-                  <span className="vp-cb-check__box" aria-hidden="true"><Icon d="M20 6 9 17l-5-5" /></span>
-                  <span className="vp-cb-check__label">{b.id}</span>
-                  <span className="vp-cb-count">{b.count}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      {bounds.hi > bounds.lo && (
-        <details className="vp-cb-group" open>
-          <summary className="vp-cb-group__title">Price</summary>
-          <div className="vp-cb-price">
-            <div className="vp-cb-range" style={{ "--lo": `${((lo - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%`, "--hi": `${((hi - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%` } as React.CSSProperties}>
-              <input type="range" min={bounds.lo} max={bounds.hi} step={5} value={lo} aria-label="Minimum price" onChange={(e) => { const v = Math.min(Number(e.target.value), hi); setF((x) => ({ ...x, min: v <= bounds.lo ? null : v })); }} />
-              <input type="range" min={bounds.lo} max={bounds.hi} step={5} value={hi} aria-label="Maximum price" onChange={(e) => { const v = Math.max(Number(e.target.value), lo); setF((x) => ({ ...x, max: v >= bounds.hi ? null : v })); }} />
-            </div>
-            <div className="vp-cb-price__values">
-              <span>{money(lo)}</span>
-              <span>{money(hi)}</span>
-            </div>
-          </div>
-        </details>
-      )}
-
-      {colourFacet.length > 0 && (
-        <details className="vp-cb-group" open>
-          <summary className="vp-cb-group__title">Colour</summary>
-          <div className="vp-cb-swatches">
-            {colourFacet.map((c) => {
-              const on = f.colours.includes(c.id);
-              return (
-                <button key={c.id} type="button" className={`vp-cb-swatch${on ? " is-on" : ""}${c.count === 0 && !on ? " is-empty" : ""}`} aria-pressed={on} onClick={() => setF((x) => ({ ...x, colours: toggle(x.colours, c.id) }))} title={`${c.label} (${c.count})`}>
-                  <span className="vp-cb-swatch__dot" style={{ background: c.swatch }} />
-                  <span className="vp-cb-swatch__label">{c.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </details>
-      )}
-
       {optionFacets.map(({ name, values }) => {
         const open = expanded.includes(name);
         const sel = f.opts[name] ?? [];
@@ -328,6 +291,58 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
           </details>
         );
       })}
+
+      {labels.showBrand && brandFacet.length > 1 && (
+        <details className="vp-cb-group" open>
+          <summary className="vp-cb-group__title">Brand</summary>
+          <ul className="vp-cb-list">
+            {brandFacet.map((b) => (
+              <li key={b.id}>
+                <label className={`vp-cb-check${b.count === 0 && !f.brands.includes(b.id) ? " is-empty" : ""}`}>
+                  <input type="checkbox" checked={f.brands.includes(b.id)} onChange={() => setF((x) => ({ ...x, brands: toggle(x.brands, b.id) }))} />
+                  <span className="vp-cb-check__box" aria-hidden="true"><Icon d="M20 6 9 17l-5-5" /></span>
+                  <span className="vp-cb-check__label">{b.id}</span>
+                  <span className="vp-cb-count">{b.count}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      {labels.showPrice && bounds.hi > bounds.lo && (
+        <details className="vp-cb-group" open>
+          <summary className="vp-cb-group__title">Price</summary>
+          <div className="vp-cb-price">
+            <div className="vp-cb-range" style={{ "--lo": `${((lo - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%`, "--hi": `${((hi - bounds.lo) / (bounds.hi - bounds.lo)) * 100}%` } as React.CSSProperties}>
+              <input type="range" min={bounds.lo} max={bounds.hi} step={5} value={lo} aria-label="Minimum price" onChange={(e) => { const v = Math.min(Number(e.target.value), hi); setF((x) => ({ ...x, min: v <= bounds.lo ? null : v })); }} />
+              <input type="range" min={bounds.lo} max={bounds.hi} step={5} value={hi} aria-label="Maximum price" onChange={(e) => { const v = Math.max(Number(e.target.value), lo); setF((x) => ({ ...x, max: v >= bounds.hi ? null : v })); }} />
+            </div>
+            <div className="vp-cb-price__values">
+              <span>{money(lo)}</span>
+              <span>{money(hi)}</span>
+            </div>
+          </div>
+        </details>
+      )}
+
+      {labels.showColour && colourFacet.length > 0 && (
+        <details className="vp-cb-group" open>
+          <summary className="vp-cb-group__title">Colour</summary>
+          <div className="vp-cb-swatches">
+            {colourFacet.map((c) => {
+              const on = f.colours.includes(c.id);
+              return (
+                <button key={c.id} type="button" className={`vp-cb-swatch${on ? " is-on" : ""}${c.count === 0 && !on ? " is-empty" : ""}`} aria-pressed={on} onClick={() => setF((x) => ({ ...x, colours: toggle(x.colours, c.id) }))} title={`${c.label} (${c.count})`}>
+                  <span className="vp-cb-swatch__dot" style={{ background: c.swatch }} />
+                  <span className="vp-cb-swatch__label">{c.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </details>
+      )}
+
     </div>
   );
 
@@ -356,7 +371,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
           <label className="vp-cb-sort">
             <span>Sort by</span>
             <select value={sort} onChange={(e) => setSort(e.target.value as SortId)}>
-              {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+              {SORTS.filter((s) => labels.sortLabels[s.id] !== "").map((s) => <option key={s.id} value={s.id}>{labels.sortLabels[s.id] || s.label}</option>)}
             </select>
             <Icon d="m6 9 6 6 6-6" className="vp-cb-sort__chev" />
           </label>
@@ -379,7 +394,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
             <div className="vp-cb__grid">
               {visible.map((p, i) => {
                 const pct = p.compare > p.price ? Math.round(((p.compare - p.price) * 100) / p.compare) : 0;
-                const fams = COLOUR_FAMILIES.filter((c) => p.colours.includes(c.id));
+                const fams = labels.showColour ? COLOUR_FAMILIES.filter((c) => p.colours.includes(c.id)) : [];
                 return (
                   <article key={p.id} className="vp-bs-card">
                     <div className="vp-bs-card__media">

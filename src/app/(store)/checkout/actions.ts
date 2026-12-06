@@ -6,6 +6,7 @@ import { sql } from "@/lib/db";
 import { getCart } from "@/lib/data/cart";
 import { getCheckoutSettings } from "@/lib/data/shop";
 import { getDiscountsConfig } from "@/lib/data/site-config";
+import { prettyMobile, uaeMobile } from "@/lib/phone";
 import { CheckoutError, EMIRATES, placeOrder, shippingFor, type CheckoutInput } from "@/lib/data/orders";
 
 export type CheckoutFormValues = CheckoutInput & { promoCode?: string };
@@ -19,7 +20,6 @@ export type PromoPreviewResult =
   | { ok: true; code: string; discount: number; subtotal: number; shipping: number; total: number; label: string }
   | { ok: false; error: string };
 
-const PHONE = /^\+?[0-9][0-9\s-]{6,17}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function validatePromo(
@@ -72,8 +72,10 @@ export async function placeOrderAction(_prev: CheckoutState, fd: FormData): Prom
   if (String(fd.get("company_website") ?? "")) return { error: "Something went wrong. Please try again.", values }; // honeypot
 
   const fieldErrors: CheckoutState["fieldErrors"] = {};
-  if (values.name.length < 2) fieldErrors.name = "Enter your full name";
-  if (!PHONE.test(values.phone)) fieldErrors.phone = "Enter a valid phone number";
+  if (values.name.length < 2) fieldErrors.name = "Please enter your full name.";
+  const mobile = uaeMobile(values.phone);
+  if (!mobile) fieldErrors.phone = "Enter a UAE mobile number, like 50 123 4567.";
+  else values.phone = `+971 ${prettyMobile(mobile)}`;
   if (values.email && !EMAIL.test(values.email)) fieldErrors.email = "Enter a valid email";
   if (!(EMIRATES as readonly string[]).includes(values.emirate)) fieldErrors.emirate = "Select an emirate";
   if (values.city.length < 2) fieldErrors.city = "Enter your area / city";

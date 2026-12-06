@@ -427,11 +427,35 @@ function CheckoutTab({ s, checkout }: { s: S; checkout: { shippingFee?: number; 
       vatNote: s.vatNote || "",
       cityPromises: (s.cityPromises || []) as any[],
       paymentLabels: (s.paymentLabels || []) as any[],
+      heading: s.heading || "",
+      buttonLabel: s.buttonLabel || "",
+      confirmNote: s.confirmNote || "",
+      helpWhatsapp: s.helpWhatsapp || "",
+      trustPoints: (s.trustPoints || []) as string[],
     },
     "checkout.save"
   );
   return (
     <div className="space-y-5">
+      <Section title="Checkout page text" desc="Empty = built-in default.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Page heading">
+            <input value={v.heading} onChange={(e) => setV({ ...v, heading: e.target.value })} placeholder="Checkout" className={inputCls} />
+          </Field>
+          <Field label="Order button">
+            <input value={v.buttonLabel} onChange={(e) => setV({ ...v, buttonLabel: e.target.value })} placeholder="Place order" className={inputCls} />
+          </Field>
+          <Field label="Note under the order button" className="sm:col-span-2">
+            <input value={v.confirmNote} onChange={(e) => setV({ ...v, confirmNote: e.target.value })} placeholder="We'll WhatsApp you to confirm before dispatch. Pay cash or card on delivery." className={inputCls} />
+          </Field>
+          <Field label="Help WhatsApp number" hint="With country code, e.g. 971501234567. Empty = store phone.">
+            <input value={v.helpWhatsapp} onChange={(e) => setV({ ...v, helpWhatsapp: e.target.value })} className={inputCls} />
+          </Field>
+        </div>
+      </Section>
+      <Section title="Trust points beside the order summary">
+        <StringList values={v.trustPoints} onChange={(x) => setV({ ...v, trustPoints: x })} placeholder="e.g. 100% authentic, press Enter" />
+      </Section>
       <Section title="Delivery" desc="Empty = website default (free above AED 350, otherwise AED 25).">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Free delivery above (AED)">
@@ -482,11 +506,44 @@ function CheckoutTab({ s, checkout }: { s: S; checkout: { shippingFee?: number; 
 /* ---------------- Product page ---------------- */
 function ProductTab({ s }: { s: S }) {
   const { v, setV, bar } = useTab(
-    { trustBadges: (s.trustBadges || []) as any[], shippingText: s.shippingText || "", returnText: s.returnText || "", specOrder: (s.specOrder || []) as string[] },
+    {
+      trustBadges: (s.trustBadges || []) as any[],
+      shippingText: s.shippingText || "",
+      returnText: s.returnText || "",
+      specOrder: (s.specOrder || []) as string[],
+      addLabel: s.addLabel || "",
+      buyLabel: s.buyLabel || "",
+      deliveryNote: s.deliveryNote || "",
+      lowStockAt: numStr(s.lowStockAt),
+      showWhatsapp: s.showWhatsapp !== false,
+      whatsappNumber: s.whatsappNumber || "",
+    },
     "productPage.save"
   );
   return (
     <div className="space-y-5">
+      <Section title="Buy box" desc="Text next to the price and buttons on every product page.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Add to cart button">
+            <input value={v.addLabel} onChange={(e) => setV({ ...v, addLabel: e.target.value })} placeholder="Add to cart" className={inputCls} />
+          </Field>
+          <Field label="Buy now button">
+            <input value={v.buyLabel} onChange={(e) => setV({ ...v, buyLabel: e.target.value })} placeholder="Buy now" className={inputCls} />
+          </Field>
+          <Field label="Delivery line under the price" hint="Shown in green, e.g. Order before 9pm for same-day delivery in Dubai">
+            <input value={v.deliveryNote} onChange={(e) => setV({ ...v, deliveryNote: e.target.value })} className={inputCls} />
+          </Field>
+          <Field label="Show 'Only X left' at or below" hint="Stock count. Empty = 5. 0 = never show.">
+            <input inputMode="numeric" value={v.lowStockAt} onChange={(e) => setV({ ...v, lowStockAt: e.target.value })} placeholder="5" className={inputCls} />
+          </Field>
+          <Field label="WhatsApp order number" hint="With country code, e.g. 971501234567. Empty = store phone.">
+            <input value={v.whatsappNumber} onChange={(e) => setV({ ...v, whatsappNumber: e.target.value })} className={inputCls} />
+          </Field>
+          <Field label="WhatsApp order button">
+            <Toggle checked={v.showWhatsapp} onChange={(c) => setV({ ...v, showWhatsapp: c })} label={v.showWhatsapp ? "Shown" : "Hidden"} />
+          </Field>
+        </div>
+      </Section>
       <Section title="Trust badges under the buy button">
         <ListEditor
           items={v.trustBadges}
@@ -530,6 +587,7 @@ function CollectionTab({ s }: { s: S }) {
       flavorFamilies: (s.flavorFamilies || []) as any[],
       quizSteps: ((s.quizSteps || []) as any[]).map((q) => (typeof q === "string" ? q : q?.title || "")),
       shopAllHero: { title: "", subtitle: "", image: "", ...(s.shopAllHero || {}) },
+      filters: { colour: s.filters?.colour === true, brand: s.filters?.brand !== false, price: s.filters?.price !== false },
     },
     "collectionPage.save",
     (x) => ({
@@ -540,10 +598,18 @@ function CollectionTab({ s }: { s: S }) {
       flavorFamilies: x.flavorFamilies,
       quizSteps: x.quizSteps.map((t) => ({ title: t })),
       shopAllHero: x.shopAllHero,
+      filters: x.filters,
     })
   );
   return (
     <div className="space-y-5">
+      <Section title="Category page filters" desc="Flavour, Strength / Nicotine and Quantity filters appear on their own when products have those variant options (Products → variant options). Turn the others on or off here.">
+        <div className="flex flex-wrap gap-6">
+          <Toggle checked={v.filters.colour} onChange={(c) => setV({ ...v, filters: { ...v.filters, colour: c } })} label="Colour filter" />
+          <Toggle checked={v.filters.brand} onChange={(c) => setV({ ...v, filters: { ...v.filters, brand: c } })} label="Brand filter" />
+          <Toggle checked={v.filters.price} onChange={(c) => setV({ ...v, filters: { ...v.filters, price: c } })} label="Price filter" />
+        </div>
+      </Section>
       <Section title="Paging & compare" desc="Empty = default (12 per page, compare 3).">
         <div className="grid grid-cols-2 gap-3">
           <Field label="Products per page">
@@ -567,7 +633,7 @@ function CollectionTab({ s }: { s: S }) {
           </Field>
         </div>
       </Section>
-      <Section title="Sort options">
+      <Section title="Sort options" desc="Values: featured, price-asc, price-desc, discount, az. Set a label to rename it; leave the label empty to hide that sort.">
         <ListEditor
           items={v.sortOptions}
           onChange={(x) => setV({ ...v, sortOptions: x })}

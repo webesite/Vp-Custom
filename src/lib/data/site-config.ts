@@ -32,12 +32,23 @@ export interface SiteSettings {
     vatNote?: string;
     cityPromises?: { city: string; promise: string }[];
     paymentLabels?: { key: string; label: string }[];
+    heading?: string;
+    confirmNote?: string;
+    trustPoints?: string[];
+    helpWhatsapp?: string;
+    buttonLabel?: string;
   };
   productPage?: {
     trustBadges?: { icon: string; title: string; sub: string }[];
     shippingText?: string;
     returnText?: string;
     specOrder?: string[];
+    deliveryNote?: string;
+    lowStockAt?: string | number;
+    addLabel?: string;
+    buyLabel?: string;
+    showWhatsapp?: boolean;
+    whatsappNumber?: string;
   };
   collectionPage?: {
     itemsPerPage?: string | number;
@@ -47,6 +58,7 @@ export interface SiteSettings {
     flavorFamilies?: { id: string; name: string; desc: string }[];
     quizSteps?: { title: string }[];
     shopAllHero?: { title?: string; subtitle?: string; image?: string };
+    filters?: { colour?: boolean; brand?: boolean; price?: boolean };
   };
   blog?: {
     categories?: string[];

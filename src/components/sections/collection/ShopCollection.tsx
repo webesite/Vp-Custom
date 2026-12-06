@@ -91,6 +91,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
         .filter((f) => f?.question && f.question.trim())
         .map((f) => ({ question: String(f.question), answer: String(f.answer ?? "") }))
     : [];
+  const cp = siteSettings.collectionPage;
   const shopAllHero = collection.handle === "all" ? siteSettings.collectionPage?.shopAllHero : undefined;
   const heroEyebrow = vmBadge || str(s, "eyebrow");
   const heroTitle = shopAllHero?.title?.trim() || str(s, "heading") || collection.title;
@@ -139,6 +140,11 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
             emptyText: str(s, "empty_text"),
             reset: str(s, "reset_label"),
             moneyFormat: fmt.money,
+            showColour: cp?.filters?.colour === true,
+            showBrand: cp?.filters?.brand !== false,
+            showPrice: cp?.filters?.price !== false,
+            perPage: Number(cp?.itemsPerPage) || 12,
+            sortLabels: Object.fromEntries((cp?.sortOptions ?? []).filter((o) => o?.value).map((o) => [o.value, o.label ?? ""])),
           }}
         />
 
