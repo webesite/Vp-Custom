@@ -2,7 +2,7 @@ import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
 import { orderedBlocks } from "@/lib/theme/store";
 import { WholesaleIcon } from "./WholesaleIcon";
-import { brandStyle } from "./WholesaleHero";
+import { brandStyle } from "./brandStyle";
 
 /** sections/wholesale-benefits.liquid */
 export function WholesaleBenefits({ section }: SectionProps) {

@@ -3,7 +3,7 @@ import { str, num, bool, list, refHandle } from "@/lib/theme/settings";
 import { getProductsByHandles, getCollectionProducts, truncateWords, type CardProduct } from "@/lib/data/products";
 import { stripHtml } from "@/lib/data/content";
 import { PlaceholderSvg } from "@/components/ui/PlaceholderSvg";
-import { brandStyle } from "./WholesaleHero";
+import { brandStyle } from "./brandStyle";
 import { WsCatalogArrows } from "./PageClient";
 
 /**

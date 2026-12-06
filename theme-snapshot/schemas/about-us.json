@@ -17,7 +17,7 @@
     "perks_heading": "Why Shop Here?",
     "perks": "Instant order confirmation and live tracking links\nAutomated stock alerts for sold-out items\nExclusive loyalty points on every purchase\nMobile-optimized, blazing-fast storefront\nWholesale & bulk order discounts available",
     "reviews_heading": "What Online Shoppers Say",
-    "reviews": "Fastest Checkout|The website is so fast. Found my Juul pods, checked out in 1 minute, and got it delivered the same evening.|Tariq A.\nGreat Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D.",
+    "reviews": "Great Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D.",
     "payments_badge": "100% Secure Checkout",
     "payments_heading": "Trusted Payment Methods",
     "payments_body": "We accept all major global and local payment methods. Your payment details are encrypted using industry-leading 256-bit SSL security to ensure complete peace of mind.",
@@ -160,7 +160,7 @@
         "type": "textarea",
         "id": "reviews",
         "label": "Reviews (Title|text|author per line)",
-        "default": "Fastest Checkout|The website is so fast. Found my Juul pods, checked out in 1 minute, and got it delivered the same evening.|Tariq A.\nGreat Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D."
+        "default": "Great Packaging|Items arrived securely packaged with a digital receipt. Very professional e-commerce setup.|Elena S.\nReal-time Tracking|I loved that I could track my order on the map right to my door. Top tier service.|Mike D."
       },
       {
         "type": "header",

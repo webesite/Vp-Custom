@@ -1,6 +1,6 @@
 /* One site width for every container (header, sections, footer, product and collection pages).
    Tailwind's max-w-7xl reads --container-7xl, so raising it widens them all together. */
 :root {
-  --site-max: 90rem; /* 1440px */
+  --site-max: 100rem; /* 1600px */
   --container-7xl: var(--site-max);
 }

@@ -1,13 +1,19 @@
 import type { SectionProps } from "../index";
-import { str } from "@/lib/theme/settings";
+import { imageUrl, refHandle, str } from "@/lib/theme/settings";
+import { getCollectionProducts } from "@/lib/data/products";
 import { WholesaleIcon } from "./WholesaleIcon";
 import { WsCounter } from "./PageClient";
 
-export const brandStyle = (color: string) => (color ? ({ ["--color-brand" as string]: color } as React.CSSProperties) : undefined);
+import { brandStyle } from "./brandStyle";
 
 /** sections/wholesale-hero.liquid */
-export default function WholesaleHero({ section }: SectionProps) {
+export default async function WholesaleHero({ section }: SectionProps) {
   const s = section.settings;
+  // product shot for the right-hand side: the section's own image, else the first product of a collection
+  const own = str(s, "image");
+  const handle = refHandle(str(s, "image_collection")) || "pod-systems";
+  const first = own ? null : (await getCollectionProducts(handle, 4).catch(() => ({ products: [] }))).products.find((p) => p.image);
+  const heroImage = own ? imageUrl(own, 700) : first?.image ? imageUrl(first.image.url, 700) : "";
   const stats = [1, 2, 3].map((i) => ({
     number: str(s, `stat_${i}_number`),
     prefix: str(s, `stat_${i}_prefix`),
@@ -78,21 +84,13 @@ export default function WholesaleHero({ section }: SectionProps) {
               <div className="absolute w-[200px] h-[200px] sm:w-[260px] sm:h-[260px] rounded-full border border-zinc-200/50"></div>
             </div>
             <div className="absolute w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] rounded-full blur-[90px] opacity-25 bg-gradient-to-tr from-brand to-brand-dark"></div>
-            <div className="relative z-10 w-[76px] h-[350px] flex items-center justify-center animate-bounce-slow">
-              <div className="w-[36px] h-[310px] rounded-[4px] border relative overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.4)] bg-gradient-to-b from-zinc-200 via-zinc-300 to-zinc-400 border-zinc-400/40">
-                <div className="w-full h-[18%] bg-zinc-950 rounded-t-[3px] border-b-[1.5px] border-black/80 flex items-center justify-center">
-                  <div className="w-[12px] h-[22px] bg-amber-500/20 rounded-md border border-amber-600/30 flex items-center justify-center">
-                    <div className="w-[4px] h-[10px] bg-amber-500/40 rounded-full"></div>
-                  </div>
+            <div className="relative z-10 w-[260px] h-[340px] sm:w-[320px] sm:h-[400px] flex items-center justify-center animate-bounce-slow">
+              {heroImage && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <div className="w-full h-full rounded-[36px] bg-white border border-zinc-200/70 p-8 shadow-[0_40px_80px_-30px_rgba(6,60,42,0.35)]">
+                  <img src={heroImage} alt={first?.title ?? ""} className="w-full h-full object-contain" />
                 </div>
-                <div className="absolute top-[18%] left-1/2 -translate-x-1/2 w-4 h-4 bg-zinc-950 rotate-45 border-[1.5px] border-black/50 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]"></div>
-                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-[8px] font-black tracking-[0.3em] rotate-90 select-none text-zinc-950/20">JUUL</div>
-                <div className="absolute top-[45%] left-1/2 -translate-x-1/2 flex flex-col gap-1 items-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand shadow-brand/80 shadow-lg animate-pulse"></div>
-                  <div className="w-1.5 h-1.5 rounded-full opacity-60 bg-brand"></div>
-                  <div className="w-1.5 h-1.5 rounded-full opacity-35 bg-brand"></div>
-                </div>
-              </div>
+              )}
               {str(s, "float_1_title") && (
                 <div className="absolute -right-4 top-1/4 sm:-right-16 lg:-right-20 backdrop-blur-xl border px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl flex items-center gap-2 shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:scale-105 transition-transform bg-white/80 border-zinc-200/60">
                   <div className="w-5 h-5 rounded-lg flex items-center justify-center bg-brand/10 text-brand shrink-0">

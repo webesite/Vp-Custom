@@ -1,6 +1,6 @@
 import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
-import { brandStyle } from "./WholesaleHero";
+import { brandStyle } from "./brandStyle";
 import { ContactForm } from "./PageClient";
 
 const INPUT = "w-full px-4 py-3.5 rounded-xl border text-xs focus:outline-none focus:ring-2 transition-all bg-zinc-100/50 border-zinc-200 focus:ring-brand focus:bg-white text-zinc-900 placeholder-zinc-400";

@@ -2,7 +2,7 @@
   "settings": {
     "eyebrow": "Limited Time Offers",
     "heading": "Flash Deals 🔥",
-    "subheading": "Exclusive discounts on premium JUUL bundles. Grab them before they're gone.",
+    "subheading": "Limited-time prices on popular pod kits. Grab them before they're gone.",
     "cta_label": "Add to Cart",
     "footer_note": "Prices in AED · Discounts applied at checkout · While stocks last",
     "products_limit": 8,
@@ -39,7 +39,7 @@
         "type": "inline_richtext",
         "id": "subheading",
         "label": "Subheading",
-        "default": "Exclusive discounts on premium JUUL bundles. Grab them before they're gone."
+        "default": "Limited-time prices on popular pod kits. Grab them before they're gone."
       },
       {
         "type": "text",

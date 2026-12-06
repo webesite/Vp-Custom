@@ -3,22 +3,22 @@
     "eyebrow": "Full Vape Catalog",
     "heading": "Shop All Products",
     "heading_tag": "h1",
-    "description": "Explore our complete selection of authentic JUUL 1 & JUUL 2 devices, starter kits, pods, and premium accessories.",
+    "description": "Explore our complete selection of authentic refillable pod kits.",
     "show_sticker": true,
     "sticker_top": "100%",
     "sticker_bottom": "Genuine",
     "search_placeholder": "Search flavors, kits, pods...",
     "generation_label": "Generation",
     "all_generations_label": "All Generations",
-    "juul1_label": "JUUL 1 Series",
-    "juul2_label": "JUUL 2 Series",
+    "juul1_label": "",
+    "juul2_label": "",
     "all_products_label": "All Products",
     "showing_label": "Showing",
     "product_label": "product",
     "products_label": "products",
     "products_per_page": 24,
-    "juul1_tag": "JUUL 1",
-    "juul2_tag": "JUUL 2",
+    "juul1_tag": "",
+    "juul2_tag": "",
     "buy_label": "Buy",
     "sold_out_label": "Sold out",
     "empty_heading": "No products found",
@@ -68,7 +68,7 @@
         "id": "description",
         "label": "Description",
         "info": "Leave blank to use the collection description.",
-        "default": "Explore our complete selection of authentic JUUL 1 & JUUL 2 devices, starter kits, pods, and premium accessories."
+        "default": "Explore our complete selection of authentic refillable pod kits."
       },
       {
         "type": "header",
@@ -118,13 +118,13 @@
         "type": "text",
         "id": "juul1_label",
         "label": "JUUL 1 filter label",
-        "default": "JUUL 1 Series"
+        "default": ""
       },
       {
         "type": "text",
         "id": "juul2_label",
         "label": "JUUL 2 filter label",
-        "default": "JUUL 2 Series"
+        "default": ""
       },
       {
         "type": "text",
@@ -167,13 +167,13 @@
         "type": "text",
         "id": "juul1_tag",
         "label": "JUUL 1 card tag",
-        "default": "JUUL 1"
+        "default": ""
       },
       {
         "type": "text",
         "id": "juul2_tag",
         "label": "JUUL 2 card tag",
-        "default": "JUUL 2"
+        "default": ""
       },
       {
         "type": "text",

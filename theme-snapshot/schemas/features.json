@@ -2,7 +2,7 @@
   "settings": {
     "eyebrow": "Engineered Perfection",
     "heading": "Uncompromising Standards",
-    "subheading": "Every millimeter of the JUUL is optimized for reliability and seamless comfort. Built with medical-grade alloys and pure elements.",
+    "subheading": "Every detail of a modern pod kit is built for reliability and everyday comfort.",
     "feature_1_title": "100% Authentic",
     "feature_1_desc": "Direct brand sourcing ensures guaranteed safety and zero counterfeit products.",
     "feature_2_title": "Express UAE Shipping",
@@ -32,7 +32,7 @@
         "type": "textarea",
         "id": "subheading",
         "label": "Subheading",
-        "default": "Every millimeter of the JUUL is optimized for reliability and seamless comfort. Built with medical-grade alloys and pure elements."
+        "default": "Every detail of a modern pod kit is built for reliability and everyday comfort."
       },
       {
         "type": "header",

@@ -1,12 +1,12 @@
 {
   "settings": {
     "brand_color": "#10b981",
-    "watermark": "JUUL",
+    "watermark": "PODS",
     "badge": "UAE'S Official Wholesale B2B",
     "heading": "UAE's Premium",
-    "heading_accent": "JUUL & Vape",
+    "heading_accent": "Pod Kits",
     "heading_line3": "Supplier",
-    "subtitle": "Secure, guaranteed authentic B2B supply chains for retail businesses. Access special volume-tiered rates on JUUL 2 Devices, pods, and essential vape inventory with official TRA/ESMA compliance.",
+    "subtitle": "Authentic stock and volume-tiered trade pricing for UAE retailers. Source pod kits from Vaporesso, Uwell, OXVA, Voopoo, SMOK and more, with fast delivery across the Emirates.",
     "cta_primary": "Apply for Wholesale Account",
     "cta_secondary": "Compliance Policy",
     "stat_1_number": 100,
@@ -38,7 +38,7 @@
         "type": "text",
         "id": "watermark",
         "label": "Background watermark text",
-        "default": "JUUL"
+        "default": "PODS"
       },
       {
         "type": "text",
@@ -56,7 +56,7 @@
         "type": "text",
         "id": "heading_accent",
         "label": "Heading line 2 (accent)",
-        "default": "JUUL & Vape"
+        "default": "Pod Kits"
       },
       {
         "type": "text",
@@ -68,7 +68,7 @@
         "type": "textarea",
         "id": "subtitle",
         "label": "Subtitle",
-        "default": "Secure, guaranteed authentic B2B supply chains for retail businesses. Access special volume-tiered rates on JUUL 2 Devices, pods, and essential vape inventory with official TRA/ESMA compliance."
+        "default": "Authentic stock and volume-tiered trade pricing for UAE retailers. Source pod kits from Vaporesso, Uwell, OXVA, Voopoo, SMOK and more, with fast delivery across the Emirates."
       },
       {
         "type": "header",
@@ -199,6 +199,21 @@
         "id": "float_2_text",
         "label": "Badge 2 text",
         "default": "Dubai & UAE wide"
+      },
+      {
+        "type": "header",
+        "content": "Product photo"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Photo (optional)"
+      },
+      {
+        "type": "collection",
+        "id": "image_collection",
+        "label": "Or use the first product of",
+        "info": "Defaults to Pod Systems"
       }
     ],
     "blocks": []

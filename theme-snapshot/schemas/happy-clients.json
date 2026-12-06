@@ -2,7 +2,7 @@
   "settings": {
     "eyebrow": "Community Verified",
     "heading": "Happy Clients",
-    "subheading": "Thousands of vapers across UAE trust us for authentic JUUL products, lightning-fast delivery, and unrivaled flavor satisfaction.",
+    "subheading": "Vapers across the UAE trust us for authentic pod kits, fast delivery and friendly support.",
     "verified_label": "Verified Buyer",
     "stat_1_value": "4,800+",
     "stat_1_label": "Happy Clients",
@@ -19,8 +19,8 @@
       "name": "Ahmed Al Rashid",
       "role": "Dubai, UAE",
       "rating": 5,
-      "comment": "Ordered JUUL 2 on a Friday afternoon, got it by Saturday morning. Packaging was perfect and the Cool Mint flavor is absolutely premium.",
-      "product": "JUUL 2 - Polar Mint",
+      "comment": "Ordered on a Friday afternoon and it arrived Saturday morning. Packaging was perfect.",
+      "product": "",
       "accent_color": "#10B981"
     }
   },
@@ -43,7 +43,7 @@
         "type": "textarea",
         "id": "subheading",
         "label": "Subheading",
-        "default": "Thousands of vapers across UAE trust us for authentic JUUL products, lightning-fast delivery, and unrivaled flavor satisfaction."
+        "default": "Vapers across the UAE trust us for authentic pod kits, fast delivery and friendly support."
       },
       {
         "type": "text",
@@ -148,13 +148,13 @@
             "type": "textarea",
             "id": "comment",
             "label": "Comment",
-            "default": "Ordered JUUL 2 on a Friday afternoon, got it by Saturday morning. Packaging was perfect and the Cool Mint flavor is absolutely premium."
+            "default": "Ordered on a Friday afternoon and it arrived Saturday morning. Packaging was perfect."
           },
           {
             "type": "text",
             "id": "product",
             "label": "Product tag",
-            "default": "JUUL 2 - Polar Mint"
+            "default": ""
           },
           {
             "type": "color",

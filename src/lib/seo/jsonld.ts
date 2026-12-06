@@ -74,7 +74,7 @@ export async function homeJsonLd(): Promise<Json[]> {
       url: c.domain,
       name: c.name,
       alternateName: ALT_NAMES,
-      description: "Buy authentic Juul, Myle, HEETS, Terea, Disposable Vapes & Pods in Dubai & UAE with same-day express delivery at Vappods.ae.",
+      description: "Buy authentic pod kits and pods from Vaporesso, Uwell, OXVA, Voopoo and SMOK in Dubai & UAE with same-day express delivery at Vappods.ae.",
       inLanguage: "en-US",
       publisher: { "@id": `${c.domain}/#organization` },
       potentialAction: {
@@ -127,7 +127,7 @@ export async function homeJsonLd(): Promise<Json[]> {
     },
     faq([
       ["Does Vappods provide same-day vape delivery in Dubai?", "Yes, Vappods (vappods.ae) offers express same-day vape delivery across Dubai, Abu Dhabi, Sharjah, and fast 24-48h shipping throughout all United Arab Emirates."],
-      ["Are all Juul, Myle, and Terea pods authentic on Vappods.ae?", "100% Guaranteed Original. All products sold on Vappods.ae are direct factory sealed imports with authentic QR verification codes."],
+      ["Are all pod kits on Vappods.ae authentic?", "100% Guaranteed Original. All products sold on Vappods.ae are direct factory sealed imports with authentic QR verification codes."],
       ["What payment methods are accepted on Vappods.ae?", "We accept Cash on Delivery (COD), Credit/Debit Cards, Apple Pay, and online card payments upon delivery."],
     ]),
   ];

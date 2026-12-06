@@ -2,17 +2,17 @@
   "settings": {
     "badge": "Official Verification",
     "heading_1": "Official & Authorised",
-    "heading_2": "JUUL Partner UAE",
+    "heading_2": "Authentic Pod Kits UAE",
     "intro": "We strictly enforce quality controls, import compliance, and anti-counterfeiting measures. Learn more about our direct import protocols and official status.",
-    "card_1_title": "JUUL Sourcing Integrity & Supply Chain Standards",
+    "card_1_title": "Sourcing Integrity & Supply Chain Standards",
     "card_1_subtitle": "Verified Import Protocols",
-    "card_1_body": "<p>When it comes to electronic nicotine delivery systems, quality and safety are of paramount importance. As a trusted premium supplier in the region, we are committed to providing only 100% authentic, factory-sealed JUUL devices and accessories. We have built an uncompromising supply network that sources products directly from official, authorized distribution hubs in the United States and the United Kingdom. This direct channel bypasses third-party middle-agents, ensuring that every product arrives in its original factory packaging. In an industry where counterfeits and clones are unfortunately common, our structured supply chain provides peace of mind for adult consumers who value consistency, purity, and safety. Every batch we import undergoes double-layer authentication checks. When shipments arrive at our warehouse facilities, batch numbers, holographic stamps, and security seals are systematically logged and checked against manufacturer databases. Furthermore, we recognize that nicotine-salt e-liquids are highly sensitive to environmental factors. Exposure to extreme heat, direct sunlight, or pressure fluctuations during transit can degrade flavor quality and cause leaking. To prevent this, our logistics network utilizes climate-controlled transit systems from departure to delivery, preserving the exact chemical balance and flavor integrity of the e-liquid. Authentic JUUL products feature advanced micro-engravings, unique batch serial cards, and precise connection pins designed to communicate with the device. Counterfeit products often bypass these standards, using sub-standard coils and untested chemical ingredients that can pose significant health risks. We actively encourage our community to inspect the security features of their purchases, including looking for official duty stamps and batch numbers. Since establishing our storefront in 2021, we have served hundreds of thousands of satisfied customers who trust us as their primary source of official JUUL hardware.</p>",
-    "card_2_title": "JUUL 1 Classic Series (US Import)",
+    "card_1_body": "<p>We source every pod kit from authorised distributors, so each device you receive is genuine and covered by the manufacturer's standards.</p>",
+    "card_2_title": "Compact Pod Kits",
     "card_2_subtitle": "3.0% / 5.0% Nicotine Salts",
-    "card_2_body": "<p>Our JUUL 1 collection caters directly to adult smokers seeking traditional nicotine salt formulations under American manufacturing standards. Sourced from authorized US distributors, these classic devices and pods are celebrated for their simple click-and-play fitment, satisfying throat hit, and robust flavor delivery. JUUL 1 pods feature strengths of 3.0% and 5.0% nicotine by weight, utilizing a proprietary formulation designed to mimic the sensory experience of a traditional cigarette. We guarantee that all imported JUUL 1 starter kits, basic kits, and classic pod flavor packs (such as Virginia Tobacco and Cool Mint) are authentic imports in original packaging. We maintain strict stock control to ensure you receive fresh batches with optimal e-liquid quality, preventing the oxidation and leakage common in counterfeit alternatives. Since its global introduction, the JUUL 1 platform has remained the gold standard for simple, reliable, and portable nicotine delivery. Our supply chain ensures that these legacy systems remain fully stocked and accessible, providing a dependable bridge away from combustible tobacco with zero compromise on genuine performance.</p>",
-    "card_3_title": "JUUL 2 Smart Series (UK Import)",
+    "card_2_body": "<p>Slim, easy-to-use kits for a tight, cigarette-like draw, ideal if you are new to vaping.</p>",
+    "card_3_title": "Power Pod Kits",
     "card_3_subtitle": "1.8% Nicotine (TPD Compliant)",
-    "card_3_body": "<p>The next-generation JUUL 2 system represents a significant leap forward in smart vaping technology, imported exclusively from certified channels in the United Kingdom. Designed to comply fully with the strict European Tobacco Products Directive (TPD) regulations, JUUL 2 pods feature a maximum nicotine strength of 20mg/ml (typically formatted as 18mg/ml or 1.8% nicotine by volume). These pods undergo rigorous testing overseen by the Medicines and Healthcare products Regulatory Agency (MHRA) to guarantee ingredient purity and compliance. The JUUL 2 device introduces intelligent features, including smart temperature control that prevents dry hits, bluetooth pairing with the official JUUL companion app, and secure child-lock features. Each pod is equipped with an integrated security chip that verifies authenticity instantly when connected to the device, preventing usage of counterfeit or clone pods. We ensure that our imported JUUL 2 stock is sourced directly from licensed UK wholesalers, ensuring you experience the enhanced vapor density, longer battery life, and advanced smart features exactly as engineered by JUUL Labs.</p>"
+    "card_3_body": "<p>Kits with adjustable wattage and airflow for more vapour and control.</p>"
   },
   "blocks": {},
   "schema": {
@@ -34,7 +34,7 @@
         "type": "text",
         "id": "heading_2",
         "label": "Heading line 2 (brand)",
-        "default": "JUUL Partner UAE"
+        "default": "Authentic Pod Kits UAE"
       },
       {
         "type": "textarea",
@@ -50,7 +50,7 @@
         "type": "text",
         "id": "card_1_title",
         "label": "Title",
-        "default": "JUUL Sourcing Integrity & Supply Chain Standards"
+        "default": "Sourcing Integrity & Supply Chain Standards"
       },
       {
         "type": "text",
@@ -62,7 +62,7 @@
         "type": "richtext",
         "id": "card_1_body",
         "label": "Body",
-        "default": "<p>When it comes to electronic nicotine delivery systems, quality and safety are of paramount importance. As a trusted premium supplier in the region, we are committed to providing only 100% authentic, factory-sealed JUUL devices and accessories. We have built an uncompromising supply network that sources products directly from official, authorized distribution hubs in the United States and the United Kingdom. This direct channel bypasses third-party middle-agents, ensuring that every product arrives in its original factory packaging. In an industry where counterfeits and clones are unfortunately common, our structured supply chain provides peace of mind for adult consumers who value consistency, purity, and safety. Every batch we import undergoes double-layer authentication checks. When shipments arrive at our warehouse facilities, batch numbers, holographic stamps, and security seals are systematically logged and checked against manufacturer databases. Furthermore, we recognize that nicotine-salt e-liquids are highly sensitive to environmental factors. Exposure to extreme heat, direct sunlight, or pressure fluctuations during transit can degrade flavor quality and cause leaking. To prevent this, our logistics network utilizes climate-controlled transit systems from departure to delivery, preserving the exact chemical balance and flavor integrity of the e-liquid. Authentic JUUL products feature advanced micro-engravings, unique batch serial cards, and precise connection pins designed to communicate with the device. Counterfeit products often bypass these standards, using sub-standard coils and untested chemical ingredients that can pose significant health risks. We actively encourage our community to inspect the security features of their purchases, including looking for official duty stamps and batch numbers. Since establishing our storefront in 2021, we have served hundreds of thousands of satisfied customers who trust us as their primary source of official JUUL hardware.</p>"
+        "default": "<p>We source every pod kit from authorised distributors, so each device you receive is genuine and covered by the manufacturer's standards.</p>"
       },
       {
         "type": "header",
@@ -72,7 +72,7 @@
         "type": "text",
         "id": "card_2_title",
         "label": "Title",
-        "default": "JUUL 1 Classic Series (US Import)"
+        "default": "Compact Pod Kits"
       },
       {
         "type": "text",
@@ -84,7 +84,7 @@
         "type": "richtext",
         "id": "card_2_body",
         "label": "Body",
-        "default": "<p>Our JUUL 1 collection caters directly to adult smokers seeking traditional nicotine salt formulations under American manufacturing standards. Sourced from authorized US distributors, these classic devices and pods are celebrated for their simple click-and-play fitment, satisfying throat hit, and robust flavor delivery. JUUL 1 pods feature strengths of 3.0% and 5.0% nicotine by weight, utilizing a proprietary formulation designed to mimic the sensory experience of a traditional cigarette. We guarantee that all imported JUUL 1 starter kits, basic kits, and classic pod flavor packs (such as Virginia Tobacco and Cool Mint) are authentic imports in original packaging. We maintain strict stock control to ensure you receive fresh batches with optimal e-liquid quality, preventing the oxidation and leakage common in counterfeit alternatives. Since its global introduction, the JUUL 1 platform has remained the gold standard for simple, reliable, and portable nicotine delivery. Our supply chain ensures that these legacy systems remain fully stocked and accessible, providing a dependable bridge away from combustible tobacco with zero compromise on genuine performance.</p>"
+        "default": "<p>Slim, easy-to-use kits for a tight, cigarette-like draw, ideal if you are new to vaping.</p>"
       },
       {
         "type": "header",
@@ -94,7 +94,7 @@
         "type": "text",
         "id": "card_3_title",
         "label": "Title",
-        "default": "JUUL 2 Smart Series (UK Import)"
+        "default": "Power Pod Kits"
       },
       {
         "type": "text",
@@ -106,7 +106,7 @@
         "type": "richtext",
         "id": "card_3_body",
         "label": "Body",
-        "default": "<p>The next-generation JUUL 2 system represents a significant leap forward in smart vaping technology, imported exclusively from certified channels in the United Kingdom. Designed to comply fully with the strict European Tobacco Products Directive (TPD) regulations, JUUL 2 pods feature a maximum nicotine strength of 20mg/ml (typically formatted as 18mg/ml or 1.8% nicotine by volume). These pods undergo rigorous testing overseen by the Medicines and Healthcare products Regulatory Agency (MHRA) to guarantee ingredient purity and compliance. The JUUL 2 device introduces intelligent features, including smart temperature control that prevents dry hits, bluetooth pairing with the official JUUL companion app, and secure child-lock features. Each pod is equipped with an integrated security chip that verifies authenticity instantly when connected to the device, preventing usage of counterfeit or clone pods. We ensure that our imported JUUL 2 stock is sourced directly from licensed UK wholesalers, ensuring you experience the enhanced vapor density, longer battery life, and advanced smart features exactly as engineered by JUUL Labs.</p>"
+        "default": "<p>Kits with adjustable wattage and airflow for more vapour and control.</p>"
       }
     ],
     "blocks": []
