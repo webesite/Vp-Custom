@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { getTemplate, resolveSections } from "@/lib/theme/store";
 import { getCart } from "@/lib/data/cart";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { cartJsonLd } from "@/lib/seo/jsonld";
 
@@ -16,7 +17,9 @@ export default async function CartRoute() {
   return (
     <>
       <JsonLd data={await cartJsonLd()} />
-      <SectionRenderer sections={await resolveSections(template)} template="cart" ctx={{ cart, path: "/cart" }} />
+      <PageTransition key="cart">
+        <SectionRenderer sections={await resolveSections(template)} template="cart" ctx={{ cart, path: "/cart" }} />
+      </PageTransition>
     </>
   );
 }

@@ -5,6 +5,7 @@ import { getResourceTemplate } from "@/lib/theme/assignments";
 import { getArticle, getBlog, stripHtml } from "@/lib/data/content";
 import { imageUrl } from "@/lib/theme/settings";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd } from "@/lib/seo/jsonld";
 
@@ -44,7 +45,9 @@ export default async function ArticleRoute({ params }: Props) {
   return (
     <>
       <JsonLd data={await articleJsonLd(blog, article)} />
-      <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ blog, article, path: article.url }} />
+      <PageTransition key={`article-${b}-${h}`}>
+        <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ blog, article, path: article.url }} />
+      </PageTransition>
     </>
   );
 }

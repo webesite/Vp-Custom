@@ -1,0 +1,166 @@
+/* Page transitions (React <ViewTransition>), navigation progress bar and loading skeleton. */
+
+/* old page leaves fast, new page arrives gently */
+::view-transition-old(.vp-page-out) {
+  animation: 160ms ease-in both vp-page-fade reverse, 160ms ease-in both vp-page-rise reverse;
+}
+::view-transition-new(.vp-page-in) {
+  animation: 260ms ease-out 90ms both vp-page-fade, 360ms cubic-bezier(0.22, 1, 0.36, 1) both vp-page-rise;
+}
+@keyframes vp-page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vp-page-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* the header stays put while the page changes underneath it */
+.vp-hd {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* no cross-fade of the whole page behind the named parts */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.vp-page-out),
+  ::view-transition-new(.vp-page-in) {
+    animation: none;
+  }
+}
+
+/* top progress bar */
+.vp-nav-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 200;
+  height: 3px;
+  width: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, var(--color-brand), color-mix(in srgb, var(--color-brand) 60%, #022c22));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-brand) 60%, transparent);
+  pointer-events: none;
+}
+.vp-nav-progress.is-loading {
+  opacity: 1;
+  animation: vp-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+.vp-nav-progress.is-done {
+  opacity: 0;
+  width: 100%;
+  transition: width 0.15s ease-out, opacity 0.3s ease 0.15s;
+}
+@keyframes vp-progress {
+  0% {
+    width: 0;
+  }
+  10% {
+    width: 35%;
+  }
+  40% {
+    width: 70%;
+  }
+  100% {
+    width: 92%;
+  }
+}
+
+/* loading skeleton */
+.vp-skel {
+  max-width: var(--site-max, 100rem);
+  margin: 0 auto;
+  padding: 8.5rem 1.5rem 4rem;
+  animation: vp-page-fade 0.3s ease 0.12s both;
+}
+.vp-skel__head {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.vp-skel__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .vp-skel__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .vp-skel__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.vp-skel__card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid #edf2ef;
+}
+.vp-skel__img,
+.vp-skel__line {
+  display: block;
+  border-radius: 0.6rem;
+  background: linear-gradient(90deg, #eef3f0 0%, #f7faf8 40%, #eef3f0 80%);
+  background-size: 200% 100%;
+  animation: vp-shimmer 1.2s linear infinite;
+}
+.vp-skel__img {
+  aspect-ratio: 1;
+  border-radius: 1rem;
+}
+.vp-skel__line {
+  height: 0.8rem;
+}
+.vp-skel__line--xs {
+  width: 30%;
+}
+.vp-skel__line--sm {
+  width: 22%;
+  min-width: 5rem;
+}
+.vp-skel__line--md {
+  width: 65%;
+}
+.vp-skel__line--lg {
+  width: 45%;
+  height: 2.4rem;
+  border-radius: 0.8rem;
+}
+@keyframes vp-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-skel__img,
+  .vp-skel__line,
+  .vp-nav-progress.is-loading {
+    animation: none;
+  }
+}

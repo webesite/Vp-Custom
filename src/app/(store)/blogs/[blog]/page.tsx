@@ -6,6 +6,7 @@ import { getBlog } from "@/lib/data/content";
 import { getBlogArticlesPage } from "@/lib/data/blog";
 import { notFound } from "next/navigation";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogJsonLd } from "@/lib/seo/jsonld";
 
@@ -36,7 +37,9 @@ export default async function BlogRoute({ params, searchParams }: Props) {
   return (
     <>
       <JsonLd data={await blogJsonLd(blog)} />
-      <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ blog, page: Math.max(1, Number(page) || 1), path: blog.url }} />
+      <PageTransition key={`blog-${handle}-${page ?? 1}`}>
+        <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ blog, page: Math.max(1, Number(page) || 1), path: blog.url }} />
+      </PageTransition>
     </>
   );
 }

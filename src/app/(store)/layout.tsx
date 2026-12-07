@@ -4,6 +4,7 @@ import "../globals.css";
 import { getThemeSettings } from "@/lib/theme/store";
 import { imageUrl } from "@/lib/theme/settings";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { NavProgress } from "@/components/layout/NavProgress";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getShop } from "@/lib/data/shop";
 import { getSeoSettings, getSiteSettings, getTrackingConfig } from "@/lib/data/site-config";
@@ -95,6 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {announcements.join("  ·  ")}
               </div>
             )}
+            <NavProgress />
             <SiteHeader />
             {children}
             <SiteFooter />

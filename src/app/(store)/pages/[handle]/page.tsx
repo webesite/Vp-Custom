@@ -4,6 +4,7 @@ import { resolveSections } from "@/lib/theme/store";
 import { getResourceTemplate } from "@/lib/theme/assignments";
 import { getPage, stripHtml } from "@/lib/data/content";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageJsonLd } from "@/lib/seo/jsonld";
 
@@ -34,7 +35,9 @@ export default async function PageRoute({ params }: Props) {
   return (
     <>
       <JsonLd data={await pageJsonLd(page)} />
-      <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ storePage: page, path: `/pages/${page.handle}` }} />
+      <PageTransition key={`page-${handle}`}>
+        <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ storePage: page, path: `/pages/${page.handle}` }} />
+      </PageTransition>
     </>
   );
 }

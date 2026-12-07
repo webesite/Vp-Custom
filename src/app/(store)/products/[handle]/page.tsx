@@ -4,6 +4,7 @@ import { resolveSections } from "@/lib/theme/store";
 import { getResourceTemplate } from "@/lib/theme/assignments";
 import { getProduct } from "@/lib/data/product";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { productJsonLd } from "@/lib/seo/jsonld";
 
@@ -34,7 +35,9 @@ export default async function ProductRoute({ params }: Props) {
   return (
     <>
       <JsonLd data={await productJsonLd(product)} />
-      <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ product, path: `/products/${product.handle}` }} />
+      <PageTransition key={`product-${handle}`}>
+        <SectionRenderer sections={await resolveSections(template)} template={name} ctx={{ product, path: `/products/${product.handle}` }} />
+      </PageTransition>
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTemplate, resolveSections } from "@/lib/theme/store";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { getShop } from "@/lib/data/shop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeJsonLd } from "@/lib/seo/jsonld";
@@ -16,7 +17,9 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={await homeJsonLd()} />
-      <SectionRenderer sections={await resolveSections(template)} template="index" />
+      <PageTransition key="home">
+        <SectionRenderer sections={await resolveSections(template)} template="index" />
+      </PageTransition>
     </>
   );
 }

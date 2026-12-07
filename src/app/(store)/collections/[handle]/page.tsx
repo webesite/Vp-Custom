@@ -4,42 +4,47 @@ import { resolveSections } from "@/lib/theme/store";
 import { getResourceTemplate } from "@/lib/theme/assignments";
 import { getCollection } from "@/lib/data/collection";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { collectionJsonLd } from "@/lib/seo/jsonld";
 
-type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ page?: string }> };
+type Props = { params: Promise<{ handle: string }> };
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+/**
+ * Rendered on first visit, then served from the cache (ISR) until an admin save purges its data tags.
+ * Products are paged in the browser, so the page never reads ?page= (that would force a fresh render per click).
+ */
+export function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { handle } = await params;
-  const { page } = await searchParams;
   const collection = await getCollection(handle);
   if (!collection) return {};
-  const base = collection.seo.title || collection.title;
-  const n = Number(page) || 1;
-  // snippets/meta-tags.liquid: page_title + " – Page n" (the shop-name suffix is commented out in the theme)
-  const title = `${base}${n > 1 ? ` – Page ${n}` : ""}`;
   return {
-    title: { absolute: title },
+    title: { absolute: collection.seo.title || collection.title },
     description: collection.seo.description || collection.description || undefined,
-    alternates: { canonical: `/collections/${collection.handle}${n > 1 ? `?page=${n}` : ""}` },
+    alternates: { canonical: `/collections/${collection.handle}` },
   };
 }
 
 /** templates/collection(.suffix).json */
-export default async function CollectionRoute({ params, searchParams }: Props) {
+export default async function CollectionRoute({ params }: Props) {
   const { handle } = await params;
-  const { page } = await searchParams;
   const collection = await getCollection(handle);
   if (!collection) return redirectOrNotFound(`/collections/${handle}`);
   const { name, template } = await getResourceTemplate("collection", collection.templateSuffix);
   return (
     <>
     <JsonLd data={await collectionJsonLd(collection)} />
-    <SectionRenderer
-      sections={await resolveSections(template)}
-      template={name}
-      ctx={{ collection, page: Number(page) || 1, path: `/collections/${collection.handle}` }}
-    />
+    <PageTransition key={`collection-${handle}`}>
+      <SectionRenderer
+        sections={await resolveSections(template)}
+        template={name}
+        ctx={{ collection, page: 1, path: `/collections/${collection.handle}` }}
+      />
+    </PageTransition>
     </>
   );
 }
