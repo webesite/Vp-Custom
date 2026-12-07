@@ -7,11 +7,11 @@
   "blocks": {
     "slide": {
       "badge": "GEN 2 ARRIVAL",
-      "title": "JUUL 2",
+      "title": "",
       "subtitle": "Next-Gen Vaping.",
       "accent_color": "#EF4444",
       "desc": "Intelligent puff-sensors, premium glowing indicators & robust vapor draw. Hand-delivered across Dubai in under 2 hours.",
-      "cta": "Shop JUUL 2",
+      "cta": "",
       "device_finish": "graphite",
       "spec_1_label": "Battery",
       "spec_1_value": "250mAh+",
@@ -174,7 +174,7 @@
             "type": "text",
             "id": "title",
             "label": "Title",
-            "default": "JUUL 2"
+            "default": ""
           },
           {
             "type": "text",
@@ -208,7 +208,7 @@
             "type": "text",
             "id": "cta",
             "label": "Button label",
-            "default": "Shop JUUL 2"
+            "default": ""
           },
           {
             "type": "url",

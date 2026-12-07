@@ -2,21 +2,21 @@
   "settings": {
     "tab_1_label": "Description",
     "tab_2_label": "Shipping & Return",
-    "overview_heading": "Buy Juul Device in UAE - Elevate Your Vaping Experience",
-    "overview_body": "<p>The JUUL 1 Kit stands as an icon of modern vaping innovation. This brand combines premium design philosophy with advanced technology. JUUL starter kit UAE is made for vapers who want a simple but elevated smoking experience. This device brings together modern design, reliable performance, and easy everyday use in one compact setup. Slate JUUL 1 Pod has redefined what an everyday user expects from a vape device. This is the best cigarette alternative pod. And a lifestyle product built for elegance, convenience and effortless performance. We are the trusted source of authentic Juul 1 pod.</p><p>Luxury is evident in every detail of Slate JUUL Device. This device has a metallic finish, slim and stylish shape. That can be a fit with your lifestyle. It is the perfect size to carry in your pocket, bag or briefcase. That makes it exceptionally ideal to always carry with you. Whether you are heading to work, meeting friends, or traveling across, this pod is designed to go with you, making it one of the best portable vape UAE choices available.</p><p>JUUL vape Dubai is not just for aesthetics. This Juul pod UAE delivers very reliable performance throughout its service life. The core design philosophy to make a lightweight but powerful device. As a result it offers effortless portability while ensuring consistent satisfaction.</p><p>One of the biggest strengths of JUUL 1 pod system vape is effortless usability. It has no settings to adjust and no buttons to press. Just insert a pod and inhale. The device activates automatically and gives the signature JUUL taste in every puff.</p><p>The JUUL 1 Kit stands out for premium metallic finish. The sleek body structure looks very modern and feels comfortable in hand. Every detail is carefully placed to create a smooth and enjoyable experience. JUUL device UAE offers uncompromising quality to the users.</p>",
-    "overview_2_heading": "JUUL 1 Kit — Everything You Need to Know",
-    "overview_2_body": "<p>The JUUL 1 Kit is built for exclusive users, who want a simple and premium vaping experience. This pod combines modern technology with a clean and stylish design. Makes it a very popular closed pod system in the vaping world. This Juul 1 pods compatible kit in UAE is simple to use, easy to carry and made to last long. As a complete starter kit, it has everything new users need to begin.</p><p>JUUL 1 is a closed pod system MTL vape. The pod, or vape cartridge, comes prefilled. Users don't have to do any refills or complex maintenance. To start Juuling you have to just insert a pod and take a puff. Replace it with a new pod after finishing one. Each JUUL refill pod is prefilled with nicotine salt e-liquid. This premium 5% nicotine pod guarantees ideal throat hit and good nicotine absorption. Virginia Tobacco and Menthol are well appreciated. Original Slate Juul pods UAE are made for clean flavor output and ideal nicotine delivery. Each pod can last for a full day. All our JUUL products comply with UAE vape regulations and ESMA regulations for safety standards. So you can Buy Juul Pod Kit in UAE with confidence.</p><p>Simplicity defines JUUL 1. This e-cigarette is inhale activated. There is no button or complicated settings to deal with. Just draw from the mouthpiece, and the vape activates automatically. This feature gives the vibes of natural smoking experience to the new vapers.</p><p>Juul 1 Tobacco pod has a compact but powerful battery setup inside. It can be enough to keep up with your day without constant recharging. When recharging needs, the magnetic USB charging dock makes the process quick and easy. The dock ensures secure connectivity and smart protection against overcharging or overheating. Juul 1 starter pack takes less than an hour to charge zero to full.</p><p>There is an LED indicator in this device. It shows real-time battery status. Just double tap the body and it indicates the battery level. This feature eliminates the guesswork. You can know exactly when to charge your JUUL.</p><p>Slate JUUL kit Dubai makes it easy to check your e-liquid level. A transparent hexagonal window is built into the pod. You see through how much e-liquid is left. This thoughtful detail lets you know when it is time to replace your pod. You can avoid unexpected interruptions during uses.</p><p>JUUL's luxury truly shows in its design and performance it offers. The slim metallic body feels solid and premium. The outlook, hand feel, size, fit and finish of each component are perfectly aligned. Juul 1 starter pack is a fantastic choice. The small size makes perfect for everyday carry. It can slip easily into your pocket, bag or jacket. It can go wherever you go. A sleek vape device ready when you need it.</p><p>For vapers looking for the best vape, it will be a smart and sophisticated choice to buy Juul 1 e-cigarette. Modern technology, premium design, and everyday simplicity brings it together in one compact package. If you value quality in the things you use, this original JUUL 1 device UAE is made for you.</p>",
-    "bottom_heading": "Buy from Vape Pods – Your Trusted JUUL Vape Shop",
-    "bottom_body": "<p>At Vape Pods, a trusted Juul 1 Vape shop Dubai. You can Buy Juul Device in UAE effortlessly. This is assured that you will get an Original Juul 1 pod kit. The best JUUL 1 price in UAE is guaranteed. Order Juul 1 Dubai online. Fast delivery options are available across the UAE and cash on delivery in Dubai, Palm Jumeirah, Sharjah, Abu Dhabi, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah. JUUL is a premium vape brand UAE shoppers trust. A high-quality pod system is the perfect choice for ex-smokers and anyone seeking the best tobacco alternative. This pod kit ensures pleasant nicotine satisfaction, and reliable quality. Whether you want to Buy Juul Pods in UAE, Buy Juul 1 Dubai wide, or simply restock your JUUL pods Dubai delivery, our authentic Juul Shop Dubai makes it easy. Shop online, enjoy JUUL UAE cash on delivery, and refine your vaping experience with the original JUUL 1 Kit, a full range of JUUL refill pods, and quality vape accessories. All our products comply with UAE ECAS/ESMA regulation and standards.</p>"
+    "overview_heading": "",
+    "overview_body": "",
+    "overview_2_heading": "",
+    "overview_2_body": "",
+    "bottom_heading": "",
+    "bottom_body": ""
   },
   "blocks": {
     "feature": {
-      "eyebrow": "Get familiar with every part of JUUL 1 device",
+      "eyebrow": "",
       "heading_top": "Meet Your",
-      "heading_accent": "JUUL Kit",
+      "heading_accent": "",
       "heading_tag": "h3",
       "gradient": "orange",
-      "body": "This image briefs you about each part of JUUL 1 Kit. The main pieces of the kit are the pod, battery, LED indicator, pod connection area, and charging dock. Quick understanding of these key components will help you to use the device effortlessly with confidence.",
+      "body": "",
       "flip": false,
       "fallback_asset": "deal-bundle.png",
       "extras_style": "none"
@@ -45,13 +45,13 @@
         "type": "text",
         "id": "overview_heading",
         "label": "Heading",
-        "default": "Buy Juul Device in UAE - Elevate Your Vaping Experience"
+        "default": ""
       },
       {
         "type": "richtext",
         "id": "overview_body",
         "label": "Body",
-        "default": "<p>The JUUL 1 Kit stands as an icon of modern vaping innovation. This brand combines premium design philosophy with advanced technology. JUUL starter kit UAE is made for vapers who want a simple but elevated smoking experience. This device brings together modern design, reliable performance, and easy everyday use in one compact setup. Slate JUUL 1 Pod has redefined what an everyday user expects from a vape device. This is the best cigarette alternative pod. And a lifestyle product built for elegance, convenience and effortless performance. We are the trusted source of authentic Juul 1 pod.</p><p>Luxury is evident in every detail of Slate JUUL Device. This device has a metallic finish, slim and stylish shape. That can be a fit with your lifestyle. It is the perfect size to carry in your pocket, bag or briefcase. That makes it exceptionally ideal to always carry with you. Whether you are heading to work, meeting friends, or traveling across, this pod is designed to go with you, making it one of the best portable vape UAE choices available.</p><p>JUUL vape Dubai is not just for aesthetics. This Juul pod UAE delivers very reliable performance throughout its service life. The core design philosophy to make a lightweight but powerful device. As a result it offers effortless portability while ensuring consistent satisfaction.</p><p>One of the biggest strengths of JUUL 1 pod system vape is effortless usability. It has no settings to adjust and no buttons to press. Just insert a pod and inhale. The device activates automatically and gives the signature JUUL taste in every puff.</p><p>The JUUL 1 Kit stands out for premium metallic finish. The sleek body structure looks very modern and feels comfortable in hand. Every detail is carefully placed to create a smooth and enjoyable experience. JUUL device UAE offers uncompromising quality to the users.</p>"
+        "default": ""
       },
       {
         "type": "header",
@@ -61,13 +61,13 @@
         "type": "text",
         "id": "overview_2_heading",
         "label": "Heading",
-        "default": "JUUL 1 Kit — Everything You Need to Know"
+        "default": ""
       },
       {
         "type": "richtext",
         "id": "overview_2_body",
         "label": "Body",
-        "default": "<p>The JUUL 1 Kit is built for exclusive users, who want a simple and premium vaping experience. This pod combines modern technology with a clean and stylish design. Makes it a very popular closed pod system in the vaping world. This Juul 1 pods compatible kit in UAE is simple to use, easy to carry and made to last long. As a complete starter kit, it has everything new users need to begin.</p><p>JUUL 1 is a closed pod system MTL vape. The pod, or vape cartridge, comes prefilled. Users don't have to do any refills or complex maintenance. To start Juuling you have to just insert a pod and take a puff. Replace it with a new pod after finishing one. Each JUUL refill pod is prefilled with nicotine salt e-liquid. This premium 5% nicotine pod guarantees ideal throat hit and good nicotine absorption. Virginia Tobacco and Menthol are well appreciated. Original Slate Juul pods UAE are made for clean flavor output and ideal nicotine delivery. Each pod can last for a full day. All our JUUL products comply with UAE vape regulations and ESMA regulations for safety standards. So you can Buy Juul Pod Kit in UAE with confidence.</p><p>Simplicity defines JUUL 1. This e-cigarette is inhale activated. There is no button or complicated settings to deal with. Just draw from the mouthpiece, and the vape activates automatically. This feature gives the vibes of natural smoking experience to the new vapers.</p><p>Juul 1 Tobacco pod has a compact but powerful battery setup inside. It can be enough to keep up with your day without constant recharging. When recharging needs, the magnetic USB charging dock makes the process quick and easy. The dock ensures secure connectivity and smart protection against overcharging or overheating. Juul 1 starter pack takes less than an hour to charge zero to full.</p><p>There is an LED indicator in this device. It shows real-time battery status. Just double tap the body and it indicates the battery level. This feature eliminates the guesswork. You can know exactly when to charge your JUUL.</p><p>Slate JUUL kit Dubai makes it easy to check your e-liquid level. A transparent hexagonal window is built into the pod. You see through how much e-liquid is left. This thoughtful detail lets you know when it is time to replace your pod. You can avoid unexpected interruptions during uses.</p><p>JUUL's luxury truly shows in its design and performance it offers. The slim metallic body feels solid and premium. The outlook, hand feel, size, fit and finish of each component are perfectly aligned. Juul 1 starter pack is a fantastic choice. The small size makes perfect for everyday carry. It can slip easily into your pocket, bag or jacket. It can go wherever you go. A sleek vape device ready when you need it.</p><p>For vapers looking for the best vape, it will be a smart and sophisticated choice to buy Juul 1 e-cigarette. Modern technology, premium design, and everyday simplicity brings it together in one compact package. If you value quality in the things you use, this original JUUL 1 device UAE is made for you.</p>"
+        "default": ""
       },
       {
         "type": "header",
@@ -77,13 +77,13 @@
         "type": "text",
         "id": "bottom_heading",
         "label": "Heading",
-        "default": "Buy from Vape Pods – Your Trusted JUUL Vape Shop"
+        "default": ""
       },
       {
         "type": "richtext",
         "id": "bottom_body",
         "label": "Body",
-        "default": "<p>At Vape Pods, a trusted Juul 1 Vape shop Dubai. You can Buy Juul Device in UAE effortlessly. This is assured that you will get an Original Juul 1 pod kit. The best JUUL 1 price in UAE is guaranteed. Order Juul 1 Dubai online. Fast delivery options are available across the UAE and cash on delivery in Dubai, Palm Jumeirah, Sharjah, Abu Dhabi, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah. JUUL is a premium vape brand UAE shoppers trust. A high-quality pod system is the perfect choice for ex-smokers and anyone seeking the best tobacco alternative. This pod kit ensures pleasant nicotine satisfaction, and reliable quality. Whether you want to Buy Juul Pods in UAE, Buy Juul 1 Dubai wide, or simply restock your JUUL pods Dubai delivery, our authentic Juul Shop Dubai makes it easy. Shop online, enjoy JUUL UAE cash on delivery, and refine your vaping experience with the original JUUL 1 Kit, a full range of JUUL refill pods, and quality vape accessories. All our products comply with UAE ECAS/ESMA regulation and standards.</p>"
+        "default": ""
       }
     ],
     "blocks": [
@@ -95,7 +95,7 @@
             "type": "text",
             "id": "eyebrow",
             "label": "Eyebrow",
-            "default": "Get familiar with every part of JUUL 1 device"
+            "default": ""
           },
           {
             "type": "text",
@@ -107,7 +107,7 @@
             "type": "text",
             "id": "heading_accent",
             "label": "Heading accent line",
-            "default": "JUUL Kit"
+            "default": ""
           },
           {
             "type": "select",
@@ -150,7 +150,7 @@
             "type": "textarea",
             "id": "body",
             "label": "Body",
-            "default": "This image briefs you about each part of JUUL 1 Kit. The main pieces of the kit are the pod, battery, LED indicator, pod connection area, and charging dock. Quick understanding of these key components will help you to use the device effortlessly with confidence."
+            "default": ""
           },
           {
             "type": "checkbox",

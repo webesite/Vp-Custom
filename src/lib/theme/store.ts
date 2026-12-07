@@ -36,12 +36,15 @@ const readDb = cached(
   [TAGS.theme],
 );
 
-/** Raw theme file contents (database, else the read-only snapshot, e.g. section schemas). */
+/** Files only the code ships (section schemas, settings / locale schemas). Page content never falls back. */
+const CODE_ONLY = /^(schemas\/|config\/settings_schema\.json$|locales\/[^/]+\.schema\.json$)/;
+
+/** Raw theme file contents: the database; the read-only snapshot only for schemas. */
 export async function readThemeFile(filename: string, opts: { noStore?: boolean } = {}): Promise<string | null> {
   const db = opts.noStore
     ? ((await sql<{ content: string }>("SELECT content FROM theme_files WHERE filename = $1", [filename]))[0]?.content ?? null)
     : await readDb(filename);
-  return db ?? readSnapshot(filename);
+  return db ?? (CODE_ONLY.test(filename) ? readSnapshot(filename) : null);
 }
 
 export async function getTemplate(name: string): Promise<TemplateJson | null> {

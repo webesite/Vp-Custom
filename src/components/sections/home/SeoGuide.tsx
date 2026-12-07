@@ -1,6 +1,11 @@
 import type { SectionProps } from "../index";
 import { orderedBlocks } from "@/lib/theme/store";
-import { str } from "@/lib/theme/settings";
+import Link from "next/link";
+import { imageUrl, refHandle, str } from "@/lib/theme/settings";
+import { getProductsByHandles, type CardProduct } from "@/lib/data/products";
+import { getMoneyFormats } from "@/lib/data/shop";
+import { formatMoney } from "@/lib/money-format";
+import { ShopImage } from "@/components/ui/ShopImage";
 import { SeoGuideFold } from "./SeoGuideFold";
 
 const slug = (s: string, i: number) =>
@@ -24,9 +29,19 @@ const rows = (text: string) =>
  * highlight cards and comparison tables. Everything is in the HTML (crawlable); long guides
  * fold behind a "Read the full guide" button. Edit in Admin → Content → Home page sections.
  */
-export default function SeoGuide({ section }: SectionProps) {
+export default async function SeoGuide({ section }: SectionProps) {
   const s = section.settings;
   const blocks = orderedBlocks(section);
+  // every product the chapters and pick rows point at, loaded in one go
+  const handles = new Set<string>();
+  for (const b of blocks) {
+    if (b.type === "chapter") handles.add(refHandle(str(b.settings, "product")));
+    if (b.type === "products") for (const i of [1, 2, 3, 4]) handles.add(refHandle(str(b.settings, `product_${i}`)));
+  }
+  handles.delete("");
+  const [list, fmt] = await Promise.all([handles.size ? getProductsByHandles([...handles]) : Promise.resolve([] as CardProduct[]), getMoneyFormats()]);
+  const byHandle = new Map(list.map((p) => [p.handle, p]));
+  const money = (n: number) => formatMoney(n, fmt.money);
   let chapter = 0;
   const toc = blocks
     .filter((b) => b.type === "chapter" && str(b.settings, "heading"))
@@ -40,15 +55,50 @@ export default function SeoGuide({ section }: SectionProps) {
           const heading = str(bs, "heading");
           if (!heading) return null;
           const n = chapter++;
+          const product = byHandle.get(refHandle(str(bs, "product")));
+          const ownImage = str(bs, "image");
+          const media = ownImage ? (
+            <figure className="vp-seo__media">
+              <ShopImage src={imageUrl(ownImage)} width={800} alt={str(bs, "image_alt") || heading} sizes="(max-width: 900px) 90vw, 360px" />
+              {str(bs, "image_alt") && <figcaption className="vp-seo__media-cap">{str(bs, "image_alt")}</figcaption>}
+            </figure>
+          ) : product?.image ? (
+            <figure className="vp-seo__media">
+              <Link href={product.url} className="vp-seo__media-img" tabIndex={-1}>
+                <ShopImage src={product.image.url} width={700} alt={`${product.title} in the UAE`} sizes="(max-width: 900px) 70vw, 320px" imgWidth={product.image.width} imgHeight={product.image.height} />
+              </Link>
+              <figcaption className="vp-seo__media-cap">
+                <span className="vp-seo__media-vendor">{product.vendor}</span>
+                <Link href={product.url} className="vp-seo__media-title">
+                  {product.title}
+                </Link>
+                <span className="vp-seo__media-price">
+                  {money(product.price)}
+                  {product.compareAtPrice > product.price && <s>{money(product.compareAtPrice)}</s>}
+                </span>
+                <Link href={product.url} className="vp-seo__media-btn">
+                  {str(s, "product_button") || "View product"}
+                </Link>
+              </figcaption>
+            </figure>
+          ) : null;
+          const side = str(bs, "image_side") === "left" ? " vp-seo__chapter--left" : "";
           return (
-            <article key={b.id} id={toc[n]?.id} className="vp-seo__chapter">
+            <article key={b.id} id={toc[n]?.id} className={`vp-seo__chapter${media ? " vp-seo__chapter--media" + side : ""}`}>
               <h2 className="vp-seo__h2">
                 <span className="vp-seo__num" aria-hidden="true">
                   {String(n + 1).padStart(2, "0")}
                 </span>
                 {heading}
               </h2>
-              <div className="vp-seo__rte" dangerouslySetInnerHTML={{ __html: str(bs, "content") }} />
+              {media ? (
+                <div className="vp-seo__split">
+                  <div className="vp-seo__rte" dangerouslySetInnerHTML={{ __html: str(bs, "content") }} />
+                  {media}
+                </div>
+              ) : (
+                <div className="vp-seo__rte" dangerouslySetInnerHTML={{ __html: str(bs, "content") }} />
+              )}
               {str(bs, "callout") && (
                 <p className="vp-seo__callout">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -60,6 +110,29 @@ export default function SeoGuide({ section }: SectionProps) {
                 </p>
               )}
             </article>
+          );
+        }
+        if (b.type === "products") {
+          const picks = [1, 2, 3, 4].map((i) => byHandle.get(refHandle(str(bs, `product_${i}`)))).filter((p): p is CardProduct => !!p);
+          if (!picks.length) return null;
+          return (
+            <div key={b.id} className="vp-seo__picks">
+              {str(bs, "heading") && <p className="vp-seo__picks-title">{str(bs, "heading")}</p>}
+              <ul>
+                {picks.map((p) => (
+                  <li key={p.id}>
+                    <Link href={p.url} className="vp-seo__pick">
+                      <span className="vp-seo__pick-img">
+                        {p.image && <ShopImage src={p.image.url} width={400} alt={p.title} sizes="(max-width: 640px) 45vw, 200px" imgWidth={p.image.width} imgHeight={p.image.height} />}
+                      </span>
+                      <span className="vp-seo__pick-vendor">{p.vendor}</span>
+                      <span className="vp-seo__pick-title">{p.title}</span>
+                      <span className="vp-seo__pick-price">{money(p.price)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           );
         }
         if (b.type === "highlights") {

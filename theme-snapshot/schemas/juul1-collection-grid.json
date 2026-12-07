@@ -1,7 +1,7 @@
 {
   "settings": {
     "eyebrow": "The Original Classic",
-    "heading": "JUUL 1 Collections",
+    "heading": "",
     "heading_tag": "h1",
     "all_label": "All Products",
     "buy_label": "Buy",
@@ -21,7 +21,7 @@
         "type": "text",
         "id": "heading",
         "label": "Heading (blank = collection title)",
-        "default": "JUUL 1 Collections"
+        "default": ""
       },
       {
         "type": "select",

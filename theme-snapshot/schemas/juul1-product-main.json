@@ -1,9 +1,9 @@
 {
   "settings": {
-    "breadcrumb_collection": "JUUL 1",
+    "breadcrumb_collection": "",
     "product_title_heading_tag": "h2",
     "default_badge": "Verified Original Product",
-    "brand_line": "Brand: Juul 1",
+    "brand_line": "",
     "shipping_bullets": "Free delivery on orders above 300 DHS\nCash, card & payment link on delivery\nSame day delivery in Dubai, Sharjah & Ajman before 9 PM\nExpress delivery in Dubai\nStandard delivery within 2-4 hours\nNext day delivery to other Emirates",
     "addons_heading": "Upgrade Your Experience",
     "addons_subheading": "Compatible Add-ons",
@@ -18,7 +18,7 @@
         "type": "text",
         "id": "breadcrumb_collection",
         "label": "Breadcrumb collection label",
-        "default": "JUUL 1"
+        "default": ""
       },
       {
         "type": "select",
@@ -58,7 +58,7 @@
         "type": "text",
         "id": "brand_line",
         "label": "Brand line",
-        "default": "Brand: Juul 1"
+        "default": ""
       },
       {
         "type": "textarea",

@@ -1,9 +1,9 @@
 {
   "settings": {
     "eyebrow": "Genuine gear",
-    "heading_line_1": "JUUL",
+    "heading_line_1": "",
     "heading_line_2": "Accessories",
-    "description": "<p>Power up and protect your device with authentic JUUL accessories. Engineered exclusively for seamless compatibility and peak performance. With gold-plated contacts and a precise fit, you are guaranteed consistent charging.</p>",
+    "description": "",
     "bullet_1": "100% Authentic Products",
     "bullet_2": "Perfect Device Compatibility",
     "bullet_3": "Premium Build Quality",
@@ -35,7 +35,7 @@
         "type": "text",
         "id": "heading_line_1",
         "label": "Heading line 1",
-        "default": "JUUL"
+        "default": ""
       },
       {
         "type": "text",
@@ -47,7 +47,7 @@
         "type": "richtext",
         "id": "description",
         "label": "Description",
-        "default": "<p>Power up and protect your device with authentic JUUL accessories. Engineered exclusively for seamless compatibility and peak performance. With gold-plated contacts and a precise fit, you are guaranteed consistent charging.</p>"
+        "default": ""
       },
       {
         "type": "text",

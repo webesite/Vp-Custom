@@ -2,7 +2,7 @@
   "settings": {
     "eyebrow": "Featured Collection",
     "heading": "Best Sellers UAE",
-    "subtitle": "These are the top reorders, fan-favorite devices and pod packs. If you want a trusted Juul vape pods Shop in UAE, start with what people buy again and again.",
+    "subtitle": "",
     "view_all_label": "View All Collection",
     "add_to_cart_label": "ADD TO CART",
     "products_limit": 8,
@@ -33,7 +33,7 @@
         "type": "textarea",
         "id": "subtitle",
         "label": "Subtitle",
-        "default": "These are the top reorders, fan-favorite devices and pod packs. If you want a trusted Juul vape pods Shop in UAE, start with what people buy again and again."
+        "default": ""
       },
       {
         "type": "text",

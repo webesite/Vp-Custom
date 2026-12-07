@@ -1,17 +1,17 @@
 {
   "settings": {
-    "heading": "JUUL 1 Packaging: Old vs New",
-    "subtitle": "To combat counterfeit products in the UAE market, JUUL has overhauled its product packaging. Use the slider or buttons below to see the key differences between the old and new packaging.",
+    "heading": "",
+    "subtitle": "",
     "old_toggle_label": "Old Packaging",
     "old_specs_heading": "Old Packaging Specifications",
     "old_badge": "Old Design",
-    "old_image_alt": "JUUL 1 Old Packaging",
-    "old_specs": "Cardboard Sleeve: Plain white matte paper sleeves. Subject to easy wear, tearing, and fading.\nBranding & Font: Basic minimalist typography without distinct generation indicators (doesn't explicitly say 'JUUL 1').\nSecurity Tracking: Lacks 3D holographic authentication QR stickers on the top closure flap. High risk of counterfeit clones.",
+    "old_image_alt": "",
+    "old_specs": "",
     "new_toggle_label": "New Packaging",
     "new_specs_heading": "New Packaging Specifications",
     "new_badge": "New Design",
-    "new_image_alt": "JUUL 1 New Packaging",
-    "new_specs": "Premium Textured Box: Robust, thick dark/black cardboard box with structural protection.\nGeneration Badges: Bold typography clearly stating 'JUUL 1 Device Kit' or 'JUUL 1 Pods' for product identification.\nHologram Verification: Features a high-security holographic QR seal on the top flap. Scan to instantly check authenticity."
+    "new_image_alt": "",
+    "new_specs": ""
   },
   "blocks": {},
   "schema": {
@@ -21,13 +21,13 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "JUUL 1 Packaging: Old vs New"
+        "default": ""
       },
       {
         "type": "textarea",
         "id": "subtitle",
         "label": "Subtitle",
-        "default": "To combat counterfeit products in the UAE market, JUUL has overhauled its product packaging. Use the slider or buttons below to see the key differences between the old and new packaging."
+        "default": ""
       },
       {
         "type": "header",
@@ -60,13 +60,13 @@
         "type": "text",
         "id": "old_image_alt",
         "label": "Image alt text",
-        "default": "JUUL 1 Old Packaging"
+        "default": ""
       },
       {
         "type": "textarea",
         "id": "old_specs",
         "label": "Specs (one per line, use \"Title: description\")",
-        "default": "Cardboard Sleeve: Plain white matte paper sleeves. Subject to easy wear, tearing, and fading.\nBranding & Font: Basic minimalist typography without distinct generation indicators (doesn't explicitly say 'JUUL 1').\nSecurity Tracking: Lacks 3D holographic authentication QR stickers on the top closure flap. High risk of counterfeit clones."
+        "default": ""
       },
       {
         "type": "header",
@@ -99,13 +99,13 @@
         "type": "text",
         "id": "new_image_alt",
         "label": "Image alt text",
-        "default": "JUUL 1 New Packaging"
+        "default": ""
       },
       {
         "type": "textarea",
         "id": "new_specs",
         "label": "Specs (one per line, use \"Title: description\")",
-        "default": "Premium Textured Box: Robust, thick dark/black cardboard box with structural protection.\nGeneration Badges: Bold typography clearly stating 'JUUL 1 Device Kit' or 'JUUL 1 Pods' for product identification.\nHologram Verification: Features a high-security holographic QR seal on the top flap. Scan to instantly check authenticity."
+        "default": ""
       }
     ],
     "blocks": []

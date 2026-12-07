@@ -2,7 +2,7 @@
   "settings": {
     "heading": "4. Side-by-Side Comparison",
     "feature_label": "Feature",
-    "col_1_title": "JUUL 1 Classic",
+    "col_1_title": "",
     "col_2_title": "Original Series"
   },
   "blocks": {
@@ -31,7 +31,7 @@
         "type": "text",
         "id": "col_1_title",
         "label": "Column 1 title",
-        "default": "JUUL 1 Classic"
+        "default": ""
       },
       {
         "type": "text",

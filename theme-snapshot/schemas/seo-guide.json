@@ -53,6 +53,12 @@
         "id": "read_less_label",
         "label": "Show less button",
         "default": "Show less"
+      },
+      {
+        "type": "text",
+        "id": "product_button",
+        "label": "Chapter product button",
+        "default": "View product"
       }
     ],
     "blocks": [
@@ -75,6 +81,44 @@
             "type": "textarea",
             "id": "callout",
             "label": "Tip box (optional)"
+          },
+          {
+            "type": "header",
+            "content": "Image (optional)"
+          },
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Product",
+            "info": "Shows the product's photo, name, price and link beside the text."
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Or your own image",
+            "info": "Used instead of the product photo."
+          },
+          {
+            "type": "text",
+            "id": "image_alt",
+            "label": "Image description (alt text)",
+            "info": "Describe the image with a keyword, e.g. Vaporesso XROS pod kit in Dubai."
+          },
+          {
+            "type": "select",
+            "id": "image_side",
+            "label": "Image side",
+            "default": "right",
+            "options": [
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              }
+            ]
           }
         ]
       },
@@ -121,6 +165,37 @@
             "type": "text",
             "id": "item_4_label",
             "label": "Item 4 small text"
+          }
+        ]
+      },
+      {
+        "type": "products",
+        "name": "Product picks",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Title"
+          },
+          {
+            "type": "product",
+            "id": "product_1",
+            "label": "Product 1"
+          },
+          {
+            "type": "product",
+            "id": "product_2",
+            "label": "Product 2"
+          },
+          {
+            "type": "product",
+            "id": "product_3",
+            "label": "Product 3"
+          },
+          {
+            "type": "product",
+            "id": "product_4",
+            "label": "Product 4"
           }
         ]
       },

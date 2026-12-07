@@ -3,10 +3,10 @@
     "eyebrow": "Shop by Category",
     "heading": "Official UAE Collections",
     "card_cta_label": "Explore Category",
-    "card_1_title": "Juul 1 Series",
+    "card_1_title": "",
     "card_1_desc": "Classic compact devices & signature pods",
     "card_1_count": "4 Products",
-    "card_2_title": "Juul 2 Series",
+    "card_2_title": "",
     "card_2_desc": "Smart next-gen technology & enhanced flavors",
     "card_2_count": "8 Products"
   },
@@ -49,7 +49,7 @@
         "type": "text",
         "id": "card_1_title",
         "label": "Card 1 title",
-        "default": "Juul 1 Series"
+        "default": ""
       },
       {
         "type": "text",
@@ -82,7 +82,7 @@
         "type": "text",
         "id": "card_2_title",
         "label": "Card 2 title",
-        "default": "Juul 2 Series"
+        "default": ""
       },
       {
         "type": "text",

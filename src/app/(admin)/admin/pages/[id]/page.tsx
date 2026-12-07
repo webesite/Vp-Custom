@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import fs from "node:fs";
-import path from "node:path";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { guard } from "@/lib/admin/guard";
+import { sql } from "@/lib/db";
 import { getPageById, type AdminPage } from "@/lib/admin/pages";
 import { ADMIN_BRAND } from "@/lib/admin/brand";
 import { Notice, load, sp1, type SP } from "@/components/admin/ui";
@@ -14,16 +13,13 @@ import { savePageAction, deletePageAction } from "../../actions/pages";
 export const dynamic = "force-dynamic";
 export const metadata = { title: `Edit page | ${ADMIN_BRAND.adminTitle}` };
 
-function templateSuffixes(): string[] {
-  try {
-    return fs
-      .readdirSync(path.join(process.cwd(), "theme-snapshot", "templates"))
-      .map((f) => /^page\.(.+)\.json$/.exec(f)?.[1])
-      .filter((s): s is string => Boolean(s))
-      .sort();
-  } catch {
-    return [];
-  }
+/** page.<suffix>.json templates (from the database). */
+async function templateSuffixes(): Promise<string[]> {
+  const rows = await sql<{ filename: string }>("SELECT filename FROM theme_files WHERE filename LIKE 'templates/page.%.json'").catch(() => []);
+  return rows
+    .map((r) => /^templates\/page\.(.+)\.json$/.exec(r.filename)?.[1])
+    .filter((s): s is string => Boolean(s))
+    .sort();
 }
 
 export default async function PageEdit({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
@@ -35,7 +31,7 @@ export default async function PageEdit({ params, searchParams }: { params: Promi
   const res = isNew ? { data: null, error: null } : await load(() => getPageById(Number(id)));
   if (!isNew && !res.data && !res.error) notFound();
   const p: Partial<AdminPage> = res.data ?? {};
-  const suffixes = templateSuffixes();
+  const suffixes = await templateSuffixes();
 
   return (
     <div className="space-y-6">

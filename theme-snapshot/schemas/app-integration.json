@@ -1,19 +1,19 @@
 {
   "settings": {
     "eyebrow": "Official Companion App · Smart Connectivity",
-    "heading": "Control Your JUUL 2",
+    "heading": "",
     "heading_accent": "Directly From Your Phone",
-    "subheading": "Discover the smart vaping era. Pair your JUUL 2 via Bluetooth to monitor your battery health, track puff counts, lock your device remotely, and secure age verification in one tap.",
+    "subheading": "",
     "active_badge_label": "Active Screen",
     "screen_1_label": "Dashboard",
     "screen_2_label": "Usage Stats",
     "screen_3_label": "Device Settings",
     "feature_1_title": "Instant Bluetooth Connect",
-    "feature_1_desc": "Pair with your JUUL 2 device in seconds. Auto-reconnects every time.",
+    "feature_1_desc": "",
     "feature_2_title": "Usage Analytics",
     "feature_2_desc": "Track daily puff count, weekly trends, and nicotine intake in real-time.",
     "feature_3_title": "Device Lock & Find",
-    "feature_3_desc": "Remotely lock your JUUL if lost and locate it via Bluetooth proximity scan.",
+    "feature_3_desc": "",
     "feature_4_title": "Battery Monitoring",
     "feature_4_desc": "Live battery status with low-battery push alerts before you run out.",
     "feature_5_title": "Smart Notifications",
@@ -21,13 +21,13 @@
     "feature_6_title": "Age Verification Lock",
     "feature_6_desc": "Built-in age gate — only verified adults can operate the connected device.",
     "download_title": "Sync in Real-time",
-    "download_desc": "Download the official JUUL App to unlock advanced metrics & security.",
+    "download_desc": "",
     "google_play_eyebrow": "Get it on",
     "google_play_label": "Google Play",
-    "google_play_url": "https://play.google.com/store/search?q=juul&c=apps",
+    "google_play_url": "",
     "web_app_eyebrow": "Access on iPhone",
     "web_app_label": "Launch Web App",
-    "web_app_url": "https://web-app.juul.com/"
+    "web_app_url": ""
   },
   "blocks": {},
   "schema": {
@@ -47,7 +47,7 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "Control Your JUUL 2"
+        "default": ""
       },
       {
         "type": "text",
@@ -59,7 +59,7 @@
         "type": "text",
         "id": "subheading",
         "label": "Subheading",
-        "default": "Discover the smart vaping era. Pair your JUUL 2 via Bluetooth to monitor your battery health, track puff counts, lock your device remotely, and secure age verification in one tap."
+        "default": ""
       },
       {
         "type": "text",
@@ -118,7 +118,7 @@
         "type": "text",
         "id": "feature_1_desc",
         "label": "Feature 1 description",
-        "default": "Pair with your JUUL 2 device in seconds. Auto-reconnects every time."
+        "default": ""
       },
       {
         "type": "header",
@@ -150,7 +150,7 @@
         "type": "text",
         "id": "feature_3_desc",
         "label": "Feature 3 description",
-        "default": "Remotely lock your JUUL if lost and locate it via Bluetooth proximity scan."
+        "default": ""
       },
       {
         "type": "header",
@@ -214,7 +214,7 @@
         "type": "text",
         "id": "download_desc",
         "label": "Download description",
-        "default": "Download the official JUUL App to unlock advanced metrics & security."
+        "default": ""
       },
       {
         "type": "text",
@@ -232,7 +232,7 @@
         "type": "text",
         "id": "google_play_url",
         "label": "Google Play URL",
-        "default": "https://play.google.com/store/search?q=juul&c=apps"
+        "default": ""
       },
       {
         "type": "text",
@@ -250,7 +250,7 @@
         "type": "text",
         "id": "web_app_url",
         "label": "Web app URL",
-        "default": "https://web-app.juul.com/"
+        "default": ""
       }
     ],
     "blocks": []

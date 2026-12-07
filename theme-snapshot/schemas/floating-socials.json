@@ -4,7 +4,7 @@
     "whatsapp_label": "WhatsApp",
     "whatsapp_url": "https://wa.me/971581499880",
     "messenger_label": "Messenger",
-    "messenger_url": "https://m.me/juuluae",
+    "messenger_url": "",
     "phone_label": "Call Us",
     "phone_number": "+971581499880"
   },
@@ -40,7 +40,7 @@
         "type": "text",
         "id": "messenger_url",
         "label": "Messenger URL",
-        "default": "https://m.me/juuluae"
+        "default": ""
       },
       {
         "type": "text",

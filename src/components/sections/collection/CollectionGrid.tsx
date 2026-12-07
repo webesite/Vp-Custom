@@ -11,7 +11,7 @@ import { CardRating } from "@/components/product/CardRating";
 import { CartIcon, CardImage, EyeIcon, HeartIcon } from "@/components/product/CardIcons";
 import { defaultPaginationHtml } from "@/components/ui/DefaultPagination";
 import { GridFilter } from "./GridFilter";
-import { DEMO, type GridVariant } from "./grid-demo";
+import type { GridVariant } from "./grid-demo";
 
 const CARD = "group relative flex flex-col justify-between rounded-3xl p-5 border transition-all duration-300 bg-white border-zinc-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.02)] hover:border-zinc-300/80 hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)]";
 const TAB = "j1-tab whitespace-nowrap text-xs uppercase tracking-widest font-bold px-6 py-3 rounded-full border transition-all duration-300 cursor-pointer bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 shadow-sm";
@@ -19,7 +19,7 @@ const BADGE = "absolute top-3 left-3 z-10 border backdrop-blur-md text-[9px] upp
 const BUY = "flex items-center gap-1.5 font-bold text-[11px] sm:text-[10px] uppercase tracking-wider px-4 py-2.5 sm:py-2 rounded-full transition-all duration-300 cursor-pointer bg-zinc-950 hover:bg-brand text-white shadow-md shadow-zinc-950/10";
 const FALLBACK_BADGES = ["Smart Gen 2", "Many Flavors", "Premium Kit", "Original Accessories"];
 
-/** CSS device mock used when a product has no image (and by the demo catalog). */
+/** CSS device mock used when a product has no image. */
 function DeviceMock({ color, variant, className = "" }: { color: string; variant: GridVariant; className?: string }) {
   return (
     <span className={`w-10 h-36 rounded-md border border-zinc-200/50 flex flex-col items-center justify-between p-1 shadow-xl${className}`} style={{ backgroundColor: "#18181b", boxShadow: `0 10px 30px ${color}15` }}>
@@ -58,7 +58,7 @@ function FloatingDevice({ variant }: { variant: GridVariant }) {
               <div className="absolute top-14 w-full flex justify-center">
                 <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,1)]"></div>
               </div>
-              <div className="absolute bottom-8 font-black text-[10px] text-zinc-500 tracking-widest uppercase">JUUL</div>
+              <div className="absolute bottom-8 font-black text-[10px] text-zinc-500 tracking-widest uppercase"></div>
             </div>
           ) : (
             <div className="relative w-16 h-56 rounded-xl bg-gradient-to-b from-[#333] to-[#111] shadow-2xl border border-white/10 flex flex-col items-center">
@@ -73,7 +73,7 @@ function FloatingDevice({ variant }: { variant: GridVariant }) {
                   <div className="w-2 h-2 rounded-full bg-white/20"></div>
                 </div>
               </div>
-              <div className="absolute bottom-5 font-black text-[9px] text-zinc-500 tracking-widest uppercase">JUUL</div>
+              <div className="absolute bottom-5 font-black text-[9px] text-zinc-500 tracking-widest uppercase"></div>
             </div>
           )}
           <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ${variant === "juul1" ? "w-44 h-44" : "w-52 h-52"} bg-brand/20 blur-2xl -z-10 rounded-full`}></div>
@@ -83,17 +83,17 @@ function FloatingDevice({ variant }: { variant: GridVariant }) {
   );
 }
 
+const DEVICE_COLORS = ["#4B5563", "#9CA3AF", "#10B981", "#F59E0B", "#78716C", "#06B6D4", "#EF4444", "#374151", "#F6E5D1"];
+
 /** sections/juul1-collection-grid.liquid + juul2-collection-grid.liquid */
 async function CollectionGrid({ section, ctx, variant }: SectionProps & { variant: GridVariant }) {
   const s = section.settings;
   const collection = ctx?.collection;
   const hasProducts = Boolean(collection && collection.productsCount > 0);
-  const demo = DEMO[variant];
   const fmt = await getMoneyFormats();
   const money = (n: number) => formatMoney(n, fmt.money);
   const Heading = (str(s, "heading_tag") || "h1") as "h1" | "h2";
   const pg = hasProducts ? paginate(collection!.allProducts, ctx?.page ?? 1, 24) : null;
-  const allUrl = "/collections/all";
 
   return (
     <section className="pt-32 pb-20 bg-zinc-50 text-zinc-900 text-left" data-juul1-grid>
@@ -111,18 +111,15 @@ async function CollectionGrid({ section, ctx, variant }: SectionProps & { varian
           <div className="relative min-w-0">
             <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide" role="tablist" aria-label="Filter products">
               <button type="button" data-j1-filter="all" className={TAB.replace("j1-tab ", "j1-tab is-active ")}>{str(s, "all_label")}</button>
-              {hasProducts
-                ? collection!.allTypes.map((type) => (
-                    <button key={type} type="button" data-j1-filter={handleize(type)} className={TAB}>{type}</button>
-                  ))
-                : demo.tabLabels.map((label, i) => (
-                    <button key={label} type="button" data-j1-filter={demo.tabTypes[i]} className={TAB}>{label}</button>
-                  ))}
+              {hasProducts &&
+                collection!.allTypes.map((type) => (
+                  <button key={type} type="button" data-j1-filter={handleize(type)} className={TAB}>{type}</button>
+                ))}
             </div>
             <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-zinc-50 to-transparent sm:hidden" aria-hidden="true"></div>
           </div>
           <p className="whitespace-nowrap text-xs font-bold uppercase tracking-widest px-2 text-zinc-400">
-            <span data-j1-count>{hasProducts ? collection!.productsCount : demo.names.length}</span> items
+            <span data-j1-count>{hasProducts ? collection!.productsCount : 0}</span> items
           </p>
         </div>
 
@@ -130,7 +127,7 @@ async function CollectionGrid({ section, ctx, variant }: SectionProps & { varian
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" data-j1-cards>
               {pg.items.map((product, idx) => {
-                const color = demo.colors[idx % 9];
+                const color = DEVICE_COLORS[idx % DEVICE_COLORS.length];
                 const lines = product.variant ? [{ merchandiseId: product.variant.id, quantity: 1 }] : [];
                 const badge = product.tags[0] || (variant === "juul2" ? FALLBACK_BADGES[idx % 4] : "");
                 return (
@@ -191,39 +188,7 @@ async function CollectionGrid({ section, ctx, variant }: SectionProps & { varian
             />
           </>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" data-j1-cards>
-            {demo.names.map((name, i) => (
-              <div key={name} className={CARD} data-j1-card data-j1-type={demo.types[i]}>
-                <div className="w-full aspect-square sm:aspect-auto sm:h-72 rounded-2xl border relative overflow-hidden flex items-center justify-center transition-colors bg-zinc-50 border-zinc-100">
-                  <span className={BADGE}>{demo.badges[i]}</span>
-                  <button type="button" aria-label="Add to wishlist" className="absolute top-3 right-3 z-10 p-2.5 rounded-full border transition-all bg-white hover:bg-zinc-100 border-zinc-200 text-zinc-400 hover:text-zinc-700 cursor-pointer"><HeartIcon /></button>
-                  <DeviceMock color={demo.colors[i]} variant={variant} className=" transition-transform duration-300 group-hover:scale-[1.08] group-hover:-rotate-[5deg]" />
-                  <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:flex items-center justify-center gap-3">
-                    <a href={allUrl} aria-label="View product" className="p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><EyeIcon /></a>
-                    <a href={allUrl} aria-label="Add to cart" className="p-3 rounded-full bg-white text-black hover:bg-brand hover:text-white transition-colors shadow-lg cursor-pointer"><CartIcon /></a>
-                  </div>
-                  <div className="flex sm:hidden absolute bottom-3 right-3 z-10 gap-2">
-                    <a href={allUrl} aria-label="View product" className="p-2.5 rounded-full bg-white/95 text-zinc-900 border border-zinc-200 shadow-md cursor-pointer"><EyeIcon /></a>
-                    <a href={allUrl} aria-label="Add to cart" className="p-2.5 rounded-full bg-zinc-950 text-white shadow-md cursor-pointer"><CartIcon /></a>
-                  </div>
-                </div>
-                <div className={`mt-5 space-y-2 ${variant === "juul1" ? "text-left" : "text-center sm:text-left"}`}>
-                  <div className={variant === "juul1" ? "flex items-center justify-between" : "flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-between"}>
-                    <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{demo.catLabels[i]}</span>
-                  </div>
-                  <h3 className="text-base font-bold leading-snug min-h-[2.75rem] line-clamp-2 transition-colors text-zinc-900 hover:text-success cursor-pointer">{name}</h3>
-                  <p className="text-[11px] sm:text-xs font-light leading-relaxed line-clamp-2 text-zinc-500">{demo.descs[i]}</p>
-                </div>
-                <div className={variant === "juul1" ? "flex items-center justify-between pt-4 mt-4 border-t border-zinc-100" : "flex items-center justify-center gap-3 sm:justify-between pt-4 mt-4 border-t border-zinc-100"}>
-                  <span className="text-lg font-black text-zinc-950">{demo.prices[i]}</span>
-                  <a href={allUrl} className={BUY}>
-                    <CartIcon className="w-3.5 h-3.5" />
-                    {str(s, "buy_label")}
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="py-16 text-center text-sm text-zinc-500">{str(s, "empty_label") || "No products in this collection yet."}</p>
         )}
       </div>
     </section>

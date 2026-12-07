@@ -2,8 +2,8 @@
   "settings": {
     "canvas_label": "Interactive Lab",
     "eyebrow": "Chassis Customizer",
-    "heading": "JUUL 3D Interactive Lab",
-    "subheading": "Configure, spin, and dissect the architectural chassis of your JUUL. Click and drag the device directly to analyze micro-components in high fidelity.",
+    "heading": "",
+    "subheading": "",
     "color_label": "Select LED Aroma Signature",
     "spec_1_title": "Intelligent LED Indicator",
     "spec_1_desc": "Precision green/amber LED pulses dynamically to reflect battery life and drawing state in real-time.",
@@ -45,13 +45,13 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "JUUL 3D Interactive Lab"
+        "default": ""
       },
       {
         "type": "textarea",
         "id": "subheading",
         "label": "Subheading",
-        "default": "Configure, spin, and dissect the architectural chassis of your JUUL. Click and drag the device directly to analyze micro-components in high fidelity."
+        "default": ""
       },
       {
         "type": "text",

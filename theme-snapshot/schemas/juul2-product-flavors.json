@@ -2,8 +2,8 @@
   "settings": {
     "eyebrow": "Compatibility Specs",
     "heading_top": "Fully Compatible With",
-    "heading_accent": "JUUL 2 PODS",
-    "subtitle": "All JUUL 2 devices are engineered to connect exclusively with genuine JUUL 2 pods. Enjoy a smoother throat hit, child-safety locking, and automatic nicotine tracking technology."
+    "heading_accent": "",
+    "subtitle": ""
   },
   "blocks": {
     "pod": {
@@ -35,13 +35,13 @@
         "type": "text",
         "id": "heading_accent",
         "label": "Heading accent",
-        "default": "JUUL 2 PODS"
+        "default": ""
       },
       {
         "type": "textarea",
         "id": "subtitle",
         "label": "Subtitle",
-        "default": "All JUUL 2 devices are engineered to connect exclusively with genuine JUUL 2 pods. Enjoy a smoother throat hit, child-safety locking, and automatic nicotine tracking technology."
+        "default": ""
       }
     ],
     "blocks": [

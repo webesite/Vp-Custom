@@ -8,10 +8,10 @@
     },
     "comparison": {
       "icon": "sliders",
-      "heading": "JUUL 1 vs JUUL 2: Side-by-Side Comparison",
+      "heading": "",
       "col_feature": "Features",
-      "col_one": "JUUL 1 Series",
-      "col_two": "JUUL 2 Series"
+      "col_one": "",
+      "col_two": ""
     },
     "why_us": {
       "icon": "award",
@@ -166,7 +166,7 @@
             "type": "text",
             "id": "heading",
             "label": "Heading",
-            "default": "JUUL 1 vs JUUL 2: Side-by-Side Comparison"
+            "default": ""
           },
           {
             "type": "textarea",
@@ -183,13 +183,13 @@
             "type": "text",
             "id": "col_one",
             "label": "Column 1 header",
-            "default": "JUUL 1 Series"
+            "default": ""
           },
           {
             "type": "text",
             "id": "col_two",
             "label": "Column 2 header",
-            "default": "JUUL 2 Series"
+            "default": ""
           },
           {
             "type": "textarea",

@@ -3,8 +3,8 @@
     "eyebrow": "Find Your Perfect Flavor",
     "heading": "Explore Pods",
     "subheading": "Authentic flavors crafted for the ultimate satisfaction. Select your device type to see available options.",
-    "tab_juul2_label": "JUUL 2 Pods",
-    "tab_juul1_label": "JUUL 1 Pods",
+    "tab_juul2_label": "",
+    "tab_juul1_label": "",
     "cta_label": "Shop Now",
     "label_nicotine": "Nicotine",
     "label_pack_size": "Pack Size",
@@ -81,13 +81,13 @@
         "type": "text",
         "id": "tab_juul2_label",
         "label": "Tab 1 label (JUUL 2)",
-        "default": "JUUL 2 Pods"
+        "default": ""
       },
       {
         "type": "text",
         "id": "tab_juul1_label",
         "label": "Tab 2 label (JUUL 1)",
-        "default": "JUUL 1 Pods"
+        "default": ""
       },
       {
         "type": "text",
