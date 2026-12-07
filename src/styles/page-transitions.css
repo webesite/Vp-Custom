@@ -89,9 +89,12 @@
 
 /* loading skeleton */
 .vp-skel {
+  box-sizing: border-box;
+  width: 100%;
   max-width: var(--site-max, 100rem);
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 8.5rem 1.5rem 4rem;
+  padding: 8.5rem clamp(1.25rem, 3vw, 2.75rem) 4rem;
   animation: vp-page-fade 0.3s ease 0.12s both;
 }
 .vp-skel__head {
