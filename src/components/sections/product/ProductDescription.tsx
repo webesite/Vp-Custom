@@ -285,12 +285,12 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
         <div className="space-y-4">
           <h4 className="text-xl font-black text-zinc-900">Terms And Conditions</h4>
           <ul className="text-[13px] sm:text-sm leading-relaxed font-medium list-disc pl-5 space-y-2 text-zinc-600">
-            <li>You must be 18 years or older to place and receive an order. Orders placed by minors will not be delivered or refunded.</li>
+            <li>You must be 21 years or older to place and receive an order. Orders placed by minors will not be delivered or refunded.</li>
             <li>We dispatch every order via courier or private car. Sometimes things are outside our control. Like bad weather or heavy traffic may cause a small delay. We always do our best to deliver every order on time.</li>
             <li>We ship without requiring a signature. Just make sure someone is available at the delivery address to collect the parcel when it arrives.</li>
             <li>We take great care of your order from the moment it leaves us to the moment it reaches you. Your satisfaction matters to us. We make sure every order is packed and handled with care.</li>
             <li>When your order arrives, please have your Emirates ID or Passport ready. Payment can be made by cash or card at the time of delivery.</li>
-            <li>Our products are strictly for adults. You must be 18 years or older to place and receive an order. Any order found to have been placed by a minor will not be handed over and will not be eligible for a refund.</li>
+            <li>Our products are strictly for adults. You must be 21 years or older to place and receive an order. Any order found to have been placed by a minor will not be handed over and will not be eligible for a refund.</li>
           </ul>
         </div>
 
