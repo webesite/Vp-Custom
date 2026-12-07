@@ -1,0 +1,152 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "SEO guide",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Long article for search engines. Add Chapter, Highlights and Table blocks. Long guides fold behind a Read more button, but the full text stays on the page for Google."
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Small label",
+        "default": "The UAE pod kit guide"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Buy pod kits online in the UAE"
+      },
+      {
+        "type": "richtext",
+        "id": "intro",
+        "label": "Intro"
+      },
+      {
+        "type": "text",
+        "id": "toc_label",
+        "label": "Contents title",
+        "default": "In this guide"
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Contents button",
+        "default": "Shop all pod kits"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "Contents button link"
+      },
+      {
+        "type": "text",
+        "id": "read_more_label",
+        "label": "Read more button",
+        "default": "Read the full guide"
+      },
+      {
+        "type": "text",
+        "id": "read_less_label",
+        "label": "Show less button",
+        "default": "Show less"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "chapter",
+        "name": "Chapter",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading (H2)"
+          },
+          {
+            "type": "richtext",
+            "id": "content",
+            "label": "Text",
+            "info": "Use links to collections and H3 sub-headings."
+          },
+          {
+            "type": "textarea",
+            "id": "callout",
+            "label": "Tip box (optional)"
+          }
+        ]
+      },
+      {
+        "type": "highlights",
+        "name": "Highlights",
+        "settings": [
+          {
+            "type": "text",
+            "id": "item_1_value",
+            "label": "Item 1 big text"
+          },
+          {
+            "type": "text",
+            "id": "item_1_label",
+            "label": "Item 1 small text"
+          },
+          {
+            "type": "text",
+            "id": "item_2_value",
+            "label": "Item 2 big text"
+          },
+          {
+            "type": "text",
+            "id": "item_2_label",
+            "label": "Item 2 small text"
+          },
+          {
+            "type": "text",
+            "id": "item_3_value",
+            "label": "Item 3 big text"
+          },
+          {
+            "type": "text",
+            "id": "item_3_label",
+            "label": "Item 3 small text"
+          },
+          {
+            "type": "text",
+            "id": "item_4_value",
+            "label": "Item 4 big text"
+          },
+          {
+            "type": "text",
+            "id": "item_4_label",
+            "label": "Item 4 small text"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "name": "Comparison table",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Table title"
+          },
+          {
+            "type": "text",
+            "id": "columns",
+            "label": "Column titles",
+            "info": "Separate with | e.g. Feature | Compact | Advanced"
+          },
+          {
+            "type": "textarea",
+            "id": "rows",
+            "label": "Rows",
+            "info": "One row per line, cells separated with |"
+          }
+        ]
+      }
+    ]
+  }
+}
