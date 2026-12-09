@@ -1,0 +1,24 @@
+/* Home "Shop by need": spec-filtered tabs (reuses .vp-tabs / .vp-grid / product cards). */
+.vp-need { background: #f6faf8; }
+.vp-need .vp-tabs__list { flex-wrap: wrap; justify-content: center; }
+.vp-need__hint {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.75rem;
+  margin: 0 auto 1.4rem; max-width: 46rem; text-align: center; font-size: 0.95rem; line-height: 1.55; color: #52525b;
+}
+.vp-need__hint b {
+  padding: 0.2rem 0.65rem; border-radius: 999px; background: #ecfdf5; border: 1px solid #a7f3d0;
+  color: #065f46; font-size: 0.75rem; font-weight: 800; white-space: nowrap;
+}
+.vp-need__item { position: relative; min-width: 0; }
+.vp-need__item > :last-child { height: 100%; }
+.vp-need__spec {
+  position: absolute; z-index: 3; left: 0.6rem; top: 0.6rem; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+  background: rgba(6, 78, 59, 0.92); color: #ecfdf5; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.01em;
+}
+.vp-need__spec::before {
+  content: ""; width: 0.55rem; height: 0.75rem; border: 1.5px solid currentColor; border-radius: 2px;
+  background: linear-gradient(to top, currentColor 55%, transparent 55%);
+}
+/* keep clear of the card's discount badge */
+.vp-need__item.has-badge .vp-need__spec { top: 2.85rem; }
