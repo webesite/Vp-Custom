@@ -38,9 +38,18 @@
         "id": "image_side",
         "label": "Image position",
         "options": [
-          { "value": "top", "label": "Above the text" },
-          { "value": "left", "label": "Left of the text" },
-          { "value": "right", "label": "Right of the text" }
+          {
+            "value": "top",
+            "label": "Above the text"
+          },
+          {
+            "value": "left",
+            "label": "Left of the text"
+          },
+          {
+            "value": "right",
+            "label": "Right of the text"
+          }
         ],
         "default": "top"
       },
@@ -49,18 +58,52 @@
         "id": "width",
         "label": "Width",
         "options": [
-          { "value": "narrow", "label": "Reading width" },
-          { "value": "wide", "label": "Wide" }
+          {
+            "value": "narrow",
+            "label": "Reading width"
+          },
+          {
+            "value": "wide",
+            "label": "Wide"
+          }
         ],
         "default": "narrow"
+      },
+      {
+        "type": "select",
+        "id": "toc",
+        "label": "Contents list (articles with 3+ H2 headings)",
+        "options": [
+          {
+            "value": "on",
+            "label": "Show contents list and numbered sections"
+          },
+          {
+            "value": "off",
+            "label": "Plain article"
+          }
+        ],
+        "default": "off"
+      },
+      {
+        "type": "text",
+        "id": "toc_label",
+        "label": "Contents list title",
+        "default": "On this page"
       },
       {
         "type": "select",
         "id": "background",
         "label": "Background",
         "options": [
-          { "value": "white", "label": "White" },
-          { "value": "soft", "label": "Soft grey" }
+          {
+            "value": "white",
+            "label": "White"
+          },
+          {
+            "value": "soft",
+            "label": "Soft grey"
+          }
         ],
         "default": "white"
       }

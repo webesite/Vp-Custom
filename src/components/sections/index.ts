@@ -18,6 +18,7 @@ import BlogSection from "./home/BlogSection";
 import FloatingSocials from "./home/FloatingSocials";
 import ProductTabs from "./home/ProductTabs";
 import ShopByNeed from "./home/ShopByNeed";
+import CompleteKit from "./home/CompleteKit";
 import PromoBanners from "./home/PromoBanners";
 import ShopByCity from "./home/ShopByCity";
 import SeoGuide from "./home/SeoGuide";
@@ -97,6 +98,7 @@ export const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   "floating-socials": FloatingSocials,
   "product-tabs": ProductTabs,
   "shop-by-need": ShopByNeed,
+  "complete-kit": CompleteKit,
   "promo-banners": PromoBanners,
   "shop-by-city": ShopByCity,
   collection: ShopCollection,
