@@ -56,11 +56,6 @@ const crumbs = (items: [string, string][]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
-const faq = (qa: [string, string][]) => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: qa.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
-});
 
 /* --------------------------------- home ---------------------------------- */
 
@@ -125,11 +120,6 @@ export async function homeJsonLd(): Promise<Json[]> {
       ],
       hasMap: "https://maps.google.com/?q=Dubai+UAE",
     },
-    faq([
-      ["Does Vappods provide same-day vape delivery in Dubai?", "Yes, Vappods (vappods.ae) offers express same-day vape delivery across Dubai, Abu Dhabi, Sharjah, and fast 24-48h shipping throughout all United Arab Emirates."],
-      ["Are all pod kits on Vappods.ae authentic?", "100% Guaranteed Original. All products sold on Vappods.ae are direct factory sealed imports with authentic QR verification codes."],
-      ["What payment methods are accepted on Vappods.ae?", "We accept Cash on Delivery (COD), Credit/Debit Cards, Apple Pay, and online card payments upon delivery."],
-    ]),
   ];
 }
 
@@ -215,10 +205,6 @@ export async function productJsonLd(p: ProductPage): Promise<Json[]> {
     // the theme has no collection context on /products/<handle>
     crumbs([["Home", c.domain], ["Products", `${c.domain}/collections/all`], [p.title, url]]),
     { "@context": "https://schema.org", "@type": "ItemPage", "@id": `${url}#webpage`, url, name: p.title, description },
-    faq([
-      [`Is ${t} 100% authentic on Vappods.ae?`, `Yes, ${t} sold on Vappods.ae is 100% original, factory sealed, and backed by our authenticity guarantee.`],
-      [`How long will delivery take for ${t}?`, "We provide same-day express delivery within Dubai and Sharjah, and 24-48 hour delivery to Abu Dhabi and all other UAE Emirates."],
-    ]),
   ];
 }
 
@@ -254,10 +240,6 @@ export async function collectionJsonLd(col: CollectionPage): Promise<Json[]> {
       })),
     },
     crumbs([["Home", c.domain], ["Collections", `${c.domain}/collections`], [col.title, url]]),
-    faq([
-      [`What products are in the ${t} collection?`, `Our ${t} collection features authentic devices, pods, flavors, and accessories sourced directly from official manufacturers.`],
-      [`Are items in ${t} available for cash on delivery?`, `Yes, all products in ${t} can be ordered via Cash on Delivery (COD) or Card payment across UAE.`],
-    ]),
   ];
 }
 

@@ -89,6 +89,8 @@ export interface AdminProductDetail {
   media: AdminProductMedia[];
   collections: string[];
   vape: Record<string, string>;
+  /** vape.content_html: clean article shown in the "Page content" section. */
+  contentHtml: string;
   faqs: AdminProductFaq[];
   featureCards: AdminProductFeatureCard[];
   reviews: AdminProductReview[];
@@ -556,6 +558,7 @@ export async function getAdminProductDetail(numericId: string): Promise<AdminPro
     media,
     collections: colRows.map((c) => c.collection_id),
     vape,
+    contentHtml: vape.content_html ?? "",
     faqs,
     featureCards,
     reviews,

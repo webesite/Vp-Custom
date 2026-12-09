@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { SectionProps } from "../index";
 import { bool, str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
-import { FaqItem } from "@/components/ui/FaqItem";
 import { parseGid, sql } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { CollectionBrowser, type BrowserItem } from "./CollectionBrowser";
@@ -87,11 +86,6 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
 
   const vmBadge = typeof vm.badge === "string" ? vm.badge.trim() : "";
   const vmSubtitle = typeof vm.hero_subtitle === "string" ? vm.hero_subtitle.trim() : "";
-  const vmFaqs = Array.isArray(vm.faqs)
-    ? (vm.faqs as { question?: string; answer?: string }[])
-        .filter((f) => f?.question && f.question.trim())
-        .map((f) => ({ question: String(f.question), answer: String(f.answer ?? "") }))
-    : [];
   const cp = siteSettings.collectionPage;
   const shopAllHero = collection.handle === "all" ? siteSettings.collectionPage?.shopAllHero : undefined;
   const heroEyebrow = vmBadge || str(s, "eyebrow");
@@ -148,17 +142,6 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
             sortLabels: Object.fromEntries((cp?.sortOptions ?? []).filter((o) => o?.value).map((o) => [o.value, o.label ?? ""])),
           }}
         />
-
-        {vmFaqs.length > 0 && (
-          <div className="mt-14 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-black text-zinc-950">Frequently Asked Questions</h2>
-            <div className="space-y-3">
-              {vmFaqs.map((faq, idx) => (
-                <FaqItem key={idx} question={faq.question} answer={faq.answer} />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

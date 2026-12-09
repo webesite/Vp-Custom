@@ -93,6 +93,7 @@ export interface SaveProductInput {
   vape: Record<string, unknown>;
   vapeDeleteKeys: string[];
   faqs: { question: string; answer: string; position: number }[];
+  contentHtml?: string;
   reviews: { id?: string; author: string; rating: number; title: string; body: string; verified: boolean }[];
   relatedHandles: string[];
   addonHandles?: string[];
@@ -313,6 +314,11 @@ export async function saveProductEditorAction(
         await upsertMf("vape", "faqs", "json", JSON.stringify(input.faqs));
       } else {
         await c.query("DELETE FROM metafields WHERE owner_type = 'product' AND owner_id = $1 AND namespace = 'vape' AND key = 'faqs'", [pid]);
+      }
+
+      if (input.contentHtml !== undefined) {
+        if (input.contentHtml.trim()) await upsertMf("vape", "content_html", "multi_line_text_field", input.contentHtml.trim());
+        else await c.query("DELETE FROM metafields WHERE owner_type = 'product' AND owner_id = $1 AND namespace = 'vape' AND key = 'content_html'", [pid]);
       }
 
       // 8. Related products -> custom.related_products (list.product_reference)

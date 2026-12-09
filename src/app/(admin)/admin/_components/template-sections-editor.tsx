@@ -6,6 +6,7 @@ import type { EditorFieldDef, EditorSectionItem } from "@/lib/admin/template-edi
 import { saveTemplateSectionDataAction } from "../content/template-editor-actions";
 import { Field, ImageInput, Toggle, inputCls } from "./kit";
 import { RichText } from "./rich-text";
+import { HtmlContentField } from "./html-content";
 
 function FieldControl({
   field,
@@ -24,6 +25,14 @@ function FieldControl({
       <div className="pt-1">
         <Toggle checked={Boolean(value)} onChange={(v) => onChange(v)} label={field.label} />
       </div>
+    );
+  }
+
+  if (t === "html") {
+    return (
+      <Field label={field.label} hint={field.info} className="sm:col-span-2">
+        <HtmlContentField value={strVal} onChange={(html) => onChange(html)} />
+      </Field>
     );
   }
 

@@ -7,6 +7,7 @@ import {
   ArrowLeft, Check, Copy, ExternalLink, GripVertical, ImagePlus, Loader2, Plus, Search, Star, Trash2, Upload, X,
 } from "lucide-react";
 import { RichText } from "../../_components/rich-text";
+import { HtmlContentField } from "../../_components/html-content";
 import { Toggle } from "../../_components/kit";
 import type { AdminProductDetail, AdminProductFeatureCard, EditorContext } from "./data";
 import { deleteProductEditorAction, saveProductEditorAction, searchRelatedProductsAction } from "./actions";
@@ -379,6 +380,7 @@ export function ProductForm({
   const [faqs, setFaqs] = useState<{ id?: string; question: string; answer: string }[]>(
     (src?.faqs || []).map((f) => ({ id: duplicateOf ? undefined : f.id, question: f.question, answer: f.answer })),
   );
+  const [contentHtml, setContentHtml] = useState<string>(src?.contentHtml || "");
   const [reviews, setReviews] = useState<{ id?: string; author: string; rating: number; title: string; body: string; verified: boolean }[]>(
     (src?.reviews || []).map((r) => ({
       id: duplicateOf ? undefined : r.id,
@@ -421,7 +423,7 @@ export function ProductForm({
   }, [
     title, handle, description, status, vendor, productType, tags, seoTitle, seoDescription,
     collectionIds, media, options, rows, specs, customSpecs, featuredSpecKeys, nicotineOptions,
-    flavors, featureCards, faqs, reviews, related, addons,
+    flavors, featureCards, faqs, contentHtml, reviews, related, addons,
   ]);
 
   useEffect(() => {
@@ -604,6 +606,7 @@ export function ProductForm({
       deleteMediaIds,
       vape,
       vapeDeleteKeys,
+      contentHtml,
       faqs: faqs.filter((f) => f.question.trim()).map((f, i) => ({ question: f.question, answer: f.answer, position: i })),
       reviews: reviews.map((rv) => ({
         id: rv.id,
@@ -1046,7 +1049,7 @@ export function ProductForm({
             <span>
               <span className="block text-[15px] font-semibold text-slate-800">{more ? "Hide more options" : "More options"}</span>
               <span className="block text-xs text-slate-400">
-                Specifications, FAQs ({faqs.length}), reviews ({reviews.length}), Google listing (SEO), related products — only if you need them.
+                Specifications, page content, reviews ({reviews.length}), Google listing (SEO), related products — only if you need them.
               </span>
             </span>
             <span className={`text-xl text-slate-400 transition ${more ? "rotate-180" : ""}`}>⌄</span>
@@ -1513,24 +1516,9 @@ export function ProductForm({
                 </div>
               </Panel>
 
-              {/* FAQs */}
-              <Panel title={`Product FAQs (${faqs.length})`} desc="Questions and answers shown on this product's page.">
-                <div className="space-y-3">
-                  {faqs.map((f, i) => (
-                    <div key={i} className="rounded-lg border border-slate-200 p-3">
-                      <div className="flex gap-2">
-                        <input value={f.question} onChange={(e) => setFaqs((l) => l.map((x, j) => (j === i ? { ...x, question: e.target.value } : x)))} placeholder="Question" className={`${inputCls} font-medium`} />
-                        <button type="button" onClick={() => setFaqs((l) => l.filter((_, j) => j !== i))} className="rounded-md p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label="Remove FAQ"><Trash2 size={16} /></button>
-                      </div>
-                      <div className="mt-2">
-                        <RichText value={f.answer} onChange={(html) => setFaqs((l) => l.map((x, j) => (j === i ? { ...x, answer: html } : x)))} minHeight={70} placeholder="Answer" />
-                      </div>
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => setFaqs((l) => [...l, { question: "", answer: "" }])} className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline">
-                    <Plus size={15} /> Add FAQ
-                  </button>
-                </div>
+              {/* Page content */}
+              <Panel title="Page content" desc="Clean article shown on this product's page: headings, text, tables and images.">
+                <HtmlContentField value={contentHtml} onChange={setContentHtml} />
               </Panel>
 
               {/* SEO */}

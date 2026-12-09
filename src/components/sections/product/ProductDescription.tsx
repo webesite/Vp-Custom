@@ -4,7 +4,6 @@ import { str, bool } from "@/lib/theme/settings";
 import { getT } from "@/lib/theme/i18n";
 import { metafieldTag, type MetaObject, type MfImage } from "@/lib/data/metafields";
 import { ReadMore } from "@/components/ui/ReadMore";
-import { FaqItem } from "@/components/ui/FaqItem";
 import { getSiteSettings } from "@/lib/data/site-config";
 import { FeatureCard, type FeatureCardProps } from "./FeatureCard";
 import { DescTabsControl } from "./DescTabsControl";
@@ -41,20 +40,6 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
   const [t, siteSettings] = await Promise.all([getT(), getSiteSettings()]);
   const more = t("general.read_more");
   const less = t("general.read_less");
-  const rawFaqs = product?.metafields["vape.faqs"];
-  const legacyFaqs = Array.isArray(product?.metafields["custom.product_faq"])
-    ? (product!.metafields["custom.product_faq"] as MetaObject[])
-        .map((m) => ({
-          question: String(m.fields?.question ?? ""),
-          answer: String(m.fields?.answer ?? ""),
-        }))
-        .filter((f) => f.question.trim())
-    : [];
-  const productFaqs: { question: string; answer: string }[] = Array.isArray(rawFaqs) && rawFaqs.length
-    ? (rawFaqs as { question?: string; answer?: string }[])
-        .filter((f) => f?.question && f.question.trim())
-        .map((f) => ({ question: String(f.question), answer: String(f.answer ?? "") }))
-    : legacyFaqs;
   const adminShipping = siteSettings.productPage?.shippingText?.trim();
   const adminReturn = siteSettings.productPage?.returnText?.trim();
   const rawAdminCards = product?.metafields["vape.feature_cards"];
@@ -144,17 +129,6 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
               <div className="rounded-[2rem] border border-zinc-200 bg-white px-5 py-8 sm:p-8 lg:p-12 space-y-4 text-center sm:text-left">
                 <h3 className="text-2xl sm:text-3xl font-black text-zinc-950">{str(s, "bottom_heading")}</h3>
                 <div className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600" dangerouslySetInnerHTML={{ __html: str(s, "bottom_body") }} />
-              </div>
-            )}
-
-            {productFaqs.length > 0 && (
-              <div className="rounded-[2rem] border border-zinc-200 bg-white px-5 py-8 sm:p-8 lg:p-12 space-y-4">
-                <h3 className="text-2xl sm:text-3xl font-black text-zinc-950">Frequently Asked Questions</h3>
-                <div className="space-y-3">
-                  {productFaqs.map((faq, idx) => (
-                    <FaqItem key={idx} question={faq.question} answer={faq.answer} />
-                  ))}
-                </div>
               </div>
             )}
           </div>

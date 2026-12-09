@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { RichText } from "../../_components/rich-text";
+import { HtmlContentField } from "../../_components/html-content";
 import { Field, ImageInput, ListEditor, SaveBar, Section, Toggle, inputCls, useDirty, useSaver } from "../../_components/kit";
 import { deleteCollectionAction } from "../actions";
 import {
@@ -43,6 +44,7 @@ export interface CollectionEditorDetail {
   badge: string;
   heroSubtitle: string;
   showAsCard: boolean;
+  contentHtml: string;
   info: CollectionInfoData;
   comparison: CollectionComparisonData;
   authenticity: CollectionAuthenticityData;
@@ -88,6 +90,7 @@ export function CollectionForm({
     badge: detail.badge,
     heroSubtitle: detail.heroSubtitle,
     showAsCard: !!detail.showAsCard,
+    contentHtml: detail.contentHtml || "",
   });
   const [faqs, setFaqs] = useState<{ id?: string; question: string; answer: string }[]>(faqsIn);
   const [info, setInfo] = useState<CollectionInfoData>(detail.info);
@@ -119,6 +122,7 @@ export function CollectionForm({
         badge: f.badge,
         heroSubtitle: f.heroSubtitle,
         showAsCard: f.showAsCard,
+        contentHtml: f.contentHtml,
         faqs: faqs.map((q) => ({ question: q.question, answer: q.answer })),
         info,
         comparison,
@@ -784,42 +788,8 @@ export function CollectionForm({
             </Section>
           )}
 
-          <Section title={`FAQs (${faqs.length})`} desc="Questions shown at the bottom of this collection page.">
-            <div className="space-y-3">
-              {faqs.map((q, i) => (
-                <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/40 p-3">
-                  <div className="flex gap-2">
-                    <input
-                      value={q.question}
-                      onChange={(e) => setFaqs((l) => l.map((x, j) => (j === i ? { ...x, question: e.target.value } : x)))}
-                      placeholder="Question"
-                      className={`${inputCls} font-medium`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setFaqs((l) => l.filter((_, j) => j !== i))}
-                      className="rounded-md p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                      aria-label="Remove question"
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                  </div>
-                  <RichText
-                    value={q.answer}
-                    onChange={(html) => setFaqs((l) => l.map((x, j) => (j === i ? { ...x, answer: html } : x)))}
-                    minHeight={80}
-                    placeholder="Answer..."
-                  />
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => setFaqs((l) => [...l, { question: "", answer: "" }])}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline"
-              >
-                <Plus size={15} /> Add question
-              </button>
-            </div>
+          <Section title="Page content" desc="Clean article shown under the products on this collection page: headings, text, tables and images.">
+            <HtmlContentField value={f.contentHtml} onChange={(contentHtml) => set({ contentHtml })} />
           </Section>
 
           <Section title="Search engine listing">

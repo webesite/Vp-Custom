@@ -107,7 +107,6 @@ export async function SiteFooter() {
                     { title: "Home", url: "/" },
                     { title: "Shop", url: "/collections/all" },
                     { title: "About Us", url: "#features" },
-                    { title: "FAQ", url: "#faq" },
                     { title: "Privacy", url: linkUrl(str(s, "privacy_url"), "/") },
                     { title: "Terms", url: linkUrl(str(s, "terms_url"), "/") },
                     { title: "HTML Sitemap", url: "/pages/sitemap" },

@@ -254,6 +254,7 @@ export default async function CollectionPage({
     seoDescription: detail.seo.description || "",
     badge: mfMap.get("vm.badge") || mfMap.get("custom.badge") || String(mainSec?.settings?.eyebrow ?? ""),
     heroSubtitle: mfMap.get("vm.hero_subtitle") || mfMap.get("custom.hero_subtitle") || String(mainSec?.settings?.description ?? ""),
+    contentHtml: mfMap.get("vm.content_html") || "",
     showAsCard: (mfMap.get("vm.show_as_card") ?? mfMap.get("custom.show_as_card")) === "true",
     info,
     comparison,

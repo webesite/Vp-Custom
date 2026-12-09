@@ -97,6 +97,7 @@ export interface SaveCollectionInput {
   badge: string;
   heroSubtitle: string;
   showAsCard: boolean;
+  contentHtml?: string;
   faqs: { question: string; answer: string }[];
   info?: CollectionInfoData;
   comparison?: CollectionComparisonData;
@@ -205,6 +206,9 @@ export async function saveCollectionEditorAction(
 
       if (input.heroSubtitle.trim()) await upsertMf("hero_subtitle", "single_line_text_field", input.heroSubtitle.trim());
       else await delMf("hero_subtitle");
+
+      if (input.contentHtml?.trim()) await upsertMf("content_html", "multi_line_text_field", input.contentHtml.trim());
+      else await delMf("content_html");
 
       await upsertMf("show_as_card", "boolean", input.showAsCard ? "true" : "false");
 
