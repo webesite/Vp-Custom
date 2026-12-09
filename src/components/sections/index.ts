@@ -21,6 +21,7 @@ import PromoBanners from "./home/PromoBanners";
 import ShopByCity from "./home/ShopByCity";
 import SeoGuide from "./home/SeoGuide";
 import RichContent from "./home/RichContent";
+import BrandStrip from "./home/BrandStrip";
 import ShopCollection from "./collection/ShopCollection";
 import { Juul1CollectionGrid, Juul2CollectionGrid } from "./collection/CollectionGrid";
 import Juul1Info from "./collection/Juul1Info";
@@ -86,6 +87,7 @@ export const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   faq: Faq,
   "seo-guide": SeoGuide,
   "rich-content": RichContent,
+  "brand-strip": BrandStrip,
   "authorised-dealer": AuthorisedDealer,
   "juul-360-viewer": Juul360Viewer,
   "happy-clients": HappyClients,

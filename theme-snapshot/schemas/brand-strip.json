@@ -1,0 +1,26 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "Shop by brand",
+    "settings": [
+      { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop by brand" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Find your favourite brand" },
+      { "type": "text", "id": "view_all_label", "label": "Link text", "default": "All pod kits" },
+      { "type": "url", "id": "view_all_url", "label": "Link" },
+      { "type": "text", "id": "kits_label", "label": "Word after the kit count", "default": "kits" },
+      { "type": "text", "id": "from_label", "label": "Word before the starting price", "default": "From" }
+    ],
+    "blocks": [
+      {
+        "type": "brand",
+        "name": "Brand",
+        "settings": [
+          { "type": "collection", "id": "collection", "label": "Brand collection" },
+          { "type": "text", "id": "tagline", "label": "Best for (short)" },
+          { "type": "image_picker", "id": "logo", "label": "Logo (optional, replaces the name)" }
+        ]
+      }
+    ]
+  }
+}

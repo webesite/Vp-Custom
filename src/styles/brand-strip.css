@@ -1,0 +1,195 @@
+/* Home "Shop by brand": clean tiles with what each brand is best for, kit count and starting price. */
+
+.vp-brands {
+  background: #fff;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.75rem);
+}
+.vp-brands__in {
+  max-width: var(--site-max, 100rem);
+  margin: 0 auto;
+}
+.vp-brands__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.vp-brands__eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-brand, #10b981) 30%, #fff);
+  background: color-mix(in srgb, var(--color-brand, #10b981) 7%, #fff);
+  color: #064e3b;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.vp-brands__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0b0f0d;
+}
+.vp-brands__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #064e3b;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.vp-brands__all svg {
+  transition: transform 0.2s;
+}
+.vp-brands__all:hover svg {
+  transform: translateX(3px);
+}
+
+.vp-brands__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .vp-brands__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.vp-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 7.5rem;
+  height: 100%;
+  padding: 1rem 1rem 1rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid #e8ece9;
+  border-radius: 1.25rem;
+  background: #f8faf9;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.vp-brand:hover {
+  border-color: color-mix(in srgb, var(--color-brand, #10b981) 45%, #fff);
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -18px rgba(6, 78, 59, 0.35);
+}
+.vp-brand__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.vp-brand__name {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b0f0d;
+}
+.vp-brand__logo {
+  display: block;
+  max-width: 8rem;
+  max-height: 1.6rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.vp-brand__tag {
+  color: #4b5563;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.vp-brand__meta {
+  margin-top: 0.2rem;
+  color: #065f46;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.vp-brand__pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 5.5rem;
+}
+.vp-brand__pic img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.35s ease;
+}
+.vp-brand:hover .vp-brand__pic img {
+  transform: scale(1.08) rotate(-4deg);
+}
+.vp-brand__go {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #064e3b;
+  border: 1px solid #e8ece9;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.vp-brand:hover .vp-brand__go {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 520px) {
+  .vp-brand {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 0.9rem;
+  }
+  .vp-brand__pic {
+    display: block;
+    width: 100%;
+    height: 4.25rem;
+    overflow: hidden;
+  }
+  .vp-brand__pic img {
+    width: auto;
+    height: 100%;
+  }
+  .vp-brand__go {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-brand,
+  .vp-brand__pic img {
+    transition: none;
+  }
+}
