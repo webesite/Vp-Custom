@@ -40,6 +40,7 @@ import ProductRecommendations from "./product/ProductRecommendations";
 import ProductReviews from "./product/ProductReviews";
 import CartSection from "./cart/CartSection";
 import AboutUs from "./page/AboutUs";
+import AboutProfile from "./page/AboutProfile";
 import ContactUs from "./page/ContactUs";
 import Wishlist from "./page/Wishlist";
 import WholesaleHero from "./page/WholesaleHero";
@@ -120,6 +121,7 @@ export const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   article: ArticleMain,
   "article-related-products": ArticleRelatedProducts,
   "about-us": AboutUs,
+  "about-profile": AboutProfile,
   "contact-us": ContactUs,
   wishlist: Wishlist,
   "wholesale-hero": WholesaleHero,

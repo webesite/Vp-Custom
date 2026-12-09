@@ -1,4 +1,5 @@
 import type { SectionProps } from "../index";
+import { ABOUT_URL, getAboutAuthorName } from "@/lib/data/about";
 import { str, bool, imageUrl } from "@/lib/theme/settings";
 import { getT } from "@/lib/theme/i18n";
 import { env } from "@/core/config/env";
@@ -47,9 +48,10 @@ export default async function ArticleMain({ section, ctx }: SectionProps) {
   const blog = ctx?.blog;
   if (!article || !blog) return null;
   const t = await getT();
-  const [authors, mfMap] = await Promise.all([
+  const [authors, mfMap, aboutAuthor] = await Promise.all([
     getBlogAuthors(),
     resolveMetafields("article", [article.id], ["vm.quick_answer"]),
+    getAboutAuthorName().catch(() => null),
   ]);
   const quickAnswer = String(mfMap.get(article.id)?.["vm.quick_answer"] ?? "").trim();
   const authorName = article.author.trim();
@@ -57,6 +59,7 @@ export default async function ArticleMain({ section, ctx }: SectionProps) {
   const authorProfile = authorName
     ? authors.find((a) => a.name.trim().toLowerCase() === authorName.toLowerCase() || a.slug.trim().toLowerCase() === authorSlug)
     : undefined;
+  const authorUrl = aboutAuthor && aboutAuthor.trim().toLowerCase() === authorName.toLowerCase() ? ABOUT_URL : "";
   const shareUrl = `${env.SITE_URL.replace(/\/$/, "")}${article.url}`;
   const authorInitial = authorName.slice(0, 1).toUpperCase();
   const img = article.image;
@@ -120,7 +123,11 @@ export default async function ArticleMain({ section, ctx }: SectionProps) {
                     <span className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black text-white bg-zinc-950">{authorInitial}</span>
                   )}
                   <span className="flex flex-col text-left">
-                    <span className="text-sm font-bold text-zinc-950">{authorProfile?.name || article.author}</span>
+                    {authorUrl ? (
+                      <a href={authorUrl} rel="author" className="text-sm font-bold text-zinc-950 no-underline hover:text-brand transition-colors">{authorProfile?.name || article.author}</a>
+                    ) : (
+                      <span className="text-sm font-bold text-zinc-950">{authorProfile?.name || article.author}</span>
+                    )}
                     <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">{authorProfile?.role || t("blog.written_by")}</span>
                   </span>
                   <span className="hidden sm:block w-px h-8 bg-zinc-200"></span>

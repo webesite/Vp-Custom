@@ -9,6 +9,7 @@ import { stripHtml, getBlogArticles, type StoreArticle, type StoreBlog, type Sto
 import type { ProductPage } from "@/lib/data/product";
 import type { CollectionPage } from "@/lib/data/collection";
 import type { MetaObject } from "@/lib/data/metafields";
+import { ABOUT_URL, findAuthor, getAboutAuthorName, getBusinessFacts } from "@/lib/data/about";
 
 /**
  * Port of snippets/seo-schema.liquid (rendered in layout/theme.liquid for every page type).
@@ -57,6 +58,31 @@ const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
+/** The shop's real profiles, as linked in the footer. */
+async function sameAsLinks(phone: string): Promise<string[]> {
+  const f = await getBusinessFacts().catch(() => null);
+  const links = (f?.socials ?? []).map((l) => l.url);
+  links.push(f?.whatsapp || `https://wa.me/${phone.replace(/[+ -]/g, "")}`);
+  return [...new Set(links)];
+}
+
+/** An article author as a schema.org entity: a team is an Organization, a person a Person; the About profile is their page. */
+async function authorEntity(name: string, c: Awaited<ReturnType<typeof common>>): Promise<Json> {
+  const display = name.trim() || c.name;
+  const [rec, aboutName] = await Promise.all([findAuthor(display), getAboutAuthorName()]);
+  const isProfiled = !!aboutName && aboutName.trim().toLowerCase() === display.toLowerCase();
+  const isTeam = /\bteam\b/i.test(display) || display.toLowerCase() === c.name.toLowerCase();
+  const out: Json = { "@type": isTeam ? "Organization" : "Person", name: rec?.name || display };
+  if (isProfiled) out.url = `${c.domain}${ABOUT_URL}`;
+  if (rec?.role) out[isTeam ? "description" : "jobTitle"] = rec.role;
+  if (rec?.photo) out[isTeam ? "logo" : "image"] = c.abs(rec.photo);
+  if (rec?.expertise?.length) out.knowsAbout = rec.expertise;
+  if (rec?.links?.length) out.sameAs = rec.links.map((l) => l.url);
+  if (isTeam) out.parentOrganization = { "@id": `${c.domain}/#organization` };
+  else out.worksFor = { "@id": `${c.domain}/#organization` };
+  return out;
+}
+
 /* --------------------------------- home ---------------------------------- */
 
 export async function homeJsonLd(): Promise<Json[]> {
@@ -94,7 +120,7 @@ export async function homeJsonLd(): Promise<Json[]> {
       address: ADDRESS,
       geo: GEO,
       contactPoint: [{ "@type": "ContactPoint", telephone: c.phone, email: c.email, contactType: "customer service", areaServed: "AE", availableLanguage: ["en", "ar"] }],
-      sameAs: ["https://www.facebook.com/vappods.ae", "https://www.instagram.com/vappods.ae", "https://tiktok.com/@vappods.ae", `https://wa.me/${c.phone.replace(/[+ -]/g, "")}`],
+      sameAs: await sameAsLinks(c.phone),
     },
     {
       "@context": "https://schema.org",
@@ -260,7 +286,7 @@ export async function articleJsonLd(blog: StoreBlog, a: StoreArticle): Promise<J
       image: [a.image ? c.abs(imageUrl(a.image.url, 1200)) : c.logo],
       datePublished: shopTimeZ(a.publishedAt),
       dateModified: shopTimeZ(a.updatedAt || a.publishedAt),
-      author: { "@type": "Person", name: a.author || c.name },
+      author: await authorEntity(a.author, c),
       publisher: { "@type": "Organization", "@id": `${c.domain}/#organization`, name: c.name, logo: { "@type": "ImageObject", url: c.logo } },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     },
@@ -297,10 +323,33 @@ export async function pageJsonLd(page: StorePage): Promise<Json[]> {
       "@id": `${url}#webpage`,
       url,
       name: page.title,
-      description: truncateWords(stripHtml(page.bodyHtml), 35),
+      description: truncateWords(stripHtml(page.bodyHtml), 35) || page.seo.description || undefined,
       publisher: { "@type": "Organization", "@id": `${c.domain}/#organization`, name: c.name },
     },
   ];
+  const aboutName = page.handle.includes("about") ? await getAboutAuthorName() : null;
+  if (aboutName) {
+    const team = await authorEntity(aboutName, c);
+    Object.assign(out[0], {
+      about: { "@id": `${c.domain}/#organization` },
+      mainEntity: { ...team, "@id": `${url}#team` },
+      inLanguage: "en",
+    });
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${c.domain}/#organization`,
+      name: c.name,
+      url: c.domain,
+      logo: c.logo,
+      email: c.email,
+      telephone: c.phone,
+      address: ADDRESS,
+      areaServed: "AE",
+      knowsAbout: (team.knowsAbout as string[] | undefined) ?? undefined,
+      sameAs: await sameAsLinks(c.phone),
+    });
+  }
   if (page.handle.includes("contact")) {
     out.push({
       "@context": "https://schema.org",

@@ -80,3 +80,19 @@ export function formatArticleDate(iso: string) {
   if (!iso || Number.isNaN(new Date(iso).getTime())) return "";
   return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dubai", month: "short", day: "2-digit", year: "numeric" }).format(new Date(iso));
 }
+
+/** Published articles by one author (byline match, case-insensitive), newest first, plus their total. */
+export const getAuthorArticles = cached(
+  async (author: string, limit: number): Promise<{ total: number; articles: ArticleCard[] }> => {
+    const name = author.trim();
+    if (!name) return { total: 0, articles: [] };
+    const where = `${PUBLISHED} AND lower(trim(a.author)) = lower($1)`;
+    const [count, rows] = await Promise.all([
+      sql<{ n: string }>(`SELECT count(*)::text AS n FROM articles a WHERE ${where}`, [name]),
+      sql<ArticleRow>(`${ARTICLE_SELECT} WHERE ${where} ORDER BY a.published_at DESC, a.id DESC LIMIT $2`, [name, limit]),
+    ]);
+    return { total: Number(count[0]?.n ?? 0), articles: rows.map(toArticleCard) };
+  },
+  "author-articles",
+  [TAGS.blogs],
+);

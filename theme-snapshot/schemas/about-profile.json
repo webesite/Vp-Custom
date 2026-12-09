@@ -1,0 +1,224 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "About: author profile",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Profile of the team (or a named expert) behind the shop. Name, role, bio, photo, expertise and profile links come from Admin → Articles → Authors when an author with this name exists; the fields below are used otherwise. Kit, brand and guide counts, contact details and the latest guides are filled in live."
+      },
+      {
+        "type": "text",
+        "id": "author",
+        "label": "Author name (must match the article byline)",
+        "default": "Vape Pods Team"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Small label",
+        "default": "About us"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Page heading (leave blank to use the author name)",
+        "default": "The team behind Vape Pods"
+      },
+      {
+        "type": "text",
+        "id": "role",
+        "label": "Role (fallback)",
+        "default": "Pod kit specialists · Dubai"
+      },
+      {
+        "type": "textarea",
+        "id": "bio",
+        "label": "Bio (fallback)"
+      },
+      {
+        "type": "image_picker",
+        "id": "photo",
+        "label": "Photo (fallback)"
+      },
+      {
+        "type": "textarea",
+        "id": "badges",
+        "label": "Trust badges (one per line)",
+        "default": "Sealed, authentic stock\nBased in Al Barsha, Dubai\nDelivery to all 7 emirates\nAdults 21+ only"
+      },
+      {
+        "type": "text",
+        "id": "cta_label",
+        "label": "Shop button",
+        "default": "Shop pod kits"
+      },
+      {
+        "type": "url",
+        "id": "cta_link",
+        "label": "Shop button link"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp button",
+        "default": "Ask us on WhatsApp"
+      },
+      {
+        "type": "header",
+        "content": "Numbers"
+      },
+      {
+        "type": "text",
+        "id": "stat_kits_label",
+        "label": "Kits label",
+        "default": "pod kits in stock"
+      },
+      {
+        "type": "text",
+        "id": "stat_brands_label",
+        "label": "Brands label",
+        "default": "brands we stock"
+      },
+      {
+        "type": "text",
+        "id": "stat_guides_label",
+        "label": "Guides label",
+        "default": "guides published"
+      },
+      {
+        "type": "text",
+        "id": "stat_hours_label",
+        "label": "Hours label",
+        "default": "open for orders & questions"
+      },
+      {
+        "type": "header",
+        "content": "Experience"
+      },
+      {
+        "type": "text",
+        "id": "experience_heading",
+        "label": "Heading",
+        "default": "What we do every day"
+      },
+      {
+        "type": "textarea",
+        "id": "experience",
+        "label": "Items (Title|Text, one per line)"
+      },
+      {
+        "type": "header",
+        "content": "Expertise and standards"
+      },
+      {
+        "type": "text",
+        "id": "expertise_heading",
+        "label": "Expertise heading",
+        "default": "Areas of expertise"
+      },
+      {
+        "type": "textarea",
+        "id": "expertise",
+        "label": "Expertise (fallback, one per line)"
+      },
+      {
+        "type": "text",
+        "id": "standards_heading",
+        "label": "Standards heading",
+        "default": "How we write our guides"
+      },
+      {
+        "type": "textarea",
+        "id": "standards",
+        "label": "Editorial standards (one per line)"
+      },
+      {
+        "type": "header",
+        "content": "Guides"
+      },
+      {
+        "type": "text",
+        "id": "guides_heading",
+        "label": "Heading",
+        "default": "Latest guides from the team"
+      },
+      {
+        "type": "range",
+        "id": "guides_count",
+        "label": "Guides to show",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "url",
+        "id": "guides_url",
+        "label": "All guides link"
+      },
+      {
+        "type": "text",
+        "id": "guides_link_label",
+        "label": "All guides label",
+        "default": "All guides"
+      },
+      {
+        "type": "header",
+        "content": "Business details"
+      },
+      {
+        "type": "text",
+        "id": "details_heading",
+        "label": "Heading",
+        "default": "Business details"
+      },
+      {
+        "type": "text",
+        "id": "details_text",
+        "label": "Intro line"
+      },
+      {
+        "type": "text",
+        "id": "trade_license",
+        "label": "Trade licence number (shown only when filled)"
+      },
+      {
+        "type": "text",
+        "id": "follow_heading",
+        "label": "Links heading",
+        "default": "Find us online"
+      },
+      {
+        "type": "text",
+        "id": "policies_heading",
+        "label": "Policies heading",
+        "default": "Policies"
+      },
+      {
+        "type": "textarea",
+        "id": "policies",
+        "label": "Policy links (Label|/url, one per line)"
+      },
+      {
+        "type": "text",
+        "id": "age_note",
+        "label": "Age note",
+        "default": "Vape Pods sells to adults aged 21 and over only."
+      },
+      {
+        "type": "text",
+        "id": "reviewed_label",
+        "label": "Reviewed label",
+        "default": "Page last reviewed"
+      },
+      {
+        "type": "text",
+        "id": "reviewed_on",
+        "label": "Last reviewed date",
+        "info": "Update this when you check the page, e.g. 10 December 2026."
+      }
+    ]
+  }
+}
