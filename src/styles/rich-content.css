@@ -9,7 +9,7 @@
 }
 /* the article sits on a clean white card */
 .vp-doc-wrap {
-  max-width: 64rem;
+  max-width: 82rem;
   margin: 0 auto;
   padding: clamp(1.5rem, 4.5vw, 3.25rem) clamp(1.25rem, 4.5vw, 3.5rem);
   border-radius: clamp(1.25rem, 2.5vw, 2rem);
@@ -17,7 +17,7 @@
   box-shadow: 0 1px 2px rgba(6, 78, 59, 0.04), 0 18px 40px -24px rgba(6, 78, 59, 0.18);
 }
 .vp-doc-wrap--wide {
-  max-width: 80rem;
+  max-width: var(--site-max, 100rem);
 }
 
 .vp-doc-head {
