@@ -1,43 +1,47 @@
 /* "Page content" section: a clean, document-style article (headings, text, lists, tables, images). */
 
 .vp-doc-sec {
-  background: #fff;
-  border-top: 1px solid #eef1ef;
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 3vw, 2.75rem);
+  background: #e6efea;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(0.75rem, 3vw, 2.75rem);
 }
 .vp-doc-sec--soft {
-  background: #f7f9f8;
+  background: #eef3f0;
 }
+/* the article sits on a clean white card */
 .vp-doc-wrap {
-  max-width: 52rem;
+  max-width: 64rem;
   margin: 0 auto;
+  padding: clamp(1.5rem, 4.5vw, 3.25rem) clamp(1.25rem, 4.5vw, 3.5rem);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(6, 78, 59, 0.04), 0 18px 40px -24px rgba(6, 78, 59, 0.18);
 }
 .vp-doc-wrap--wide {
-  max-width: 72rem;
+  max-width: 80rem;
 }
 
 .vp-doc-head {
-  text-align: center;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 .vp-doc-eyebrow {
   display: inline-block;
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.95rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-brand, #10b981) 10%, #fff);
-  color: color-mix(in srgb, var(--color-brand, #10b981) 80%, #022c22);
+  border: 1px solid color-mix(in srgb, var(--color-brand, #10b981) 35%, #fff);
+  background: color-mix(in srgb, var(--color-brand, #10b981) 7%, #fff);
+  color: #064e3b;
   font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 .vp-doc-title {
-  margin: 0.85rem 0 0;
-  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #09090b;
+  color: #064e3b;
 }
 
 /* image beside or above the text */
@@ -80,9 +84,9 @@
 /* the article itself */
 .vp-doc {
   min-width: 0;
-  color: #3f3f46;
-  font-size: 1rem;
-  line-height: 1.75;
+  color: #4b5563;
+  font-size: 0.97rem;
+  line-height: 1.8;
 }
 .vp-doc > :first-child {
   margin-top: 0;
@@ -91,12 +95,12 @@
   margin-bottom: 0;
 }
 .vp-doc h2 {
-  margin: 2.4rem 0 0.8rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: #09090b;
+  margin: 2.6rem 0 0.8rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #064e3b;
 }
 .vp-doc h3 {
   margin: 1.8rem 0 0.6rem;
@@ -244,5 +248,28 @@
   }
   .vp-doc table {
     font-size: 0.85rem;
+  }
+}
+
+/* on wide screens photos sit to the right of the text, like a magazine */
+@media (min-width: 900px) {
+  .vp-doc figure {
+    float: right;
+    width: min(16rem, 38%);
+    margin: 0.35rem 0 1.25rem 2rem;
+    padding: 0.9rem;
+  }
+  .vp-doc figure img {
+    max-height: 14rem;
+  }
+  .vp-doc h2,
+  .vp-doc .vp-doc__table,
+  .vp-doc hr {
+    clear: both;
+  }
+  .vp-doc::after {
+    content: "";
+    display: block;
+    clear: both;
   }
 }
