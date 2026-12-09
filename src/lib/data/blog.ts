@@ -77,5 +77,6 @@ export const getArticlesByRefs = cached(
 
 /** `date: '%b %d, %Y'` in the shop timezone (Asia/Dubai). */
 export function formatArticleDate(iso: string) {
+  if (!iso || Number.isNaN(new Date(iso).getTime())) return "";
   return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dubai", month: "short", day: "2-digit", year: "numeric" }).format(new Date(iso));
 }

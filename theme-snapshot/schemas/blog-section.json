@@ -54,6 +54,48 @@
         "default": "View All Articles"
       },
       {
+        "type": "text",
+        "id": "author_label",
+        "label": "Author shown on cards",
+        "default": "Vape Pods Team"
+      },
+      {
+        "type": "text",
+        "id": "featured_label",
+        "label": "Label on the front card",
+        "default": "Featured article"
+      },
+      {
+        "type": "text",
+        "id": "recommended_label",
+        "label": "Label on side cards",
+        "default": "Recommended"
+      },
+      {
+        "type": "text",
+        "id": "read_label",
+        "label": "Card button",
+        "default": "Read full guide"
+      },
+      {
+        "type": "text",
+        "id": "autoplay_on_label",
+        "label": "Auto-rotate on label",
+        "default": "Auto-rotating"
+      },
+      {
+        "type": "text",
+        "id": "autoplay_off_label",
+        "label": "Auto-rotate off label",
+        "default": "Paused"
+      },
+      {
+        "type": "text",
+        "id": "hint_label",
+        "label": "Hint under the dots",
+        "default": "Click a side card or use the arrows"
+      },
+      {
         "type": "url",
         "id": "blog_url",
         "label": "View all link (blog)"
