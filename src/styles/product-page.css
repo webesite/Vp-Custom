@@ -730,3 +730,15 @@
 
 /* sticky needs html/body to clip, not hide, sideways overflow (hidden makes body a scroll box) */
 html, body { overflow-x: clip !important; }
+
+/* stars + stock on the left, share buttons on the right; "PRICE:" label */
+.vp-pd__meta { justify-content: space-between; }
+.vp-pd__stock { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.vp-pd__share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.vp-pd__share > span { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #52525b; margin-right: 4px; }
+.vp-pd__share a, .vp-pd__share button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 8px; background: #f4f4f5; font-size: 12.5px; font-weight: 600; color: #3f3f46; transition: background .15s, color .15s; }
+.vp-pd__share a:hover, .vp-pd__share button:hover { background: #e7f6ef; color: var(--color-brand, #059669); }
+.vp-pd__share svg { width: 14px; height: 14px; }
+.vp-pd__price { align-items: center; margin-top: 14px; }
+.vp-pd__price-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #18181b; }
+@media (max-width: 639px) { .vp-pd__share { margin-left: 0; width: 100%; } .vp-pd__share a, .vp-pd__share button { padding: 0 9px; } }

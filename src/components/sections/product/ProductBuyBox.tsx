@@ -186,6 +186,12 @@ const SWATCH: [RegExp, string][] = [
   [/brown|mocha|bronze|cocoa/i, "#92400e"],
 ];
 /** Icons for the key spec cards. */
+const SHARE = {
+  fb: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
+  x: "M4 4l16 16M20 4 4 20",
+  wa: "M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21",
+  link: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
+};
 const HEART_D = "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z";
 const BAG_D = "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0";
 const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
@@ -210,6 +216,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
   const [zoom, setZoom] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [quick, setQuick] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const quickAdd = async (variantId: string) => {
     if (quick) return;
     setQuick(variantId);
@@ -337,6 +344,19 @@ export function ProductBuyBox(p: BuyBoxProps) {
 
   const waText = encodeURIComponent(`Hi, I'd like to order:\n${p.title}${selectionText ? ` (${selectionText})` : ""} x ${qty}\n${p.pageUrl}`);
   const current = images[slide] ?? images[0];
+  // price range across in-stock variants (e.g. 1 pc vs box of 10), shown until there is a single price
+  const prices = p.variants.map((v) => v.price).filter((n) => n > 0);
+  const lo = prices.length ? Math.min(...prices) : 0;
+  const hi = prices.length ? Math.max(...prices) : 0;
+  const priceRange = hi > lo ? `${money(lo)} – ${money(hi)}` : null;
+  const shareUrl = p.pageUrl;
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
   // delivery / payment perks: under the photo on desktop, under the buttons on phones
   const badgeList = (where: string) =>
     p.badges.length > 0 && (
@@ -415,10 +435,18 @@ export function ProductBuyBox(p: BuyBoxProps) {
             <i aria-hidden="true" />
             {!variant ? "Choose an option" : !available ? p.labels.soldOut : low ? `Only ${stockLeft} left` : "In stock"}
           </span>
+          <div className="vp-pd__share">
+            <span>Share:</span>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer"><Svg d={SHARE.fb} />Facebook</a>
+            <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(p.title)}`} target="_blank" rel="noopener noreferrer"><Svg d={SHARE.x} />Twitter</a>
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${p.title} ${shareUrl}`)}`} target="_blank" rel="noopener noreferrer"><Svg d={SHARE.wa} />WhatsApp</a>
+            <button type="button" onClick={copyLink}><Svg d={SHARE.link} />{copied ? "Copied!" : "Copy link"}</button>
+          </div>
         </div>
 
         <div className="vp-pd__price">
-          <span className="vp-pd__now">{money(price)}</span>
+          <small className="vp-pd__price-label">Price:</small>
+          <span className="vp-pd__now">{priceRange ?? money(price)}</span>
           {compare > 0 && <s className="vp-pd__was">{money(compare)}</s>}
           {compare > 0 && <span className="vp-pd__save">Save {money(compare - price)}</span>}
         </div>
