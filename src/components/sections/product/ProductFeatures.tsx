@@ -19,23 +19,20 @@ export default async function ProductFeatures({ section }: SectionProps) {
     ? adminBadges.map((b, i) => ({ key: `badge-${i}`, title: b.title, text: b.sub || "" }))
     : orderedBlocks(section).map((b) => ({ key: b.id, title: str(b.settings, "title"), text: str(b.settings, "text") }));
 
+  // one slim white bar under the product card: icon + title + line, divided into four
   return (
-    <section className="py-14 md:py-20 border-t border-zinc-200 bg-white text-zinc-900" style={{ ["--color-brand" as string]: "#10b981" }}>
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="rounded-3xl border border-zinc-200 bg-zinc-50 px-4 py-4 sm:p-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-            {items.map((item, i) => (
-              <div key={item.key} className="p-5 rounded-2xl flex flex-col items-center text-center gap-3 transition-colors bg-white border border-zinc-200 hover:border-zinc-300 sm:items-start sm:text-left">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-brand to-brand-dark shadow-lg shadow-brand/20 text-white">{ICONS[i % 4]}</div>
-                <div>
-                  <h4 className="text-sm font-bold mb-1 text-zinc-900">{item.title}</h4>
-                  <p className="text-xs font-medium text-zinc-500">{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+    <section className="vp-pf">
+      <ul className="vp-pf__bar">
+        {items.map((item, i) => (
+          <li key={item.key}>
+            <span className="vp-pf__ico">{ICONS[i % 4]}</span>
+            <span>
+              <b>{item.title}</b>
+              {item.text && <small>{item.text}</small>}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
