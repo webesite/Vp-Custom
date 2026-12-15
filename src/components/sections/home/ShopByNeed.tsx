@@ -72,9 +72,8 @@ export default async function ShopByNeed({ section }: SectionProps) {
             )}
             <div className="vp-grid vp-need__grid">
               {list.slice(0, limit).map(([p, sp]) => (
-                <div key={p.id} className={`vp-need__item${p.compareAtPrice > p.price ? " has-badge" : ""}`}>
-                  {sp.battery && <span className="vp-need__spec">{sp.battery.toLocaleString("en-US")} {mahLabel}</span>}
-                  <ProductCardMini product={p} money={money} addLabel={addLabel} />
+                <div key={p.id} className="vp-need__item">
+                  <ProductCardMini product={p} money={money} addLabel={addLabel} spec={sp.battery ? `${sp.battery.toLocaleString("en-US")} ${mahLabel} battery` : undefined} />
                 </div>
               ))}
             </div>

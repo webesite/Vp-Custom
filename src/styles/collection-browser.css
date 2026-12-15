@@ -661,3 +661,16 @@ details:not([open]) > summary.vp-cb-group__title::after { transform: rotate(-45d
   .vp-col__facts li:nth-child(n + 3) { display: none; }
   .vp-col__banner-copy { max-width: 56%; }
 }
+
+/* phones: shorter banner — crop the empty top of the mobile image, keep the kits */
+@media (max-width: 767px) {
+  .vp-col__banner.has-image { aspect-ratio: 750 / 440; }
+  .vp-col__banner-pic img { object-position: center bottom; }
+  .vp-col__banner-copy { padding: 16px 16px; max-width: 54%; gap: 5px; }
+  .vp-col__banner .vp-col__title { font-size: 1.45rem; }
+  .vp-col__banner .vp-col__eyebrow { font-size: 10px; }
+  .vp-col__logo { height: 28px; padding: 4px 8px; border-radius: 8px; }
+  .vp-col__logo img { height: 18px; }
+  .vp-col__facts { margin-top: 2px; gap: 4px; }
+  .vp-col__facts li { font-size: 10.5px; padding: 3px 8px; }
+}

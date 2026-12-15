@@ -22,3 +22,11 @@
 }
 /* keep clear of the card's discount badge */
 .vp-need__item.has-badge .vp-need__spec { top: 2.85rem; }
+/* key spec as a small line under the title (keeps the photo clear) */
+.vp-card__spec {
+  display: inline-flex; align-items: center; gap: 0.3rem; margin: 0.1rem 0 0.35rem; font-size: 0.75rem; font-weight: 700; color: #047857;
+}
+.vp-card__spec::before {
+  content: ""; width: 0.5rem; height: 0.7rem; border: 1.5px solid currentColor; border-radius: 2px;
+  background: linear-gradient(to top, currentColor 55%, transparent 55%);
+}

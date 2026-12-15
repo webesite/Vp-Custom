@@ -11,11 +11,14 @@ export function ProductCardMini({
   money,
   addLabel,
   soldOutLabel = "Sold out",
+  spec,
 }: {
   product: CardProduct;
   money: (n: number) => string;
   addLabel: string;
   soldOutLabel?: string;
+  /** Short key spec shown under the title (e.g. "1,600 mAh battery"). */
+  spec?: string;
 }) {
   const v = product.variant;
   const hasCompare = product.compareAtPrice > product.price;
@@ -47,6 +50,7 @@ export function ProductCardMini({
         <h3 className="vp-card__title">
           <Link href={product.url}>{product.title}</Link>
         </h3>
+        {spec && <p className="vp-card__spec">{spec}</p>}
         <div className="vp-card__price">
           <span className="vp-card__now">{money(product.price)}</span>
           {hasCompare && <s className="vp-card__was">{money(product.compareAtPrice)}</s>}

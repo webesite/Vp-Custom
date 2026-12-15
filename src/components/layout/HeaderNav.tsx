@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useCart } from "@/components/cart/CartContext";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
+import { HeaderSearch } from "./HeaderSearch";
 
 export type NavLink = { title: string; url: string; items: { title: string; url: string }[] };
 
@@ -20,7 +22,16 @@ type Props = {
   ctaLabel: string;
   ctaUrl: string;
   wishlistLabel: string;
+  /** Contact shortcuts in the mobile menu (footer WhatsApp link, contact page phone). */
+  whatsapp?: string;
+  phone?: string;
+  hours?: string;
 };
+const SEARCH = ["m21 21-4.3-4.3", "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"];
+const HEART = ["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"];
+const CHAT = ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z"];
+const PHONE = ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"];
+const USER = ["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"];
 
 const FALLBACK_LINKS: NavLink[] = [
   { title: "Pod Kits", url: "/collections/all", items: [] },
@@ -48,10 +59,23 @@ function initials(title: string) {
 export function HeaderNav(p: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
   const [hidden, setHidden] = useState(false);
   const [mega, setMega] = useState<number | null>(null);
   const [sub, setSub] = useState<number | null>(null);
   const lastY = useRef(0);
+  const searchingRef = useRef(false);
+  searchingRef.current = searching;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { count: cartCount, openDrawer } = useCart();
   const { count: wishCount } = useWishlist();
@@ -61,7 +85,7 @@ export function HeaderNav(p: Props) {
     lastY.current = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (y > lastY.current && y > 50) {
+      if (y > lastY.current && y > 50 && !searchingRef.current) {
         setHidden(true);
         setOpen(false);
         setMega(null);
@@ -72,6 +96,7 @@ export function HeaderNav(p: Props) {
       if (e.key === "Escape") {
         setMega(null);
         setOpen(false);
+        setSearching(false);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -85,7 +110,17 @@ export function HeaderNav(p: Props) {
   useEffect(() => {
     setOpen(false);
     setMega(null);
+    setSearching(false);
   }, [pathname]);
+  const openSearch = () => {
+    setOpen(false);
+    setMega(null);
+    setSearching((x) => !x);
+  };
+  // brand links from the menu (e.g. Pod Kits → Vaporesso, OXVA…) as search shortcuts
+  const popular = (links.find((l) => l.items.length) ?? { items: [] }).items.slice(0, 8);
+  const waHref = p.whatsapp && /^https:\/\//.test(p.whatsapp) ? p.whatsapp : "";
+  const telHref = p.phone ? `tel:${p.phone.replace(/[^+\d]/g, "")}` : "";
 
   const path = (url: string) => url.split(/[?#]/)[0];
   const isActive = (l: { url: string; items?: { url: string }[] }) =>
@@ -115,7 +150,7 @@ export function HeaderNav(p: Props) {
     <nav
       id={`header-${p.sectionId}`}
       data-scroll-hide
-      className={`header-nav vp-hd fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50${hidden ? " is-hidden" : ""}${open ? " is-open" : ""}`}
+      className={`header-nav vp-hd fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50${hidden ? " is-hidden" : ""}${searching ? " is-open" : ""}`}
       onMouseLeave={closeMegaSoon}
     >
       <div className="vp-hd__bar">
@@ -167,16 +202,26 @@ export function HeaderNav(p: Props) {
         </ul>
 
         <div className="vp-hd__actions">
-          <Link href="/pages/wishlist" data-wishlist-count-link className="vp-hd__icon" aria-label={p.wishlistLabel}>
-            <Icon d={["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"]} />
+          <button type="button" className={`vp-hd__icon vp-hd__sbtn${searching ? " is-on" : ""}`} aria-label="Search" aria-expanded={searching} onClick={openSearch}>
+            <Icon d={SEARCH} />
+          </button>
+          <Link href="/account" className="vp-hd__icon vp-hd__wish" aria-label="My account">
+            <Icon d={USER} />
+          </Link>
+          <Link href="/pages/wishlist" data-wishlist-count-link className="vp-hd__icon vp-hd__wish" aria-label={p.wishlistLabel}>
+            <Icon d={HEART} />
             <span data-wishlist-count className="vp-hd__count" hidden={wishCount === 0}>
               {wishCount}
             </span>
           </Link>
 
+          <Link href="/account" className="vp-hd__icon vp-hd__macct" aria-label="My account">
+            <Icon d={USER} />
+          </Link>
           <a
             href="/cart"
             data-cart-toggle
+            data-cart-btn
             onClick={(e) => {
               e.preventDefault();
               openDrawer();
@@ -202,7 +247,10 @@ export function HeaderNav(p: Props) {
             data-menu-toggle
             aria-expanded={open}
             aria-controls={`header-drawer-${p.sectionId}`}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => {
+              setSearching(false);
+              setOpen((o) => !o);
+            }}
             className="vp-hd__icon vp-hd__burger"
             aria-label={open ? "Close menu" : "Menu"}
           >
@@ -210,6 +258,21 @@ export function HeaderNav(p: Props) {
           </button>
         </div>
       </div>
+
+      {/* phones: second row with wishlist and an always-visible search bar */}
+      {!searching && !open && (
+        <div className="vp-hd__mrow">
+          <button type="button" className="vp-hd__msearch" onClick={openSearch}>
+            <Icon d={SEARCH} className="vp-hd__svg vp-hd__svg--sm" />
+            <span>Search pod kits, brands…</span>
+            <span className="vp-hd__msearch-go" aria-hidden="true">
+              <Icon d={SEARCH} className="vp-hd__svg vp-hd__svg--sm" />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {searching && <HeaderSearch onClose={() => setSearching(false)} popular={popular} />}
 
       {/* desktop mega menu: the sub-links of the hovered menu item (admin → Menus) */}
       <div
@@ -260,54 +323,98 @@ export function HeaderNav(p: Props) {
         )}
       </div>
 
-      {/* mobile drawer */}
-      <div id={`header-drawer-${p.sectionId}`} data-mobile-drawer hidden={!open} className="vp-hd__drawer">
-        <ul>
-          {links.map((link, i) => {
-            const active = isActive(link);
-            if (!link.items.length) {
-              return (
-                <li key={i}>
-                  <Link href={link.url} aria-current={active ? "page" : undefined} className={`vp-hd__row${active ? " is-active" : ""}`}>
-                    {link.title}
-                    <Icon d={["m9 18 6-6-6-6"]} className="vp-hd__svg vp-hd__svg--sm vp-hd__row-icon" />
+    </nav>
+    {mounted &&
+      createPortal(
+        <div id={`header-drawer-${p.sectionId}`} data-mobile-drawer className={`vp-mm${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
+          <button type="button" className="vp-mm__scrim" aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} />
+          <div className="vp-mm__panel" role="dialog" aria-modal="true" aria-label="Menu">
+            <div className="vp-mm__head">
+              <span>MENU</span>
+              <button type="button" className="vp-mm__close" onClick={() => setOpen(false)} aria-label="Close menu">
+                <Icon d={["M18 6 6 18", "m6 6 12 12"]} />
+              </button>
+            </div>
+            <div className="vp-mm__body">
+              <ul className="vp-mm__list">
+                {!links.some((l) => l.url === "/") && (
+                  <li>
+                    <Link href="/" className="vp-mm__bar">Home</Link>
+                  </li>
+                )}
+                {links.map((link, i) => {
+                  const active = isActive(link);
+                  if (!link.items.length)
+                    return (
+                      <li key={i}>
+                        <Link href={link.url} aria-current={active ? "page" : undefined} className={`vp-mm__bar${active ? " is-active" : ""}`}>
+                          {link.title}
+                        </Link>
+                      </li>
+                    );
+                  const expanded = sub === i;
+                  return (
+                    <li key={i}>
+                      <button type="button" className={`vp-mm__bar${active ? " is-active" : ""}`} aria-expanded={expanded} onClick={() => setSub(expanded ? null : i)}>
+                        {link.title}
+                        <Icon d={CHEVRON} className={`vp-hd__svg vp-hd__svg--sm vp-mm__chev${expanded ? " is-up" : ""}`} />
+                      </button>
+                      {expanded && (
+                        <ul className="vp-mm__sub">
+                          {link.items.map((c, j) => (
+                            <li key={j}>
+                              <Link href={c.url} className={path(c.url) === pathname ? "is-current" : ""}>{c.title}</Link>
+                            </li>
+                          ))}
+                          {!link.url.startsWith("#") && (
+                            <li>
+                              <Link href={link.url} className="vp-mm__all">View all {link.title}</Link>
+                            </li>
+                          )}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="vp-mm__extra">
+                <div className="vp-mm__acct">
+                  <Link href="/account" className="vp-mm__acct-main">
+                    <span className="vp-mm__acct-ico"><Icon d={USER} /></span>
+                    <span>
+                      <strong>My account</strong>
+                      <small>Sign in · track orders</small>
+                    </span>
                   </Link>
-                </li>
-              );
-            }
-            const expanded = sub === i;
-            return (
-              <li key={i}>
-                <button type="button" className={`vp-hd__row${active || expanded ? " is-active" : ""}`} aria-expanded={expanded} onClick={() => setSub(expanded ? null : i)}>
-                  {link.title}
-                  <Icon d={CHEVRON} className={`vp-hd__svg vp-hd__svg--sm vp-hd__row-icon${expanded ? " is-up" : ""}`} />
-                </button>
-                {expanded && (
-                  <div className="vp-hd__subgrid">
-                    {link.items.map((c, j) => (
-                      <Link key={j} href={c.url} className="vp-hd__chip">
-                        {c.title}
-                      </Link>
-                    ))}
-                    {!link.url.startsWith("#") && (
-                      <Link href={link.url} className="vp-hd__chip vp-hd__chip--all">
-                        View all
-                      </Link>
+                  <Link href="/pages/wishlist" className="vp-mm__acct-wish" aria-label={`Wishlist${wishCount ? ` (${wishCount})` : ""}`}>
+                    <Icon d={HEART} />
+                    {wishCount > 0 && <span className="vp-mm__badge">{wishCount}</span>}
+                  </Link>
+                </div>
+                {(waHref || telHref) && (
+                  <div className="vp-mm__help">
+                    {waHref && (
+                      <a href={waHref} target="_blank" rel="noopener noreferrer" className="vp-mm__pill vp-mm__pill--wa">
+                        <Icon d={CHAT} className="vp-hd__svg vp-hd__svg--sm" />
+                        WhatsApp
+                      </a>
+                    )}
+                    {telHref && (
+                      <a href={telHref} className="vp-mm__pill">
+                        <Icon d={PHONE} className="vp-hd__svg vp-hd__svg--sm" />
+                        Call us
+                      </a>
                     )}
                   </div>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-        {p.ctaLabel && (
-          <Link href={p.ctaUrl} className="vp-hd__cta vp-hd__cta--block">
-            {p.ctaLabel}
-            <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
-          </Link>
-        )}
-      </div>
-    </nav>
+                {p.hours && <p className="vp-mm__hours">Open {p.hours}</p>}
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }

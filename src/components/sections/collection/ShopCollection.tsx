@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { SectionProps } from "../index";
 import { imageUrl, refHandle, str } from "@/lib/theme/settings";
-import { getTemplate, orderedBlocks } from "@/lib/theme/store";
+import { orderedBlocks } from "@/lib/theme/store";
+import { getBrandLogos } from "@/lib/data/brand-logos";
 import { formatMoney } from "@/lib/money-format";
 import { getMoneyFormats } from "@/lib/data/shop";
 import { parseGid, sql } from "@/lib/db";
@@ -52,18 +53,6 @@ async function optionValues(ids: number[]) {
   return out;
 }
 const isColour = (name: string) => /^colou?rs?$/i.test(name.trim());
-
-/** Brand logo set on the home "Shop by brand" strip for this collection, if any. */
-async function brandLogo(handle: string): Promise<string> {
-  const t = await getTemplate("index").catch(() => null);
-  for (const sec of Object.values(t?.sections ?? {})) {
-    if (sec.type !== "brand-strip") continue;
-    for (const b of Object.values(sec.blocks ?? {})) {
-      if (refHandle(str(b.settings, "collection")) === handle && str(b.settings, "logo")) return str(b.settings, "logo");
-    }
-  }
-  return "";
-}
 
 /** Small label above the title, by kind of collection. */
 function kindOf(handle: string, isBrand: boolean) {
@@ -141,7 +130,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     brands.length > 1 ? `${brands.length} brands` : "",
     batteries.length ? `Up to ${Math.max(...batteries).toLocaleString("en")} mAh` : "",
   ].filter(Boolean);
-  const logo = isBrand ? await brandLogo(collection.handle) : "";
+  const logo = isBrand ? ((await getBrandLogos())[collection.handle] ?? "") : "";
   // banner block for this collection (Admin → collection template → Collection → Banners)
   const banner = orderedBlocks(section).find((b) => b.type === "banner" && refHandle(str(b.settings, "collection")) === collection.handle)?.settings ?? {};
   const bannerImg = str(banner, "image");
