@@ -400,10 +400,6 @@ export function ProductBuyBox(p: BuyBoxProps) {
           ))}
           <span aria-current="page">{p.title}</span>
         </nav>
-        <div className="vp-pd__eyebrow">
-          {p.vendor && (p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : <span>{p.vendor}</span>)}
-          {p.badge && <span className="vp-pd__badge">{p.badge}</span>}
-        </div>
         <h1 className="vp-pd__title">{p.title}</h1>
         {p.subtitle && <p className="vp-pd__subtitle">{p.subtitle}</p>}
 
@@ -417,7 +413,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
           )}
           <span className={`vp-pd__stock${available ? (low ? " is-low" : "") : " is-out"}`}>
             <i aria-hidden="true" />
-            {!variant ? "Choose an option" : !available ? p.labels.soldOut : low ? `Only ${stockLeft} left` : "In stock, ready to ship"}
+            {!variant ? "Choose an option" : !available ? p.labels.soldOut : low ? `Only ${stockLeft} left` : "In stock"}
           </span>
         </div>
 
