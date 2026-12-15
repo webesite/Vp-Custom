@@ -1,7 +1,7 @@
 import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
-import { getProductsByHandles } from "@/lib/data/products";
+import { getCollectionProducts, getProductsByHandles, type CardProduct } from "@/lib/data/products";
 import { productRefHandles } from "@/lib/data/product";
 import { metafieldTag } from "@/lib/data/metafields";
 import { stripHtml, truncateWordsLiquid } from "@/lib/liquid";
@@ -13,8 +13,9 @@ import { ProductBuyBox } from "./ProductBuyBox";
 import { kitSpecCards } from "@/lib/kit-specs";
 import { matchingAddonHandles } from "@/lib/data/matching-addons";
 
-const CHEVRON = <svg className="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
 
+
+const vendorHandleFor = (vendor: string) => (vendor ? vendor.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "");
 
 /** sections/juul1-product-main.liquid */
 export default async function ProductMain({ section, ctx }: SectionProps) {
@@ -58,6 +59,19 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   const addonHandles = pickedAddons.length ? pickedAddons : await matchingAddonHandles(product.title, product.vendor, product.handle);
   const addons = (await getProductsByHandles(addonHandles)).slice(0, 4);
   const specCards = keySpecKeys.length || customSpecs.some((c) => c?.featured) ? [] : kitSpecCards(product.descriptionHtml);
+  // "Frequently bought together": matching pods / coils, else other kits from the same brand, else the same collection
+  let together: CardProduct[] = addons.filter((a) => a.available);
+  if (together.length < 2) {
+    const pool = vendorHandleFor(product.vendor)
+      ? (await getCollectionProducts(vendorHandleFor(product.vendor), 12).catch(() => ({ products: [] as CardProduct[] }))).products
+      : [];
+    const more = pool.length > 1 ? pool : product.firstCollection ? (await getCollectionProducts(product.firstCollection.handle, 12)).products : [];
+    together = [...together, ...more.filter((x) => x.id !== product.id && x.available && !together.some((t) => t.id === x.id))].slice(0, 2);
+  }
+  // short intro: the description up to its spec lines ("… Battery: 1800mAh Max output: …")
+  const descText = stripHtml(product.descriptionHtml).replace(/\s+/g, " ").trim();
+  const introRaw = descText.split(/\s*(?:Battery|Max(?:imum)? output|Coil resistance|Pod capacity|Charging|Vaping style)\s*:/i)[0].trim();
+  const intro = (introRaw.length > 40 ? introRaw : stripHtml(shortDesc)).slice(0, 320);
   const hasRating = Boolean(product.rating);
   const pp = siteSettings.productPage ?? {};
   // flavours picked for this product in the admin product editor (ids of admin → Flavours entries)
@@ -79,14 +93,11 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   return (
     <section className="vp-pd" data-section="product-main">
       <div className="vp-pd__inner">
-        <nav className="vp-pd__crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          {CHEVRON}
-          <a href={collectionUrl}>{str(s, "breadcrumb_collection") || "Shop"}</a>
-          {CHEVRON}
-          <span aria-current="page">{product.title}</span>
-        </nav>
         <ProductBuyBox
+          handle={product.handle}
+          crumbs={[{ label: "Home", url: "/" }, { label: str(s, "breadcrumb_collection") || "Shop", url: collectionUrl }]}
+          intro={intro}
+          together={together.map((t) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, variantId: t.variant?.available ? t.variant.id : null }))}
           title={product.title}
           vendor={product.vendor}
           vendorUrl={vendorHandle ? `/collections/${vendorHandle}` : null}
@@ -100,9 +111,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           initialVariantId={variant?.id ?? null}
           specs={keySpecPills}
           specCards={specCards}
-          addons={addons
-            .filter((a) => a.variant?.id && a.variant.available)
-            .map((a) => ({ variantId: a.variant!.id, title: a.title, price: a.variant!.price, image: a.image ? imageUrl(a.image.url, 120) : null }))}
+          addons={[]}
           addonsHeading={str(s, "addons_heading")}
           flavours={flavours.map((f) => ({ name: f.name, color: f.color, image: f.image, inStock: f.inStock }))}
           strengths={strengths}

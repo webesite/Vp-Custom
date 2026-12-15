@@ -730,3 +730,8 @@
   .vp-hd { padding-top: 6px; padding-bottom: 6px; }
   .vp-hd__brand img { height: 54px; max-width: 240px; }
 }
+@media (min-width: 768px) {
+  /* wider page on big screens: less empty space at the sides */
+  .vp-hd { padding-left: max(24px, calc((100vw - 1560px) / 2)); padding-right: max(24px, calc((100vw - 1560px) / 2)); }
+  .vp-hd__mega { width: min(1560px, calc(100vw - 48px)); }
+}

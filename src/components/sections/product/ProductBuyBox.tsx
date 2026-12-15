@@ -5,6 +5,7 @@ import { useCart, type AddLine } from "@/components/cart/CartContext";
 import { formatMoney } from "@/lib/money-format";
 import { ShopImage } from "@/components/ui/ShopImage";
 import type { SpecCard } from "@/lib/kit-specs";
+import { WishlistButton } from "@/components/wishlist/WishlistContext";
 
 export type BuyBoxVariant = {
   id: string;
@@ -101,7 +102,15 @@ function Dropdown({ id, items, value, onChange, placeholder, invalid }: { id: st
   );
 }
 
+export type BuyBoxTogether = { handle: string; url: string; title: string; price: number; image: string | null; variantId: string | null };
+
 export type BuyBoxProps = {
+  handle: string;
+  crumbs: { label: string; url: string }[];
+  /** First lines of the description (before the spec lines). */
+  intro: string;
+  /** "Frequently bought together": matching pods / coils or other kits, each with a quick add button. */
+  together: BuyBoxTogether[];
   title: string;
   vendor: string;
   vendorUrl: string | null;
@@ -177,14 +186,8 @@ const SWATCH: [RegExp, string][] = [
   [/brown|mocha|bronze|cocoa/i, "#92400e"],
 ];
 /** Icons for the key spec cards. */
-const SPEC_ICON: Record<SpecCard["key"], string> = {
-  battery: "M7 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM21 11v2M8 10v4M11 10v4",
-  power: "M13 2 4 14h7l-1 8 9-12h-7z",
-  pod: "M12 2.7c3 3.6 6 6.9 6 10.3a6 6 0 0 1-12 0c0-3.4 3-6.7 6-10.3z",
-  coil: "M4 8c2-3 4-3 6 0s4 3 6 0 4-3 4 0M4 16c2-3 4-3 6 0s4 3 6 0 4-3 4 0",
-  charging: "M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5",
-  style: "M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h18",
-};
+const HEART_D = "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z";
+const BAG_D = "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0";
 const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
 /** Long lists and flavours use a dropdown; short lists stay as buttons. */
 const asDropdown = (name: string, count: number) => /flavou?r|taste|quantity|qty|pack|bundle|size|strength|nicotine/i.test(name) || count > 6;
@@ -206,6 +209,16 @@ export function ProductBuyBox(p: BuyBoxProps) {
   const [slide, setSlide] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [showBar, setShowBar] = useState(false);
+  const [quick, setQuick] = useState<string | null>(null);
+  const quickAdd = async (variantId: string) => {
+    if (quick) return;
+    setQuick(variantId);
+    try {
+      await add([{ merchandiseId: variantId, quantity: 1 }], true);
+    } finally {
+      setQuick(null);
+    }
+  };
   const buyRef = useRef<HTMLDivElement>(null);
 
   const variant = useMemo(
@@ -324,6 +337,21 @@ export function ProductBuyBox(p: BuyBoxProps) {
 
   const waText = encodeURIComponent(`Hi, I'd like to order:\n${p.title}${selectionText ? ` (${selectionText})` : ""} x ${qty}\n${p.pageUrl}`);
   const current = images[slide] ?? images[0];
+  // delivery / payment perks: under the photo on desktop, under the buttons on phones
+  const badgeList = (where: string) =>
+    p.badges.length > 0 && (
+      <ul className={`vp-pd__badges ${where}`}>
+        {p.badges.map((b, i) => (
+          <li key={i}>
+            <span className="vp-pd__badge-icon"><Svg d={iconFor(b.icon || b.title)} /></span>
+            <span>
+              <b>{b.title}</b>
+              {b.sub && <small>{b.sub}</small>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
 
   return (
     <div className="vp-pd__grid">
@@ -363,6 +391,15 @@ export function ProductBuyBox(p: BuyBoxProps) {
 
       {/* ---------- buy box ---------- */}
       <div className="vp-pd__info">
+        <nav className="vp-pd__crumbs" aria-label="Breadcrumb">
+          {p.crumbs.map((c) => (
+            <span key={c.url}>
+              <a href={c.url}>{c.label}</a>
+              <i aria-hidden="true">/</i>
+            </span>
+          ))}
+          <span aria-current="page">{p.title}</span>
+        </nav>
         <div className="vp-pd__eyebrow">
           {p.vendor && (p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : <span>{p.vendor}</span>)}
           {p.badge && <span className="vp-pd__badge">{p.badge}</span>}
@@ -391,20 +428,47 @@ export function ProductBuyBox(p: BuyBoxProps) {
         </div>
         {p.labels.vatNote && <p className="vp-pd__vat">{p.labels.vatNote}</p>}
 
-        {p.specCards.length >= 2 ? (
-          <ul className={`vp-pd__kspecs${p.specCards.length % 2 === 0 && p.specCards.length < 6 ? " is-even" : ""}`} aria-label="Key specs">
+        {(p.intro || p.shortDesc) && (
+          <div className="vp-pd__intro">
+            <p>{p.intro || p.shortDesc}</p>
+            <a href="#description">Read more</a>
+          </div>
+        )}
+        {p.vendor && (
+          <p className="vp-pd__brand">
+            <b>Brand:</b> {p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : p.vendor}
+          </p>
+        )}
+        {p.specCards.length >= 2 && (
+          <ul className="vp-pd__specbox" aria-label="Key specs">
             {p.specCards.map((c) => (
               <li key={c.key}>
-                <span className="vp-pd__kspec-ico"><Svg d={SPEC_ICON[c.key]} /></span>
-                <span>
-                  <small>{c.label}</small>
-                  <b>{c.value}</b>
-                </span>
+                {c.label}: <b>{c.value}</b>
               </li>
             ))}
           </ul>
-        ) : (
-          p.shortDesc && <p className="vp-pd__desc">{p.shortDesc}</p>
+        )}
+        {p.together.length > 0 && (
+          <div className="vp-pd__fbt">
+            <p className="vp-pd__fbt-title">Frequently bought together</p>
+            <div className="vp-pd__fbt-grid">
+              {p.together.map((t) => (
+                <div key={t.handle} className="vp-pd__fbt-card">
+                  <a href={t.url} className="vp-pd__fbt-img">{t.image ? <ShopImage src={t.image} width={160} alt="" /> : null}</a>
+                  <div className="vp-pd__fbt-body">
+                    <a href={t.url} className="vp-pd__fbt-name">{t.title}</a>
+                    <b>{money(t.price)}</b>
+                  </div>
+                  <WishlistButton handle={t.handle} className="vp-pd__fbt-wish"><Svg d={HEART_D} /></WishlistButton>
+                  {t.variantId && (
+                    <button type="button" className="vp-pd__fbt-add" aria-label={`Add ${t.title} to cart`} onClick={() => quickAdd(t.variantId!)} disabled={quick === t.variantId}>
+                      <Svg d={BAG_D} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
         {p.specs.length > 0 && (
@@ -527,7 +591,11 @@ export function ProductBuyBox(p: BuyBoxProps) {
         )}
 
         <div className="vp-pd__buy" ref={buyRef}>
-          <div className="vp-pd__row">
+          <div className="vp-pd__total">
+            <span>
+              <small>Total price</small>
+              <b>{money(total)}</b>
+            </span>
             <div className="vp-pd__qty" aria-label="Quantity">
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">−</button>
               <input
@@ -541,9 +609,12 @@ export function ProductBuyBox(p: BuyBoxProps) {
               />
               <button type="button" onClick={() => setQty((q) => Math.min(maxQty, q + 1))} disabled={qty >= maxQty} aria-label="Increase quantity">+</button>
             </div>
+          </div>
+          <div className="vp-pd__row">
             <button type="button" className={`vp-pd__add${done ? " is-done" : ""}`} onClick={() => submit("add")} disabled={!!variant && !available}>
-              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : `${p.labels.add} · ${money(total)}`}
+              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : p.labels.add}
             </button>
+            <WishlistButton handle={p.handle} className="vp-pd__wishbtn"><Svg d={HEART_D} /></WishlistButton>
           </div>
           {(!variant || available) && (
             <button type="button" className="vp-pd__now-btn" onClick={() => submit("buy")}>
@@ -565,19 +636,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
           )}
         </div>
 
-        {p.badges.length > 0 && (
-          <ul className="vp-pd__badges">
-            {p.badges.map((b, i) => (
-              <li key={i}>
-                <span className="vp-pd__badge-icon"><Svg d={iconFor(b.icon || b.title)} /></span>
-                <span>
-                  <b>{b.title}</b>
-                  {b.sub && <small>{b.sub}</small>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+        {badgeList("is-main")}
       </div>
 
       {/* ---------- mobile sticky bar ---------- */}

@@ -83,7 +83,7 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
   const description = product?.descriptionHtml ?? "";
 
   return (
-    <section className="py-14 md:py-20 border-t border-zinc-200 bg-zinc-50 text-zinc-900 text-left" data-j1-richdesc>
+    <section id="description" className="py-14 md:py-20 border-t border-zinc-200 bg-zinc-50 text-zinc-900 text-left" data-j1-richdesc>
       <DescTabsControl />
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="overflow-hidden">
