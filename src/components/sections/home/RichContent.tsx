@@ -92,7 +92,7 @@ export default function RichContent({ section, ctx }: SectionProps) {
                   {tocList}
                 </div>
               </nav>
-              <article className="vp-doc vp-doc--parts">
+              <article className="vp-doc vp-doc--parts vp-prose">
                 {split.intro.trim() && <div className="vp-doc__lead" dangerouslySetInnerHTML={{ __html: wrapTables(split.intro) }} />}
                 {split.parts.map((p, i) => (
                   <section key={p.id} id={p.id} className="vp-doc__part">
@@ -106,7 +106,7 @@ export default function RichContent({ section, ctx }: SectionProps) {
               </article>
             </div>
           ) : (
-            <article className="vp-doc" dangerouslySetInnerHTML={{ __html: wrapTables(html) }} />
+            <article className="vp-doc vp-prose" dangerouslySetInnerHTML={{ __html: wrapTables(html) }} />
           )}
         </div>
       </div>

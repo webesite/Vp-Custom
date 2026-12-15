@@ -154,7 +154,7 @@ export default async function ArticleMain({ section, ctx }: SectionProps) {
             </div>
           )}
 
-          <div className="jarticle-content text-sm sm:text-base leading-relaxed text-zinc-600" data-jarticle-body dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
+          <div className="jarticle-content vp-prose text-sm sm:text-base leading-relaxed text-zinc-600" data-jarticle-body dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
 
           {authorProfile && (authorProfile.bio || authorProfile.expertise.length > 0) && (
             <div className="mt-10 flex flex-col sm:flex-row items-start gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">

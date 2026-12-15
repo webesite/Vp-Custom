@@ -96,7 +96,7 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
             <div className="rounded-[2rem] border border-zinc-200 bg-white px-5 py-8 sm:p-8 lg:p-12 space-y-10">
               {description.trim() ? (
                 <div data-j1-readmore>
-                  <ReadMore contentClass="j1-desc-rte relative overflow-hidden max-h-56 sm:max-h-none text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600 space-y-4 text-center sm:text-left" html={description} moreLabel={more} lessLabel={less} fadeClass={FADE} buttonClass={MORE_BTN} />
+                  <ReadMore contentClass="j1-desc-rte vp-prose relative overflow-hidden max-h-56 sm:max-h-none text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600 space-y-4 text-center sm:text-left" html={description} moreLabel={more} lessLabel={less} fadeClass={FADE} buttonClass={MORE_BTN} />
                 </div>
               ) : (
                 <>
