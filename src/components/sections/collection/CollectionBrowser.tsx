@@ -6,6 +6,7 @@ import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { WishlistButton } from "@/components/wishlist/WishlistContext";
 import { ShopImage } from "@/components/ui/ShopImage";
 import { formatMoney } from "@/lib/money-format";
+import { SPEC_FILTERS, SPEC_VALUE_ORDER } from "@/lib/kit-specs";
 
 export type BrowserItem = {
   id: string;
@@ -25,6 +26,9 @@ export type BrowserItem = {
   /** Other variant options by name, e.g. { Flavour: ["Mint", "Mango"], "Nicotine Strength": ["20mg"] }. */
   options: Record<string, string[]>;
   rating: { avg: number; count: number } | null;
+  /** Kit specs from the description, for sorting. */
+  battery?: number | null;
+  watts?: number | null;
 };
 
 export type BrowserLabels = {
@@ -46,9 +50,16 @@ export type BrowserLabels = {
 
 /** Variant options shown first, in this order: what vape buyers pick by. */
 const OPTION_PRIORITY = [/flavou?r|taste/i, /strength|nicotine|mg/i, /quantity|pack|size|puff|capacity|ml/i];
+/** Kit spec filters (vaping style, battery, power…) come first, then variant options. */
 const optionRank = (name: string) => {
+  const spec = (SPEC_FILTERS as readonly string[]).indexOf(name);
+  if (spec >= 0) return spec - SPEC_FILTERS.length;
   const i = OPTION_PRIORITY.findIndex((r) => r.test(name));
   return i < 0 ? OPTION_PRIORITY.length : i;
+};
+const specRank = (v: string) => {
+  const i = SPEC_VALUE_ORDER.indexOf(v);
+  return i < 0 ? SPEC_VALUE_ORDER.length : i;
 };
 
 /** Colour families shown as swatches, in display order. */
@@ -72,6 +83,8 @@ const SORTS = [
   { id: "price-asc", label: "Price: low to high" },
   { id: "price-desc", label: "Price: high to low" },
   { id: "discount", label: "Biggest saving" },
+  { id: "battery", label: "Biggest battery" },
+  { id: "power", label: "Most power" },
   { id: "az", label: "Name: A to Z" },
 ] as const;
 type SortId = (typeof SORTS)[number]["id"];
@@ -193,6 +206,8 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
         case "price-asc": return a.p.price - b.p.price || a.i - b.i;
         case "price-desc": return b.p.price - a.p.price || a.i - b.i;
         case "discount": return saving(b.p) - saving(a.p) || a.i - b.i;
+        case "battery": return (b.p.battery ?? -1) - (a.p.battery ?? -1) || a.i - b.i;
+        case "power": return (b.p.watts ?? -1) - (a.p.watts ?? -1) || a.i - b.i;
         case "az": return a.p.title.localeCompare(b.p.title);
         default: return a.i - b.i;
       }
@@ -216,7 +231,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
     () =>
       optionNames.map((name) => {
         const pool = products.filter((p) => matches(p, f, `opt:${name}`));
-        const values = [...new Set(products.flatMap((p) => p.options[name] ?? []))].sort(byValue);
+        const values = [...new Set(products.flatMap((p) => p.options[name] ?? []))].sort((a, b) => specRank(a) - specRank(b) || byValue(a, b));
         return { name, values: values.map((v) => ({ v, count: pool.filter((p) => (p.options[name] ?? []).includes(v)).length })) };
       }),
     [products, optionNames, f],

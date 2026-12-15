@@ -5,6 +5,7 @@ import { getMoneyFormats } from "@/lib/data/shop";
 import { parseGid, sql } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { CollectionBrowser, type BrowserItem } from "./CollectionBrowser";
+import { parseKitSpecs, specFilterValues } from "@/lib/kit-specs";
 
 /** Keyword → colour family, so "Midnight Black" and "Carbon Fibre Grey" land in Black / Silver & Grey. */
 const FAMILY_WORDS: [string, string[]][] = [
@@ -79,7 +80,14 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     ...(() => {
       const opts = options.get(parseGid(p.id, "Product") ?? 0) ?? {};
       const rest = Object.fromEntries(Object.entries(opts).filter(([name]) => !isColour(name)));
-      return { colours: familiesOf(Object.entries(opts).filter(([name]) => isColour(name)).flatMap(([, v]) => v)), options: rest };
+      // kit specs from the description (battery, power, coil, vaping style) become filters too
+      const sp = parseKitSpecs(p.descriptionHtml);
+      return {
+        colours: familiesOf(Object.entries(opts).filter(([name]) => isColour(name)).flatMap(([, v]) => v)),
+        options: { ...specFilterValues(sp), ...rest },
+        battery: sp.battery,
+        watts: sp.watts,
+      };
     })(),
     rating: p.rating,
   }));
