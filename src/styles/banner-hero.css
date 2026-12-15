@@ -75,3 +75,5 @@
   .vp-bh__btn { padding: .65rem 1.15rem; font-size: .85rem; }
 }
 @media (max-width: 479px) { .vp-bh__specs { display: none; } }
+/* desktop: start right under the slim flush header (no dark band) */
+@media (min-width: 768px) { .vp-bh { padding-top: 66px; } }

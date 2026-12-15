@@ -10,6 +10,8 @@ import { getWhatsappNumber } from "@/lib/data/contact";
 import { sql } from "@/lib/db";
 import { imageUrl } from "@/lib/theme/settings";
 import { ProductBuyBox } from "./ProductBuyBox";
+import { kitSpecCards } from "@/lib/kit-specs";
+import { matchingAddonHandles } from "@/lib/data/matching-addons";
 
 const CHEVRON = <svg className="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
 
@@ -51,7 +53,11 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
       .map((c) => ({ label: String(c.name), value: String(c.value) })),
   ];
 
-  const addons = (await getProductsByHandles(productRefHandles(product.metafields["custom.addons"]))).slice(0, 3);
+  // add-ons picked in the admin, else pods / coils that match this device by name
+  const pickedAddons = productRefHandles(product.metafields["custom.addons"]);
+  const addonHandles = pickedAddons.length ? pickedAddons : await matchingAddonHandles(product.title, product.vendor, product.handle);
+  const addons = (await getProductsByHandles(addonHandles)).slice(0, 4);
+  const specCards = keySpecKeys.length || customSpecs.some((c) => c?.featured) ? [] : kitSpecCards(product.descriptionHtml);
   const hasRating = Boolean(product.rating);
   const pp = siteSettings.productPage ?? {};
   // flavours picked for this product in the admin product editor (ids of admin → Flavours entries)
@@ -93,6 +99,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           variants={product.variants}
           initialVariantId={variant?.id ?? null}
           specs={keySpecPills}
+          specCards={specCards}
           addons={addons
             .filter((a) => a.variant?.id && a.variant.available)
             .map((a) => ({ variantId: a.variant!.id, title: a.title, price: a.variant!.price, image: a.image ? imageUrl(a.image.url, 120) : null }))}

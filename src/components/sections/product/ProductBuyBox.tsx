@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useCart, type AddLine } from "@/components/cart/CartContext";
 import { formatMoney } from "@/lib/money-format";
 import { ShopImage } from "@/components/ui/ShopImage";
+import type { SpecCard } from "@/lib/kit-specs";
 
 export type BuyBoxVariant = {
   id: string;
@@ -114,6 +115,8 @@ export type BuyBoxProps = {
   variants: BuyBoxVariant[];
   initialVariantId: string | null;
   specs: { label: string; value: string }[];
+  /** Key specs read from the description; shown as cards in place of the short description. */
+  specCards: SpecCard[];
   addons: BuyBoxAddon[];
   addonsHeading: string;
   /** Flavours linked to this product (admin → Flavours + product editor), chosen from a dropdown. */
@@ -173,9 +176,18 @@ const SWATCH: [RegExp, string][] = [
   [/gold|champagne|amber/i, "#ca8a04"],
   [/brown|mocha|bronze|cocoa/i, "#92400e"],
 ];
+/** Icons for the key spec cards. */
+const SPEC_ICON: Record<SpecCard["key"], string> = {
+  battery: "M7 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM21 11v2M8 10v4M11 10v4",
+  power: "M13 2 4 14h7l-1 8 9-12h-7z",
+  pod: "M12 2.7c3 3.6 6 6.9 6 10.3a6 6 0 0 1-12 0c0-3.4 3-6.7 6-10.3z",
+  coil: "M4 8c2-3 4-3 6 0s4 3 6 0 4-3 4 0M4 16c2-3 4-3 6 0s4 3 6 0 4-3 4 0",
+  charging: "M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5",
+  style: "M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h18",
+};
 const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
 /** Long lists and flavours use a dropdown; short lists stay as buttons. */
-const asDropdown = (name: string, count: number) => /flavou?r|taste/i.test(name) || count > 8;
+const asDropdown = (name: string, count: number) => /flavou?r|taste|quantity|qty|pack|bundle|size|strength|nicotine/i.test(name) || count > 6;
 const swatchOf = (v: string) => SWATCH.find(([r]) => r.test(v))?.[1] ?? null;
 
 export function ProductBuyBox(p: BuyBoxProps) {
@@ -379,7 +391,21 @@ export function ProductBuyBox(p: BuyBoxProps) {
         </div>
         {p.labels.vatNote && <p className="vp-pd__vat">{p.labels.vatNote}</p>}
 
-        {p.shortDesc && <p className="vp-pd__desc">{p.shortDesc}</p>}
+        {p.specCards.length >= 2 ? (
+          <ul className={`vp-pd__kspecs${p.specCards.length % 2 === 0 && p.specCards.length < 6 ? " is-even" : ""}`} aria-label="Key specs">
+            {p.specCards.map((c) => (
+              <li key={c.key}>
+                <span className="vp-pd__kspec-ico"><Svg d={SPEC_ICON[c.key]} /></span>
+                <span>
+                  <small>{c.label}</small>
+                  <b>{c.value}</b>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          p.shortDesc && <p className="vp-pd__desc">{p.shortDesc}</p>
+        )}
 
         {p.specs.length > 0 && (
           <dl className="vp-pd__specs">

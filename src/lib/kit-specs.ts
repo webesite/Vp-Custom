@@ -58,3 +58,20 @@ export function specFilterValues(sp: KitSpecs): Record<string, string[]> {
   add("Pod size", sp.podMl.map((ml) => (ml <= 2 ? "Up to 2 ml" : "Over 2 ml")));
   return out;
 }
+
+export type SpecCard = { key: "battery" | "power" | "pod" | "coil" | "charging" | "style"; label: string; value: string };
+
+/** Key specs as display cards for the product page (only the ones the description actually states). */
+export function kitSpecCards(descriptionHtml: string): SpecCard[] {
+  const sp = parseKitSpecs(descriptionHtml);
+  const t = text(descriptionHtml || "");
+  const charging = field(t, /Charging|Charge/).replace(/[.;,]\s*$/, "").trim().slice(0, 24);
+  const cards: SpecCard[] = [];
+  if (sp.battery) cards.push({ key: "battery", label: "Battery", value: `${sp.battery.toLocaleString("en-US")} mAh` });
+  if (sp.watts) cards.push({ key: "power", label: "Max output", value: `${sp.watts}W` });
+  if (sp.podMl.length) cards.push({ key: "pod", label: "Pod capacity", value: `${[...new Set(sp.podMl)].join(" / ")} ml` });
+  if (sp.ohms.length) cards.push({ key: "coil", label: "Coil", value: `${[...new Set(sp.ohms)].join(" / ")}Ω` });
+  if (charging) cards.push({ key: "charging", label: "Charging", value: charging });
+  if (sp.styles.length) cards.push({ key: "style", label: "Vaping style", value: sp.styles.join(" / ") });
+  return cards;
+}
