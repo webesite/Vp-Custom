@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/money-format";
 import { ShopImage } from "@/components/ui/ShopImage";
 import type { SpecCard } from "@/lib/kit-specs";
 import { WishlistButton } from "@/components/wishlist/WishlistContext";
+import { QuickView, type QuickViewProduct } from "./QuickView";
 
 export type BuyBoxVariant = {
   id: string;
@@ -102,7 +103,7 @@ function Dropdown({ id, items, value, onChange, placeholder, invalid }: { id: st
   );
 }
 
-export type BuyBoxTogether = { handle: string; url: string; title: string; price: number; image: string | null; variantId: string | null };
+export type BuyBoxTogether = { handle: string; url: string; title: string; price: number; image: string | null; variantId: string | null; quick: QuickViewProduct | null };
 
 export type BuyBoxProps = {
   handle: string;
@@ -217,6 +218,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
   const [showBar, setShowBar] = useState(false);
   const [quick, setQuick] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [qv, setQv] = useState<QuickViewProduct | null>(null);
   const quickAdd = async (variantId: string) => {
     if (quick) return;
     setQuick(variantId);
@@ -484,6 +486,12 @@ export function ProductBuyBox(p: BuyBoxProps) {
                     <b>{money(t.price)}</b>
                   </div>
                   <WishlistButton handle={t.handle} className="vp-pd__fbt-wish"><Svg d={HEART_D} /></WishlistButton>
+                  {t.quick && (
+                    <button type="button" className="vp-pd__fbt-qv" aria-label={`Quick view ${t.title}`} onClick={() => setQv(t.quick)}>
+                      <Svg d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                      <span>Quick view</span>
+                    </button>
+                  )}
                   {t.variantId && (
                     <button type="button" className="vp-pd__fbt-add" aria-label={`Add ${t.title} to cart`} onClick={() => quickAdd(t.variantId!)} disabled={quick === t.variantId}>
                       <Svg d={BAG_D} />
@@ -674,6 +682,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
         </button>
       </div>
 
+      {qv && <QuickView product={qv} money={money} onClose={() => setQv(null)} />}
       {zoom && current && (
         <div className="vp-pd__zoom" role="dialog" aria-modal="true" aria-label={p.title} onClick={() => setZoom(false)}>
           <button type="button" className="vp-pd__zoom-close" aria-label="Close" onClick={() => setZoom(false)}>

@@ -1,6 +1,7 @@
 import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
+import { getProduct } from "@/lib/data/product";
 import { getCollectionProducts, getProductsByHandles, type CardProduct } from "@/lib/data/products";
 import { productRefHandles } from "@/lib/data/product";
 import { metafieldTag } from "@/lib/data/metafields";
@@ -68,6 +69,24 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
     const more = pool.length > 1 ? pool : product.firstCollection ? (await getCollectionProducts(product.firstCollection.handle, 12)).products : [];
     together = [...together, ...more.filter((x) => x.id !== product.id && x.available && !together.some((t) => t.id === x.id))].slice(0, 2);
   }
+  // full data for the quick view popup of each "bought together" item
+  const quickData = await Promise.all(
+    together.map(async (t) => {
+      const full = await getProduct(t.handle).catch(() => null);
+      if (!full) return null;
+      const text = stripHtml(full.descriptionHtml).replace(/\s+/g, " ").trim();
+      const cut = text.split(/\s*(?:Battery|Max(?:imum)? output|Coil resistance|Pod capacity|Charging|Vaping style)\s*:/i)[0].trim();
+      return {
+        handle: full.handle,
+        url: full.url,
+        title: full.title,
+        vendor: full.vendor,
+        intro: (cut.length > 40 ? cut : text).slice(0, 220),
+        images: full.gallery.slice(0, 5).map((g) => imageUrl(g.url, 800)),
+        variants: full.variants.map((v) => ({ id: v.id, title: v.title, price: v.price, compareAtPrice: v.compareAtPrice, available: v.available })),
+      };
+    }),
+  );
   // short intro: the description up to its spec lines ("… Battery: 1800mAh Max output: …")
   const descText = stripHtml(product.descriptionHtml).replace(/\s+/g, " ").trim();
   const introRaw = descText.split(/\s*(?:Battery|Max(?:imum)? output|Coil resistance|Pod capacity|Charging|Vaping style)\s*:/i)[0].trim();
@@ -97,7 +116,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           handle={product.handle}
           crumbs={[{ label: "Home", url: "/" }, { label: str(s, "breadcrumb_collection") || "Shop", url: collectionUrl }]}
           intro={intro}
-          together={together.map((t) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, variantId: t.variant?.available ? t.variant.id : null }))}
+          together={together.map((t, i) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, variantId: t.variant?.available ? t.variant.id : null, quick: quickData[i] }))}
           title={product.title}
           vendor={product.vendor}
           vendorUrl={vendorHandle ? `/collections/${vendorHandle}` : null}
