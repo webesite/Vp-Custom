@@ -42,17 +42,18 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   const shortDesc = vapeShort || mfShort || (str(s, "short_description") ? stripHtml(str(s, "short_description")) : truncateWordsLiquid(stripHtml(product.descriptionHtml), 40));
 
   const keySpecKeys = Array.isArray(product.metafields["vape.key_spec_keys"]) ? (product.metafields["vape.key_spec_keys"] as unknown[]).map(String) : [];
-  const customSpecs = Array.isArray(product.metafields["vape.custom_specs"]) ? (product.metafields["vape.custom_specs"] as { name?: string; value?: string; featured?: boolean }[]) : [];
-  const keySpecPills: { label: string; value: string }[] = [
+  const customSpecs = Array.isArray(product.metafields["vape.custom_specs"]) ? (product.metafields["vape.custom_specs"] as { name?: string; value?: string; featured?: boolean; icon?: string }[]) : [];
+  const keySpecPills: { label: string; value: string; icon?: string }[] = [
     ...keySpecKeys
       .map((k) => {
         const val = product.metafields[`vape.${k}`];
-        return val != null && String(val).trim() ? { label: k.replace(/_/g, " "), value: String(val).trim() } : null;
+        const label = k.replace(/_/g, " ");
+        return val != null && String(val).trim() ? { label: label.charAt(0).toUpperCase() + label.slice(1), value: String(val).trim() } : null;
       })
       .filter((x): x is { label: string; value: string } => Boolean(x)),
     ...customSpecs
       .filter((c) => c?.featured && c.name && c.value)
-      .map((c) => ({ label: String(c.name), value: String(c.value) })),
+      .map((c) => ({ label: String(c.name), value: String(c.value), icon: c.icon })),
   ];
 
   // add-ons picked in the admin, else pods / coils that match this device by name
@@ -61,7 +62,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   const addons = (await getProductsByHandles(addonHandles)).slice(0, 4);
   const specCards = keySpecKeys.length || customSpecs.some((c) => c?.featured) ? [] : kitSpecCards(product.descriptionHtml);
   // "Frequently bought together": matching pods / coils, else other kits from the same brand, else the same collection
-  let together: CardProduct[] = addons.filter((a) => a.available);
+  let together: CardProduct[] = addons.filter((a) => a.available).slice(0, 2);
   if (together.length < 2) {
     const pool = vendorHandleFor(product.vendor)
       ? (await getCollectionProducts(vendorHandleFor(product.vendor), 12).catch(() => ({ products: [] as CardProduct[] }))).products

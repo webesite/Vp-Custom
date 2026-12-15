@@ -4,6 +4,7 @@ import { orderedBlocks } from "@/lib/theme/store";
 import { parseGid } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { splitLines } from "./Juul1Info";
+import { fixCaps, tidyHtml } from "@/lib/tidy-html";
 
 /** sections/shop-guide.liquid */
 export default async function ShopGuide({ section, ctx }: SectionProps) {
@@ -50,8 +51,8 @@ export default async function ShopGuide({ section, ctx }: SectionProps) {
     parts.push({
       kind: "text",
       key: `vm-gc-${i}`,
-      heading: gc.heading ?? "",
-      html: gc.content ?? "",
+      heading: fixCaps((gc.heading ?? "").trim()),
+      html: tidyHtml(gc.content ?? "", gc.heading ?? ""),
       points: [
         { title: gc.feature1Title ?? "", text: gc.feature1Text ?? "" },
         { title: gc.feature2Title ?? "", text: gc.feature2Text ?? "" },
@@ -66,8 +67,8 @@ export default async function ShopGuide({ section, ctx }: SectionProps) {
       parts.push({
         kind: "text",
         key: b.id,
-        heading: str(bs, "heading"),
-        html: str(bs, "content"),
+        heading: fixCaps(str(bs, "heading").trim()),
+        html: tidyHtml(str(bs, "content"), str(bs, "heading")),
         points: [1, 2, 3].map((n) => ({ title: str(bs, `feature${n}_title`), text: str(bs, `feature${n}_text`) })).filter((x) => x.title),
       });
     } else if (b.type === "comparison") {
@@ -80,7 +81,7 @@ export default async function ShopGuide({ section, ctx }: SectionProps) {
       parts.push({
         kind: "table",
         key: b.id,
-        heading: vmShopComp?.heading?.trim() || str(bs, "heading"),
+        heading: fixCaps(vmShopComp?.heading?.trim() || str(bs, "heading")),
         intro: vmShopComp?.intro?.trim() || str(bs, "intro"),
         cols: [vmShopComp?.colFeature?.trim() || str(bs, "col_feature"), vmShopComp?.colOne?.trim() || str(bs, "col_one"), vmShopComp?.colTwo?.trim() || str(bs, "col_two")],
         rows,
@@ -90,7 +91,7 @@ export default async function ShopGuide({ section, ctx }: SectionProps) {
       parts.push({
         kind: "list",
         key: b.id,
-        heading: vmWhyUs?.heading?.trim() || str(bs, "heading"),
+        heading: fixCaps(vmWhyUs?.heading?.trim() || str(bs, "heading")),
         items: vmWhyUs?.bullets?.length ? vmWhyUs.bullets : splitLines(str(bs, "bullets")),
         note: sideTitle ? { title: sideTitle, text: str(bs, "side_text") } : null,
       });

@@ -1,4 +1,5 @@
 import type { SectionProps } from "../index";
+import { tidyHtml } from "@/lib/tidy-html";
 import { str } from "@/lib/theme/settings";
 import { ShopImage } from "@/components/ui/ShopImage";
 
@@ -93,20 +94,20 @@ export default function RichContent({ section, ctx }: SectionProps) {
                 </div>
               </nav>
               <article className="vp-doc vp-doc--parts vp-prose">
-                {split.intro.trim() && <div className="vp-doc__lead" dangerouslySetInnerHTML={{ __html: wrapTables(split.intro) }} />}
+                {split.intro.trim() && <div className="vp-doc__lead" dangerouslySetInnerHTML={{ __html: wrapTables(tidyHtml(split.intro)) }} />}
                 {split.parts.map((p, i) => (
                   <section key={p.id} id={p.id} className="vp-doc__part">
                     <h2>
                       <span className="vp-doc__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                       {p.title}
                     </h2>
-                    <div dangerouslySetInnerHTML={{ __html: wrapTables(p.body) }} />
+                    <div dangerouslySetInnerHTML={{ __html: wrapTables(tidyHtml(p.body, p.title)) }} />
                   </section>
                 ))}
               </article>
             </div>
           ) : (
-            <article className="vp-doc vp-prose" dangerouslySetInnerHTML={{ __html: wrapTables(html) }} />
+            <article className="vp-doc vp-prose" dangerouslySetInnerHTML={{ __html: wrapTables(tidyHtml(html)) }} />
           )}
         </div>
       </div>

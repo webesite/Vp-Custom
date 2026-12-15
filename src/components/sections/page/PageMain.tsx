@@ -1,4 +1,5 @@
 import type { SectionProps } from "../index";
+import { tidyHtml } from "@/lib/tidy-html";
 import { str, bool } from "@/lib/theme/settings";
 import { getPageVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { HtmlSitemap } from "./HtmlSitemap";
@@ -103,7 +104,7 @@ export default async function PageMain({ section, ctx }: SectionProps) {
         ) : (
           <div
             className={`page-content vp-prose ${str(s, "content_width")} ${center ? "mx-auto" : ""} bg-white border border-zinc-200 rounded-3xl shadow-sm px-6 py-8 sm:px-10 sm:py-12 text-sm leading-relaxed text-zinc-600`}
-            dangerouslySetInnerHTML={{ __html: stackTables(page.bodyHtml) }}
+            dangerouslySetInnerHTML={{ __html: stackTables(tidyHtml(page.bodyHtml)) }}
           />
         )}
 

@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { specIconSvg } from "@/lib/spec-icons";
 import { useCart, type AddLine } from "@/components/cart/CartContext";
 import { formatMoney } from "@/lib/money-format";
 import { ShopImage } from "@/components/ui/ShopImage";
 import type { SpecCard } from "@/lib/kit-specs";
 import { WishlistButton } from "@/components/wishlist/WishlistContext";
 import { QuickView, type QuickViewProduct } from "./QuickView";
+
+
 
 export type BuyBoxVariant = {
   id: string;
@@ -124,7 +127,7 @@ export type BuyBoxProps = {
   options: { name: string; values: string[]; hidden?: boolean }[];
   variants: BuyBoxVariant[];
   initialVariantId: string | null;
-  specs: { label: string; value: string }[];
+  specs: { label: string; value: string; icon?: string }[];
   /** Key specs read from the description; shown as cards in place of the short description. */
   specCards: SpecCard[];
   addons: BuyBoxAddon[];
@@ -349,6 +352,10 @@ export function ProductBuyBox(p: BuyBoxProps) {
     if (p.flavours.length && !flavour) return "opt-flavour";
     return null;
   })();
+  // admin key specs win; otherwise the specs the description states
+  const keyRows = p.specs.length
+    ? p.specs.map((x, i) => ({ key: `a${i}`, label: x.label, value: x.value, icon: x.icon }))
+    : p.specCards.map((c) => ({ key: c.key, label: c.label, value: c.value, icon: c.key === "power" ? "power" : c.key }));
   const locked = missing.length > 0;
   function openFirstMissing() {
     const el = firstMissingId ? document.getElementById(firstMissingId) : null;
@@ -523,19 +530,29 @@ export function ProductBuyBox(p: BuyBoxProps) {
             <a href="#description">Read more</a>
           </div>
         )}
-        {p.vendor && (
-          <p className="vp-pd__brand">
-            <b>Brand:</b> {p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : p.vendor}
-          </p>
-        )}
-        {p.specCards.length >= 2 && (
-          <ul className="vp-pd__specbox" aria-label="Key specs">
-            {p.specCards.map((c) => (
-              <li key={c.key}>
-                {c.label}: <b>{c.value}</b>
-              </li>
-            ))}
-          </ul>
+        {(p.vendor || keyRows.length > 0) && (
+          <div className="vp-pd__ks" aria-label="Key specs">
+            <p className="vp-pd__ks-head">
+              <SpecIcon svg={specIconSvg("check", "")} />
+              Key specs
+            </p>
+            <dl className="vp-pd__ks-grid">
+              {p.vendor && (
+                <div className="vp-pd__ks-item">
+                  <span className="vp-pd__ks-ic"><SpecIcon svg={specIconSvg("brand", "")} /></span>
+                  <dt>Brand</dt>
+                  <dd>{p.vendorUrl ? <a href={p.vendorUrl}>{p.vendor}</a> : p.vendor}</dd>
+                </div>
+              )}
+              {keyRows.map((r) => (
+                <div key={r.key} className="vp-pd__ks-item">
+                  <span className="vp-pd__ks-ic"><SpecIcon svg={specIconSvg(r.icon, r.label)} /></span>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         )}
         {p.together.length > 0 && (
           <div className="vp-pd__fbt">
@@ -564,17 +581,6 @@ export function ProductBuyBox(p: BuyBoxProps) {
               ))}
             </div>
           </div>
-        )}
-
-        {p.specs.length > 0 && (
-          <dl className="vp-pd__specs">
-            {p.specs.map((s) => (
-              <div key={s.label}>
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
-            ))}
-          </dl>
         )}
 
         {/* options */}
@@ -758,4 +764,8 @@ export function ProductBuyBox(p: BuyBoxProps) {
       )}
     </div>
   );
+}
+
+function SpecIcon({ svg }: { svg: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
 }

@@ -11,6 +11,7 @@ import { HtmlContentField } from "../../_components/html-content";
 import { Toggle } from "../../_components/kit";
 import type { AdminProductDetail, AdminProductFeatureCard, EditorContext } from "./data";
 import { deleteProductEditorAction, saveProductEditorAction, searchRelatedProductsAction } from "./actions";
+import { SPEC_ICONS, SPEC_ICON_KEYS, SPEC_PRESETS, specIconSvg } from "@/lib/spec-icons";
 
 const SPECS: { key: string; label: string; type?: "number"; presets?: string[]; group: "basics" | "device" | "taste" }[] = [
   { key: "badge", label: "Badge", group: "basics", presets: ["BEST SELLER", "NEW ARRIVAL", "TOP RATED", "HOT"] },
@@ -223,6 +224,7 @@ interface CustomSpecItem {
   name: string;
   value: string;
   featured?: boolean;
+  icon?: string;
 }
 
 export function ProductForm({
@@ -352,7 +354,7 @@ export function ProductForm({
       if (!Array.isArray(raw)) return [];
       return raw
         .filter((r): r is Record<string, unknown> => Boolean(r && typeof r === "object" && "name" in r && (r as Record<string, unknown>).name))
-        .map((r) => ({ name: String(r.name), value: String(r.value ?? ""), featured: r.featured === true }));
+        .map((r) => ({ name: String(r.name), value: String(r.value ?? ""), featured: r.featured === true, icon: typeof r.icon === "string" ? r.icon : "auto" }));
     } catch {
       return [];
     }
@@ -553,7 +555,7 @@ export function ProductForm({
     for (const s of SPECS) if ((specs[s.key] ?? "").trim() !== "") vape[s.key] = specs[s.key].trim();
     vape.custom_specs = customSpecs
       .filter((c) => c.name.trim() && c.value.trim())
-      .map((c) => ({ name: c.name.trim(), value: c.value.trim(), ...(c.featured ? { featured: true } : {}) }));
+      .map((c) => ({ name: c.name.trim(), value: c.value.trim(), ...(c.featured ? { featured: true } : {}), ...(c.icon && c.icon !== "auto" ? { icon: c.icon } : {}) }));
     vape.key_spec_keys = featuredSpecKeys;
     vape.nicotine_options = nicotineOptions;
     vape.flavors = flavors;
@@ -1461,13 +1463,28 @@ export function ProductForm({
 
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                    Extra specs <span className="font-normal normal-case text-slate-400">(tick checkbox to show in top Key Product Specifications bar)</span>
+                    Extra specs <span className="font-normal normal-case text-slate-400">(pick an icon for each; tick "Key" to show it in the Key specs box next to the price)</span>
                   </p>
                   <div className="space-y-2">
                     {customSpecs.map((c, i) => (
                       <div key={i} className="flex items-center gap-2">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-600" title="Icon preview">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: specIconSvg(c.icon, c.name) }} />
+                        </span>
+                        <select
+                          value={c.icon || "auto"}
+                          onChange={(e) => setCustomSpecs((l) => l.map((x, j) => (j === i ? { ...x, icon: e.target.value } : x)))}
+                          className={`${inputCls} max-w-[150px] shrink-0`}
+                          aria-label="Spec icon"
+                          title="Icon shown next to this spec on the product page"
+                        >
+                          <option value="auto">Auto (from name)</option>
+                          {SPEC_ICON_KEYS.map((k) => (
+                            <option key={k} value={k}>{SPEC_ICONS[k].label}</option>
+                          ))}
+                        </select>
                         <input value={c.name} onChange={(e) => setCustomSpecs((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Name, e.g. Mesh coil" className={inputCls} />
-                        <input value={c.value} onChange={(e) => setCustomSpecs((l) => l.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} placeholder="Value" className={inputCls} />
+                        <input value={c.value} onChange={(e) => setCustomSpecs((l) => l.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} placeholder={SPEC_PRESETS.find((ps) => ps.name.toLowerCase() === c.name.trim().toLowerCase())?.hint ?? "Value"} className={inputCls} />
                         <label className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50" title="Show in Key Product Specifications bar">
                           <input
                             type="checkbox"
@@ -1480,9 +1497,26 @@ export function ProductForm({
                         <button type="button" onClick={() => setCustomSpecs((l) => l.filter((_, j) => j !== i))} className="rounded-md p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label="Remove spec"><Trash2 size={16} /></button>
                       </div>
                     ))}
-                    <button type="button" onClick={() => setCustomSpecs((l) => [...l, { name: "", value: "", featured: false }])} className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline">
-                      <Plus size={15} /> Add spec
-                    </button>
+                    <div className="rounded-lg border border-dashed border-slate-200 p-3">
+                      <p className="mb-2 text-xs font-medium text-slate-500">Add a spec (click one, then type its value):</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SPEC_PRESETS.filter((ps) => !customSpecs.some((c) => c.name.trim().toLowerCase() === ps.name.toLowerCase())).map((ps) => (
+                          <button
+                            type="button"
+                            key={ps.name}
+                            title={ps.hint}
+                            onClick={() => setCustomSpecs((l) => [...l, { name: ps.name, value: "", featured: true, icon: ps.icon }])}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-emerald-50 hover:text-emerald-700 hover:ring-emerald-300"
+                          >
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-emerald-600" dangerouslySetInnerHTML={{ __html: specIconSvg(ps.icon, ps.name) }} />
+                            {ps.name}
+                          </button>
+                        ))}
+                        <button type="button" onClick={() => setCustomSpecs((l) => [...l, { name: "", value: "", featured: true, icon: "auto" }])} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-300 hover:bg-emerald-50">
+                          <Plus size={14} /> Custom spec
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Panel>
@@ -1602,7 +1636,7 @@ export function ProductForm({
             </div>
           </Panel>
 
-          <Panel title="Add-ons" desc="Extras customers can tick on the product page (pods, coils, charger). They are added to the cart together with this product.">
+          <Panel title={`Frequently bought together (${addons.length})`} desc="Products shown in the Frequently bought together box next to the price (the first 2 in stock are shown). Search and add them here. Leave empty to show matching pods or kits from the same brand automatically.">
             <div className="space-y-2">
               {addons.map((r) => (
                 <div key={r.handle} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-1.5 text-sm">
@@ -1620,7 +1654,7 @@ export function ProductForm({
                       searchAddons();
                     }
                   }}
-                  placeholder="Search products to add"
+                  placeholder="Search a product to show in Frequently bought together"
                   className={inputCls}
                 />
                 <button type="button" onClick={searchAddons} className="rounded-lg bg-slate-900 px-3 text-white hover:bg-slate-700" aria-label="Search">
