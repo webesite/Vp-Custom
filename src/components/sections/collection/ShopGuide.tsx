@@ -79,7 +79,8 @@ export default async function ShopGuide({ section, ctx }: SectionProps) {
           const bs = b.settings;
           if (b.type === "guide_card") {
             if (vmGuideCards.length > 0) return null;
-            const H = (str(bs, "heading_tag") || "h2") as "h2";
+            // the collection header is the page's only H1, so guide headings stop at H2
+            const H = (str(bs, "heading_tag") === "h3" ? "h3" : "h2") as "h2" | "h3";
             const features = [1, 2, 3].filter((n) => str(bs, `feature${n}_title`));
             return (
               <div key={b.id} className={`${CARD} text-center sm:text-left`}>

@@ -257,6 +257,34 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
   ];
   const clearAll = () => setF(EMPTY);
 
+  // one-tap shortcuts over the filters above; each shows only when it narrows the list
+  const MTL = "MTL · tight, cigarette-like";
+  const BIG = "2000 mAh+ · all day";
+  const countOpt = (name: string, v: string) => products.filter((p) => (p.options[name] ?? []).includes(v)).length;
+  const narrows = (n: number) => n > 0 && n < products.length;
+  const quickPicks = [
+    narrows(products.filter((p) => p.price <= 100).length) && {
+      id: "under100", label: `Under ${money(100).replace(/\.00(?!\d)/, "")}`, active: f.max === 100 && f.min == null,
+      onClick: () => setF((x) => (x.max === 100 && x.min == null ? { ...x, max: null } : { ...x, min: null, max: 100 })),
+    },
+    narrows(countOpt("Vaping style", MTL)) && {
+      id: "mtl", label: "MTL · beginner friendly", active: (f.opts["Vaping style"] ?? []).includes(MTL),
+      onClick: () => toggleOpt("Vaping style", MTL),
+    },
+    narrows(countOpt("Battery", BIG)) && {
+      id: "battery", label: "2000 mAh+ battery", active: (f.opts.Battery ?? []).includes(BIG),
+      onClick: () => toggleOpt("Battery", BIG),
+    },
+    narrows(saleCount) && {
+      id: "sale", label: "On sale", active: f.sale,
+      onClick: () => setF((x) => ({ ...x, sale: !x.sale })),
+    },
+    products.some((p) => p.battery) && products.length > 1 && {
+      id: "sort-battery", label: "Biggest battery first", active: sort === "battery",
+      onClick: () => setSort((x) => (x === "battery" ? "featured" : "battery")),
+    },
+  ].filter((x): x is { id: string; label: string; active: boolean; onClick: () => void } => Boolean(x));
+
   const filtersPanel = (
     <div className="vp-cb-filters">
       <div className="vp-cb-search">
@@ -376,6 +404,15 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
       </aside>
 
       <div className="vp-cb__main">
+        {quickPicks.length > 0 && (
+          <div className="vp-cb-quick" role="group" aria-label="Quick picks">
+            {quickPicks.map((q) => (
+              <button key={q.id} type="button" className={`vp-cb-quick__chip${q.active ? " is-active" : ""}`} aria-pressed={q.active} onClick={q.onClick}>
+                {q.label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="vp-cb-toolbar">
           <button type="button" className="vp-cb-toolbar__filters" onClick={() => setDrawer(true)}>
             <Icon d="M3 6h18M7 12h10M10 18h4" />

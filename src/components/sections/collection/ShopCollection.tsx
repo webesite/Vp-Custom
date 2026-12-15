@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { SectionProps } from "../index";
-import { bool, str } from "@/lib/theme/settings";
+import { imageUrl, refHandle, str } from "@/lib/theme/settings";
+import { getTemplate, orderedBlocks } from "@/lib/theme/store";
+import { formatMoney } from "@/lib/money-format";
 import { getMoneyFormats } from "@/lib/data/shop";
 import { parseGid, sql } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
@@ -51,6 +53,29 @@ async function optionValues(ids: number[]) {
 }
 const isColour = (name: string) => /^colou?rs?$/i.test(name.trim());
 
+/** Brand logo set on the home "Shop by brand" strip for this collection, if any. */
+async function brandLogo(handle: string): Promise<string> {
+  const t = await getTemplate("index").catch(() => null);
+  for (const sec of Object.values(t?.sections ?? {})) {
+    if (sec.type !== "brand-strip") continue;
+    for (const b of Object.values(sec.blocks ?? {})) {
+      if (refHandle(str(b.settings, "collection")) === handle && str(b.settings, "logo")) return str(b.settings, "logo");
+    }
+  }
+  return "";
+}
+
+/** Small label above the title, by kind of collection. */
+function kindOf(handle: string, isBrand: boolean) {
+  if (isBrand) return { eyebrow: "Brand", adj: "" };
+  if (/new/.test(handle)) return { eyebrow: "Just in", adj: "new " };
+  if (/deal|sale|offer/.test(handle)) return { eyebrow: "Deals", adj: "deal-priced " };
+  if (/best|popular|top/.test(handle)) return { eyebrow: "Most popular", adj: "best-selling " };
+  return { eyebrow: "Collection", adj: "" };
+}
+const listBrands = (names: string[]) =>
+  names.length <= 1 ? names.join("") : names.length === 2 ? names.join(" & ") : `${names.slice(0, 3).join(", ")}${names.length > 3 ? " & more" : ""}`;
+
 /** sections/collection.liquid */
 export default async function ShopCollection({ section, ctx }: SectionProps) {
   const s = section.settings;
@@ -62,7 +87,8 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     getSiteSettings(),
     colIdNum ? getCollectionVmMetafields(colIdNum) : Promise.resolve({} as Record<string, unknown>),
   ]);
-  const Heading = (str(s, "heading_tag") || "h1") as "h1" | "h2";
+  // every collection page needs one H1: the collection's own name
+  const Heading = "h1";
   const all = collection.allProducts;
   const options = await optionValues(all.map((p) => parseGid(p.id, "Product")).filter((n): n is number => Boolean(n)));
   const items: BrowserItem[] = all.map((p) => ({
@@ -92,13 +118,51 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     rating: p.rating,
   }));
 
+  // live facts for the header (nothing invented: counts, brands and prices come from the products)
+  const brandCounts = new Map<string, number>();
+  for (const p of all) if (p.vendor) brandCounts.set(p.vendor, (brandCounts.get(p.vendor) ?? 0) + 1);
+  const brands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1]).map(([b]) => b);
+  const isBrand = brands.length === 1 && brands[0].toLowerCase().replace(/[^a-z]/g, "") === collection.title.toLowerCase().replace(/[^a-z]/g, "");
+  const isKits = all.length > 0 && all.filter((p) => /\bkit\b/i.test(p.title)).length >= all.length / 2;
+  const noun = isKits ? (all.length === 1 ? "pod kit" : "pod kits") : all.length === 1 ? "product" : "products";
+  const prices = all.map((p) => p.price).filter((n) => n > 0);
+  const minPrice = prices.length ? Math.min(...prices) : null;
+  const batteries = items.map((p) => p.battery).filter((n): n is number => typeof n === "number");
+  const kind = kindOf(collection.handle, isBrand);
+  const from = minPrice != null ? formatMoney(minPrice, fmt.money).replace(/\.00(?!\d)/, "") : "";
+  const autoIntro = all.length
+    ? isBrand
+      ? `${all.length} ${brands[0]} ${noun}${from ? `, from ${from}` : ""}${batteries.length > 1 ? `. Batteries from ${Math.min(...batteries).toLocaleString("en")} to ${Math.max(...batteries).toLocaleString("en")} mAh` : ""}.`
+      : `${all.length} ${kind.adj}${noun} from ${listBrands(brands)}${from ? `, from ${from}` : ""}.`
+    : "";
+  const facts = [
+    all.length ? `${all.length} ${noun}` : "",
+    from ? `From ${from}` : "",
+    brands.length > 1 ? `${brands.length} brands` : "",
+    batteries.length ? `Up to ${Math.max(...batteries).toLocaleString("en")} mAh` : "",
+  ].filter(Boolean);
+  const logo = isBrand ? await brandLogo(collection.handle) : "";
+  // banner block for this collection (Admin → collection template → Collection → Banners)
+  const banner = orderedBlocks(section).find((b) => b.type === "banner" && refHandle(str(b.settings, "collection")) === collection.handle)?.settings ?? {};
+  const bannerImg = str(banner, "image");
+  const bannerMob = str(banner, "mobile_image") || bannerImg;
+  const accent = str(banner, "accent") || "#10b981";
+  // short line under the title: model names on brand pages, brands elsewhere (from the products, not invented)
+  const models = isBrand
+    ? [...new Set(all.map((p) => p.title.replace(new RegExp(`^${brands[0].replace(/[^a-z0-9 ]/gi, "")}\\s*`, "i"), "").replace(/\s*pod\s*(kit|system)s?\s*$/i, "").trim()).filter(Boolean))]
+    : [];
+  const autoLine = isBrand ? (models.length ? `${models.slice(0, 3).join(", ")}${models.length > 3 ? " & more" : ""}` : "") : brands.length ? `From ${listBrands(brands)}` : "";
+
   const vmBadge = typeof vm.badge === "string" ? vm.badge.trim() : "";
   const vmSubtitle = typeof vm.hero_subtitle === "string" ? vm.hero_subtitle.trim() : "";
   const cp = siteSettings.collectionPage;
   const shopAllHero = collection.handle === "all" ? siteSettings.collectionPage?.shopAllHero : undefined;
-  const heroEyebrow = vmBadge || str(s, "eyebrow");
-  const heroTitle = shopAllHero?.title?.trim() || str(s, "heading") || collection.title;
+  // the template's heading / eyebrow / description describe the "all" page; other collections use their own name and live facts
+  const isAll = collection.handle === "all";
+  const heroEyebrow = vmBadge || (isAll ? str(s, "eyebrow") : kind.eyebrow);
+  const heroTitle = shopAllHero?.title?.trim() || (isAll ? str(s, "heading") : "") || (isBrand && isKits ? `${collection.title} Pod Kits` : collection.title);
   const heroSubtitle = vmSubtitle || shopAllHero?.subtitle?.trim() || "";
+  const templateDesc = isAll ? str(s, "description") : "";
 
   return (
     <section className="vp-col">
@@ -108,30 +172,46 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
           <span aria-hidden="true">/</span>
           <span aria-current="page">{collection.title}</span>
         </nav>
-        <div className="vp-col__head">
-          <div>
-            {heroEyebrow && <span className="vp-col__eyebrow">{heroEyebrow}</span>}
+        <div className={`vp-col__banner${bannerImg ? " has-image" : ""}`} style={{ ["--col-accent" as string]: accent }}>
+          {bannerImg && (
+            <picture className="vp-col__banner-pic">
+              <source media="(max-width: 767px)" srcSet={`${imageUrl(bannerMob, 480)} 480w, ${imageUrl(bannerMob, 750)} 750w`} sizes="100vw" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imageUrl(bannerImg, 1800)}
+                srcSet={[900, 1400, 1800].map((w) => `${imageUrl(bannerImg, w)} ${w}w`).join(", ")}
+                sizes="(min-width: 1440px) 1344px, 100vw"
+                alt=""
+                width={1800}
+                height={400}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          )}
+          <div className="vp-col__banner-copy">
+            {logo ? (
+              <span className="vp-col__logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imageUrl(logo, 240)} alt={`${collection.title} logo`} width={96} height={32} />
+              </span>
+            ) : (
+              heroEyebrow && <span className="vp-col__eyebrow">{heroEyebrow}</span>
+            )}
             <Heading className="vp-col__title">{heroTitle}</Heading>
-            {heroSubtitle ? (
-              <p className="vp-col__desc">{heroSubtitle}</p>
-            ) : str(s, "description") ? (
-              <p className="vp-col__desc">{str(s, "description")}</p>
+            {heroSubtitle || templateDesc || str(banner, "subtitle") ? (
+              <p className="vp-col__desc">{heroSubtitle || templateDesc || str(banner, "subtitle")}</p>
             ) : collection.descriptionHtml ? (
               <div className="vp-col__desc" dangerouslySetInnerHTML={{ __html: collection.descriptionHtml }} />
+            ) : autoLine ? (
+              <p className="vp-col__desc">{autoLine}</p>
             ) : null}
+            {facts.length > 0 && (
+              <ul className="vp-col__facts" aria-label={autoIntro || "At a glance"}>
+                {facts.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+            )}
           </div>
-          {bool(s, "show_sticker") && (
-            <div className="hidden md:flex justify-end items-center mr-8">
-              <div className="relative pointer-events-none shop-float">
-                <div className="rotate-[12deg] scale-90 relative origin-bottom">
-                  <div className="w-20 h-20 bg-gradient-to-br from-brand to-brand-dark rounded-full flex flex-col items-center justify-center border-2 border-white/80 shadow-[0_10px_20px_color-mix(in_srgb,var(--color-brand)_30%,transparent)] text-white font-black leading-none">
-                    <span className="text-sm tracking-tighter uppercase font-black">{str(s, "sticker_top")}</span>
-                    <span className="text-[7px] uppercase tracking-widest mt-1 opacity-90">{str(s, "sticker_bottom")}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         <CollectionBrowser

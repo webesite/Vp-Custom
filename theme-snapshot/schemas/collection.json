@@ -216,6 +216,43 @@
         "default": "Browse all products"
       }
     ],
-    "blocks": []
+    "blocks": [
+      {
+        "type": "banner",
+        "name": "Banner",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Dark banner at the top of one collection page. Desktop image 1800 × 400 with the kits on the right; phone image 750 × 600 with the kits bottom-right. The title, line and facts are added on top as text."
+          },
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Desktop image (1800 × 400)"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Phone image (750 × 600)"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent colour",
+            "default": "#10b981"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Line under the title (blank = automatic)"
+          }
+        ]
+      }
+    ]
   }
 }
