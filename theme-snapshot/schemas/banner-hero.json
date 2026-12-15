@@ -1,0 +1,100 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "Banner hero",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Full-width banner slider. Each slide has a wide desktop image (1920 × 760) and a phone image (750 × 1000). Keep the left 45% of the desktop image and the top 35% of the phone image calm: the text and button sit there."
+      },
+      {
+        "type": "text",
+        "id": "label",
+        "label": "Slider name (for screen readers)",
+        "default": "Featured pod kits"
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Change slides automatically",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "interval",
+        "label": "Seconds per slide",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "default": 6
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "limit": 6,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Desktop image (1920 × 760)"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Phone image (750 × 1000)"
+          },
+          {
+            "type": "text",
+            "id": "image_alt",
+            "label": "Image description (alt text)"
+          },
+          {
+            "type": "text",
+            "id": "eyebrow",
+            "label": "Small label"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "specs",
+            "label": "Spec line"
+          },
+          {
+            "type": "text",
+            "id": "button_label",
+            "label": "Button",
+            "default": "Shop now"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Button link"
+          },
+          {
+            "type": "text",
+            "id": "price_note",
+            "label": "Price note (e.g. From Dhs. 80)"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent colour",
+            "default": "#10b981"
+          }
+        ]
+      }
+    ]
+  }
+}

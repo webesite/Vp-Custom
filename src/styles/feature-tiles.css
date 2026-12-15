@@ -1,0 +1,34 @@
+/* Home "Feature tiles": big category tiles under the hero, OXVA-style. */
+.vp-ft { padding: clamp(.75rem, 1.4vw, 1.25rem) clamp(.75rem, 1.4vw, 1.25rem) 0; background: #fff; }
+.vp-ft__grid { display: grid; gap: clamp(.75rem, 1.2vw, 1.1rem); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .vp-ft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.vp-ft__tile { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 1.25rem; text-decoration: none; color: #18181b; isolation: isolate; }
+.vp-ft__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.vp-ft__tile:hover .vp-ft__img { transform: scale(1.045); }
+
+.vp-ft__copy { position: absolute; left: 0; right: 0; top: 0; padding: clamp(1.4rem, 3.4vw, 2.75rem) 1.25rem 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.vp-ft__title { font-size: clamp(1.7rem, 3.1vw, 2.9rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+.vp-ft__line { font-size: clamp(.85rem, 1.15vw, 1.1rem); color: #3f3f46; }
+.vp-ft__cta { display: inline-flex; align-items: center; gap: .9rem; margin-top: .45rem; }
+.vp-ft__badge { padding: .18rem .6rem; border-radius: 999px; background: #ef4444; color: #fff; font-size: .72rem; font-weight: 800; }
+.vp-ft__more { font-size: clamp(.95rem, 1.2vw, 1.15rem); font-weight: 600; }
+.vp-ft__more span { display: inline-block; transition: transform .2s ease; }
+.vp-ft__tile:hover .vp-ft__more span { transform: translateX(4px); }
+.vp-ft__tile:hover .vp-ft__title { color: #064e3b; }
+
+.vp-ft__tile--dark { color: #fff; }
+.vp-ft__tile--dark .vp-ft__line { color: rgba(255,255,255,.78); }
+.vp-ft__tile--dark:hover .vp-ft__title { color: #a7f3d0; }
+
+@media (prefers-reduced-motion: reduce) { .vp-ft__img, .vp-ft__more span { transition: none; } }
+
+/* phones: taller tile so the text sits above the kits */
+@media (max-width: 767px) {
+  .vp-ft__tile { aspect-ratio: 4 / 5; border-radius: 1rem; }
+  .vp-ft__copy { padding-top: 1.25rem; gap: .25rem; }
+  .vp-ft__title { font-size: 1.75rem; }
+  .vp-ft__line { font-size: .85rem; }
+  .vp-ft__cta { margin-top: .3rem; }
+}
+@media (max-width: 479px) { .vp-ft__line--note { display: none; } }
