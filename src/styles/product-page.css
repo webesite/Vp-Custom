@@ -804,3 +804,6 @@ html, body { overflow-x: clip !important; }
 .vp-pd__fbt-qv { flex-basis: 100%; margin: -4px 0 0 76px; }
 .vp-pd__total b { white-space: nowrap; }
 @media (max-width: 639px) { .vp-pd__total b { font-size: 20px; } }
+
+/* thumbnails in their own bordered box under the photo */
+.vp-pd__thumbs { padding: 10px; border: 1px solid #eef0f2; border-radius: 18px; background: #fff; gap: 10px; }
