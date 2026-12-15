@@ -229,6 +229,31 @@ export function ProductBuyBox(p: BuyBoxProps) {
     }
   };
   const buyRef = useRef<HTMLDivElement>(null);
+  // thumbnail slider: arrows only when the thumbnails don't all fit
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const [thumbEdge, setThumbEdge] = useState({ more: false, start: true, end: false });
+  const checkThumbs = () => {
+    const el = thumbsRef.current;
+    if (!el) return;
+    const more = el.scrollWidth > el.clientWidth + 2;
+    const start = el.scrollLeft <= 2;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+    setThumbEdge((p) => (p.more === more && p.start === start && p.end === end ? p : { more, start, end }));
+  };
+  const scrollThumbs = (dir: number) => thumbsRef.current?.scrollBy({ left: dir * thumbsRef.current.clientWidth * 0.8, behavior: "smooth" });
+  useEffect(() => {
+    checkThumbs();
+    window.addEventListener("resize", checkThumbs);
+    return () => window.removeEventListener("resize", checkThumbs);
+  }, []);
+  // keep the selected thumbnail visible (scrolls the row only, never the page)
+  useEffect(() => {
+    const el = thumbsRef.current;
+    const t = el?.children[slide] as HTMLElement | undefined;
+    if (!el || !t) return;
+    if (t.offsetLeft < el.scrollLeft) el.scrollTo({ left: t.offsetLeft - 4, behavior: "smooth" });
+    else if (t.offsetLeft + t.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollTo({ left: t.offsetLeft + t.offsetWidth - el.clientWidth + 4, behavior: "smooth" });
+  }, [slide]);
 
   const variant = useMemo(
     () => (p.options.length ? p.variants.find((v) => p.options.every((_, i) => v.options[i] === picked[i])) ?? null : initial),
@@ -401,12 +426,24 @@ export function ProductBuyBox(p: BuyBoxProps) {
           )}
         </div>
         {images.length > 1 && (
-          <div className="vp-pd__thumbs" role="list">
-            {images.map((g, i) => (
-              <button key={g.url} type="button" role="listitem" className={`vp-pd__thumb${i === slide ? " is-on" : ""}`} onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
-                <ShopImage src={g.url} width={160} alt="" />
+          <div className={`vp-pd__thumbwrap${thumbEdge.more ? " has-more" : ""}`}>
+            {thumbEdge.more && (
+              <button type="button" className="vp-pd__tarrow is-prev" onClick={() => scrollThumbs(-1)} disabled={thumbEdge.start} aria-label="Previous images">
+                <Svg d="m15 18-6-6 6-6" />
               </button>
-            ))}
+            )}
+            <div className="vp-pd__thumbs" role="list" ref={thumbsRef} onScroll={checkThumbs}>
+              {images.map((g, i) => (
+                <button key={g.url} type="button" role="listitem" className={`vp-pd__thumb${i === slide ? " is-on" : ""}`} onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
+                  <ShopImage src={g.url} width={160} alt="" />
+                </button>
+              ))}
+            </div>
+            {thumbEdge.more && (
+              <button type="button" className="vp-pd__tarrow is-next" onClick={() => scrollThumbs(1)} disabled={thumbEdge.end} aria-label="More images">
+                <Svg d="m9 18 6-6-6-6" />
+              </button>
+            )}
           </div>
         )}
       </div>

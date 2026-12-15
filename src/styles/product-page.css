@@ -807,3 +807,13 @@ html, body { overflow-x: clip !important; }
 
 /* thumbnails in their own bordered box under the photo */
 .vp-pd__thumbs { padding: 10px; border: 1px solid #eef0f2; border-radius: 18px; background: #fff; gap: 10px; }
+
+/* thumbnail slider: bordered box with arrows when there are more images than fit */
+.vp-pd__thumbwrap { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 10px; border: 1px solid #eef0f2; border-radius: 18px; background: #fff; }
+.vp-pd__thumbwrap .vp-pd__thumbs { flex: 1; min-width: 0; padding: 2px; border: 0; border-radius: 0; background: transparent; scroll-snap-type: x proximity; }
+.vp-pd__thumbwrap .vp-pd__thumb { scroll-snap-align: start; }
+.vp-pd__tarrow { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #e4e4e7; background: #fff; color: #18181b; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); transition: background .15s, opacity .15s; }
+.vp-pd__tarrow svg { width: 16px; height: 16px; }
+.vp-pd__tarrow:hover:not(:disabled) { background: #ecfdf5; border-color: #a7f3d0; color: #059669; }
+.vp-pd__tarrow:disabled { opacity: .35; cursor: default; }
+@media (min-width: 1024px) { .vp-pd__thumbwrap { grid-column: 1; } }
