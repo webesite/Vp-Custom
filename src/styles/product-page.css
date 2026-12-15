@@ -890,3 +890,31 @@ html, body { overflow-x: clip !important; }
 .vp-spec__row:nth-child(4n+1), .vp-spec__row:nth-child(4n+2) { background: none; }
 .vp-spec__row:nth-child(odd) { background: #f3faf6; }
 @media (min-width: 900px) { .vp-spec__row { padding: 13px 16px; } }
+/* specifications: compact rows, value right next to its name, less space around */
+.vp-spec__head { padding: 16px 22px; }
+@media (min-width: 768px) { .vp-spec__head { padding: 16px 28px; } .vp-spec__head h2 { font-size: 22px; } }
+.vp-spec__grid { padding: 10px 12px 12px; row-gap: 2px; }
+@media (min-width: 900px) { .vp-spec__grid { padding: 10px 16px 14px; row-gap: 2px; } }
+.vp-spec__row { justify-content: flex-start; gap: 0; padding: 7px 12px !important; }
+.vp-spec__row dt { flex: 0 0 240px; gap: 10px; font-size: 14px; }
+.vp-spec__ic { width: 28px; height: 28px; border-radius: 8px; }
+.vp-spec__ic svg { width: 15px; height: 15px; }
+.vp-spec__row dd { text-align: left; font-size: 14.5px; }
+@media (max-width: 639px) { .vp-spec__row { justify-content: space-between; } .vp-spec__row dt { flex: 1 1 auto; } .vp-spec__row dd { text-align: right; } }
+.vp-spec-sec { padding-bottom: 0; }
+.vp-spec-sec + * #description, .vp-spec-sec ~ * #description, #description { padding-top: 32px !important; border-top: 0 !important; }
+@media (min-width: 768px) { #description { padding-top: 40px !important; } }
+/* specifications: balanced two-part rows (name | value) */
+@media (min-width: 640px) {
+  .vp-spec__row { padding: 0 12px !important; align-items: stretch; }
+  .vp-spec__row dt { flex: 0 0 42%; padding: 8px 0; }
+  .vp-spec__row dd { flex: 1; display: flex; align-items: center; padding: 8px 0 8px 24px; border-left: 1px solid #d7e9e0; }
+}
+/* specifications: refined type (site body font, no heavy display weight) */
+.vp-spec, .vp-spec h2, .vp-spec dt, .vp-spec dd, .vp-spec p { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.vp-spec__head { align-items: center; }
+.vp-spec__eyebrow { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a7f3d0; }
+.vp-spec__head h2, .vp-spec__head h2 { font-size: 19px !important; font-weight: 700; letter-spacing: -.01em; }
+.vp-spec__head p { font-weight: 500; color: #d1fae5; }
+.vp-spec__row dt { font-weight: 500; color: #52525b; }
+.vp-spec__row dd { font-weight: 700; color: #18181b; letter-spacing: 0; }

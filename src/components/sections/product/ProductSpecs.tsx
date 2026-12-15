@@ -72,7 +72,10 @@ export default async function ProductSpecs({ ctx }: SectionProps) {
     <section id="specifications" className="vp-spec-sec">
       <div className="vp-spec">
         <div className="vp-spec__head">
-          <h2>Specifications</h2>
+          <div>
+            <span className="vp-spec__eyebrow">Tech specs</span>
+            <h2>Specifications</h2>
+          </div>
           {product?.title && <p>{product.title}</p>}
         </div>
         <dl className="vp-spec__grid">
