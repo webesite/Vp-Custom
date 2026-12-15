@@ -83,6 +83,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
         vendor: full.vendor,
         intro: (cut.length > 40 ? cut : text).slice(0, 220),
         images: full.gallery.slice(0, 5).map((g) => imageUrl(g.url, 800)),
+        optionName: full.options.map((o) => o.name).join(" / ") || "Option",
         variants: full.variants.map((v) => ({ id: v.id, title: v.title, price: v.price, compareAtPrice: v.compareAtPrice, available: v.available })),
       };
     }),
@@ -125,7 +126,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           shortDesc={stripHtml(shortDesc).trim()}
           rating={hasRating ? product.rating : null}
           gallery={product.gallery.map((g) => ({ ...g, alt: g.alt || product.title }))}
-          options={product.options.map((o) => ({ ...o, hidden: pp.showColour !== true && /^colou?rs?$/i.test(o.name.trim()) }))}
+          options={product.options.map((o) => ({ ...o, hidden: pp.showColour === false && /^colou?rs?$/i.test(o.name.trim()) }))}
           variants={product.variants}
           initialVariantId={variant?.id ?? null}
           specs={keySpecPills}

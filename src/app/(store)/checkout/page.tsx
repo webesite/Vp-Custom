@@ -47,7 +47,7 @@ export default async function CheckoutPage() {
       lines={cart.lines.map((l) => ({
         id: l.id,
         title: l.productTitle,
-        variant: lineChoices(l, site.productPage?.showColour === true),
+        variant: lineChoices(l, site.productPage?.showColour !== false),
         quantity: l.quantity,
         total: l.lineTotal,
         image: l.image ? imageUrl(l.image, 160) : null,

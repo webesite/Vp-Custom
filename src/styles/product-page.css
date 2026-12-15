@@ -817,3 +817,20 @@ html, body { overflow-x: clip !important; }
 .vp-pd__tarrow:hover:not(:disabled) { background: #ecfdf5; border-color: #a7f3d0; color: #059669; }
 .vp-pd__tarrow:disabled { opacity: .35; cursor: default; }
 @media (min-width: 1024px) { .vp-pd__thumbwrap { grid-column: 1; } }
+.vp-qv__opt { display: grid; gap: 8px; }
+.vp-qv__opt-label { font-size: 13px; color: #52525b; }
+.vp-qv__opt-label b { color: #18181b; }
+.vp-qv__opt.is-missing .vp-qv__opt-label b { color: #dc2626; }
+/* phones: popup scrolls inside, the close button stays pinned at its top */
+@media (max-width: 767px) {
+  .vp-qv { padding: 12px; }
+  .vp-qv__box { max-height: calc(100dvh - 24px); padding: 14px; gap: 14px; overscroll-behavior: contain; }
+  .vp-qv__close { position: sticky; top: 0; z-index: 2; justify-self: end; margin: 0 0 -50px; box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); background: #fff; border: 1px solid #e4e4e7; }
+  .vp-qv__title { font-size: 21px; padding-right: 0; }
+}
+
+/* buttons wait for a choice: greyed out, but still clickable (a click opens the choice to make) */
+.vp-pd__add.is-locked, .vp-pd__now-btn.is-locked, .vp-pd__bar button.is-locked, .vp-qv__add.is-locked {
+  background: #e4e4e7; color: #71717a; box-shadow: none; cursor: pointer;
+}
+.vp-pd__add.is-locked:hover, .vp-pd__now-btn.is-locked:hover, .vp-pd__bar button.is-locked:hover, .vp-qv__add.is-locked:hover { background: #d4d4d8; color: #52525b; }

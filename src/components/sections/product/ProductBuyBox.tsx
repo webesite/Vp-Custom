@@ -25,7 +25,7 @@ export type BuyBoxFlavour = { name: string; color: string; image: string; inStoc
 type DropItem = { value: string; label: string; dot?: string | null; image?: string; disabled?: boolean; note?: string };
 
 /** Accessible custom dropdown (button + listbox) so each choice can show a colour dot or picture. */
-function Dropdown({ id, items, value, onChange, placeholder, invalid }: { id: string; items: DropItem[]; value: string; onChange: (v: string) => void; placeholder: string; invalid?: boolean }) {
+export function Dropdown({ id, items, value, onChange, placeholder, invalid }: { id: string; items: DropItem[]; value: string; onChange: (v: string) => void; placeholder: string; invalid?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -197,15 +197,19 @@ const HEART_D = "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5
 const BAG_D = "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0";
 const isColourOption = (name: string) => /^colou?rs?$/i.test(name.trim());
 /** Long lists and flavours use a dropdown; short lists stay as buttons. */
-const asDropdown = (name: string, count: number) => /flavou?r|taste|quantity|qty|pack|bundle|size|strength|nicotine/i.test(name) || count > 6;
-const swatchOf = (v: string) => SWATCH.find(([r]) => r.test(v))?.[1] ?? null;
+// every variant option (colour, flavour, quantity, …) is a dropdown
+const asDropdown = (_name: string, _count: number) => true;
+export const swatchOf = (v: string) => SWATCH.find(([r]) => r.test(v))?.[1] ?? null;
 
 export function ProductBuyBox(p: BuyBoxProps) {
   const { add } = useCart();
   const money = (n: number) => formatMoney(n, p.moneyFormat);
 
   const initial = p.variants.find((v) => v.id === p.initialVariantId) ?? p.variants.find((v) => v.available) ?? p.variants[0] ?? null;
-  const [picked, setPicked] = useState<string[]>(initial?.options ?? []);
+  // nothing is pre-selected: the customer picks each option (hidden or single-value options are filled in)
+  const [picked, setPicked] = useState<string[]>(() =>
+    p.options.map((o, i) => (o.hidden || o.values.length === 1 ? initial?.options[i] ?? o.values[0] ?? "" : "")),
+  );
   const [qty, setQty] = useState(1);
   const [addons, setAddons] = useState<string[]>([]);
   const [busy, setBusy] = useState<"add" | "buy" | null>(null);
@@ -318,8 +322,10 @@ export function ProductBuyBox(p: BuyBoxProps) {
     });
   };
 
-  const price = variant?.price ?? 0;
-  const compare = variant && variant.compareAtPrice > price ? variant.compareAtPrice : 0;
+  // before a choice is made, show the starting price
+  const shown = variant ?? initial;
+  const price = shown?.price ?? 0;
+  const compare = shown && shown.compareAtPrice > price ? shown.compareAtPrice : 0;
   const pct = compare ? Math.round(((compare - price) * 100) / compare) : 0;
   const addonTotal = p.addons.filter((a) => addons.includes(a.variantId)).reduce((s, a) => s + a.price, 0);
   const total = (price + addonTotal) * qty;
@@ -336,10 +342,30 @@ export function ProductBuyBox(p: BuyBoxProps) {
     ...(p.flavours.length && !flavour ? ["flavour"] : []),
     ...(p.strengths.length && !strength ? ["nicotine strength"] : []),
   ];
+  // a click on a locked button takes the customer straight to the first choice still to make, list opened
+  const firstMissingId = (() => {
+    const i = p.options.findIndex((o, j) => !o.hidden && !picked[j]);
+    if (i >= 0) return `opt-${i}`;
+    if (p.flavours.length && !flavour) return "opt-flavour";
+    return null;
+  })();
+  const locked = missing.length > 0;
+  function openFirstMissing() {
+    const el = firstMissingId ? document.getElementById(firstMissingId) : null;
+    if (!el) {
+      buyRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => {
+      if (el.getAttribute("aria-expanded") !== "true") el.click();
+      el.focus({ preventScroll: true });
+    }, 380);
+  }
   async function submit(mode: "add" | "buy") {
     if (!variant || missing.length) {
       setNeedPick(true);
-      buyRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      openFirstMissing();
       return;
     }
     if (!available || busy) return;
@@ -680,13 +706,13 @@ export function ProductBuyBox(p: BuyBoxProps) {
             </div>
           </div>
           <div className="vp-pd__row">
-            <button type="button" className={`vp-pd__add${done ? " is-done" : ""}`} onClick={() => submit("add")} disabled={!!variant && !available}>
-              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : p.labels.add}
+            <button type="button" className={`vp-pd__add${done ? " is-done" : ""}${locked ? " is-locked" : ""}`} onClick={() => submit("add")} disabled={!!variant && !available} aria-disabled={locked}>
+              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : missing.length ? `Select ${missing[0]} first` : p.labels.add}
             </button>
             <WishlistButton handle={p.handle} className="vp-pd__wishbtn"><Svg d={HEART_D} /></WishlistButton>
           </div>
           {(!variant || available) && (
-            <button type="button" className="vp-pd__now-btn" onClick={() => submit("buy")}>
+            <button type="button" className={`vp-pd__now-btn${locked ? " is-locked" : ""}`} onClick={() => submit("buy")} aria-disabled={locked}>
               {busy === "buy" ? "Going to checkout…" : p.labels.buy}
             </button>
           )}
@@ -714,8 +740,8 @@ export function ProductBuyBox(p: BuyBoxProps) {
           <b>{money(total)}</b>
           <span>{selectionText || p.title}</span>
         </div>
-        <button type="button" onClick={() => submit("add")} disabled={!!variant && !available} tabIndex={showBar ? 0 : -1}>
-          {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added ✓" : p.labels.add}
+        <button type="button" className={locked ? "is-locked" : ""} onClick={() => submit("add")} disabled={!!variant && !available} aria-disabled={locked} tabIndex={showBar ? 0 : -1}>
+          {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added ✓" : missing.length ? `Select ${missing[0]} first` : p.labels.add}
         </button>
       </div>
 

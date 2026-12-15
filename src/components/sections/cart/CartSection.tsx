@@ -19,7 +19,7 @@ export default async function CartSection({ section, ctx }: SectionProps) {
   const cart = ctx?.cart ?? null;
   const t = await getT();
   const fmt = await getMoneyFormats();
-  const showColour = (await getSiteSettings()).productPage?.showColour === true;
+  const showColour = (await getSiteSettings()).productPage?.showColour !== false;
   const money = (n: number) => formatMoney(n, fmt.money);
   const itemCount = cart?.totalQuantity ?? 0;
   const totalCents = Math.round((cart?.total ?? 0) * 100);

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useCart } from "@/components/cart/CartContext";
 import { ShopImage } from "@/components/ui/ShopImage";
+import { Dropdown, swatchOf } from "./ProductBuyBox";
 
 export type QuickViewProduct = {
   handle: string;
@@ -12,6 +13,8 @@ export type QuickViewProduct = {
   vendor: string;
   intro: string;
   images: string[];
+  /** e.g. "Colour" — label above the dropdown */
+  optionName: string;
   variants: { id: string; title: string; price: number; compareAtPrice: number; available: boolean }[];
 };
 
@@ -24,12 +27,15 @@ const Icon = ({ d }: { d: string }) => (
 /** Small product popup: photos, price, variant choice, quantity and add to cart, without leaving the page. */
 export function QuickView({ product, money, onClose }: { product: QuickViewProduct; money: (n: number) => string; onClose: () => void }) {
   const { add } = useCart();
-  const firstOk = product.variants.findIndex((v) => v.available);
-  const [vi, setVi] = useState(firstOk < 0 ? 0 : firstOk);
+  // nothing pre-selected when there is a choice to make; a single variant is picked for you
+  const [vi, setVi] = useState(product.variants.length === 1 ? 0 : -1);
+  const [needPick, setNeedPick] = useState(false);
   const [img, setImg] = useState(0);
   const [qty, setQty] = useState(1);
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
-  const v = product.variants[vi];
+  const v = vi >= 0 ? product.variants[vi] : undefined;
+  const shown = v ?? product.variants.find((x) => x.available) ?? product.variants[0];
+  const anyInStock = product.variants.some((x) => x.available);
   const showVariants = product.variants.length > 1;
 
   useEffect(() => {
@@ -44,7 +50,18 @@ export function QuickView({ product, money, onClose }: { product: QuickViewProdu
   }, [onClose]);
 
   const addToCart = async () => {
-    if (!v?.available || state === "busy") return;
+    if (!v) {
+      setNeedPick(true);
+      // open the option list so the customer can choose right away
+      const el = document.getElementById("qv-opt");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        if (el && el.getAttribute("aria-expanded") !== "true") el.click();
+        el?.focus({ preventScroll: true });
+      }, 300);
+      return;
+    }
+    if (!v.available || state === "busy") return;
     setState("busy");
     try {
       await add([{ merchandiseId: v.id, quantity: qty }], true);
@@ -76,22 +93,31 @@ export function QuickView({ product, money, onClose }: { product: QuickViewProdu
         <div className="vp-qv__info">
           {product.vendor && <p className="vp-qv__vendor">{product.vendor}</p>}
           <h2 className="vp-qv__title">{product.title}</h2>
-          <p className={`vp-qv__stock${v?.available ? "" : " is-out"}`}>
+          <p className={`vp-qv__stock${(v ? v.available : anyInStock) ? "" : " is-out"}`}>
             <i aria-hidden="true" />
-            {v?.available ? "In stock" : "Sold out"}
+            {v ? (v.available ? "In stock" : "Sold out") : anyInStock ? "In stock" : "Sold out"}
           </p>
           <p className="vp-qv__price">
-            {v && money(v.price)}
-            {v && v.compareAtPrice > v.price && <s>{money(v.compareAtPrice)}</s>}
+            {shown && money(shown.price)}
+            {shown && shown.compareAtPrice > shown.price && <s>{money(shown.compareAtPrice)}</s>}
           </p>
           {product.intro && <p className="vp-qv__intro">{product.intro}</p>}
           {showVariants && (
-            <div className="vp-qv__opts" role="radiogroup" aria-label="Options">
-              {product.variants.map((x, i) => (
-                <button key={x.id} type="button" role="radio" aria-checked={i === vi} className={`${i === vi ? "is-on" : ""}${x.available ? "" : " is-out"}`} onClick={() => setVi(i)}>
-                  {x.title}
-                </button>
-              ))}
+            <div className={`vp-qv__opt${needPick && !v ? " is-missing" : ""}`}>
+              <label className="vp-qv__opt-label" htmlFor="qv-opt">
+                {product.optionName}: <b>{v ? v.title : "Choose one"}</b>
+              </label>
+              <Dropdown
+                id="qv-opt"
+                value={v?.title ?? ""}
+                onChange={(t) => {
+                  setVi(product.variants.findIndex((x) => x.title === t));
+                  setNeedPick(false);
+                }}
+                placeholder={`Choose ${product.optionName.toLowerCase()}`}
+                invalid={needPick && !v}
+                items={product.variants.map((x) => ({ value: x.title, label: x.title, dot: swatchOf(x.title), disabled: !x.available, note: x.available ? undefined : "Sold out" }))}
+              />
             </div>
           )}
           <div className="vp-qv__buy">
@@ -100,8 +126,8 @@ export function QuickView({ product, money, onClose }: { product: QuickViewProdu
               <span>{qty}</span>
               <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="Increase quantity">+</button>
             </div>
-            <button type="button" className="vp-qv__add" onClick={addToCart} disabled={!v?.available || state === "busy"}>
-              {!v?.available ? "Sold out" : state === "busy" ? "Adding…" : state === "done" ? "Added ✓" : `Add to cart · ${money((v?.price ?? 0) * qty)}`}
+            <button type="button" className={`vp-qv__add${!v && showVariants ? " is-locked" : ""}`} aria-disabled={!v && showVariants} onClick={addToCart} disabled={(v ? !v.available : !anyInStock) || state === "busy"}>
+              {(v ? !v.available : !anyInStock) ? "Sold out" : state === "busy" ? "Adding…" : state === "done" ? "Added ✓" : v ? "Add to cart" : `Select ${product.optionName.toLowerCase()} first`}
             </button>
           </div>
           <a href={product.url} className="vp-qv__more">

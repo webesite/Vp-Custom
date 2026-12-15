@@ -516,7 +516,7 @@ function ProductTab({ s }: { s: S }) {
       deliveryNote: s.deliveryNote || "",
       lowStockAt: numStr(s.lowStockAt),
       showWhatsapp: s.showWhatsapp !== false,
-      showColour: s.showColour === true,
+      showColour: s.showColour !== false,
       whatsappNumber: s.whatsappNumber || "",
     },
     "productPage.save"
