@@ -1,7 +1,6 @@
 import type { SectionProps } from "../index";
 import { getSiteSettings } from "@/lib/data/site-config";
 import type { MetaObject } from "@/lib/data/metafields";
-import { kitSpecCards } from "@/lib/kit-specs";
 import { specIconSvg } from "@/lib/spec-icons";
 
 const VAPE_SPEC_META: { key: string; label: string; icon: string }[] = [
@@ -57,14 +56,14 @@ export default async function ProductSpecs({ ctx }: SectionProps) {
     }
   }
 
-  // 2. custom.product_specs, 3. specs stated in the description (never the theme's JUUL sample blocks)
+  // 2. custom.product_specs (never auto-pick from descriptionHtml)
   const metaSpecs = Array.isArray(mf["custom.product_specs"]) ? (mf["custom.product_specs"] as MetaObject[]) : [];
   const rows = (
     vapeSpecs.length
       ? vapeSpecs.map((x) => ({ key: x.key, label: x.label, value: x.value, icon: x.key.startsWith("vape-custom-") ? (customSpecsRaw as { icon?: string }[])[Number(x.key.slice(12))]?.icon : undefined }))
       : metaSpecs.length
         ? metaSpecs.map((m) => ({ key: m.id, label: String(m.fields.label ?? ""), value: String(m.fields.spec_value ?? ""), icon: undefined as string | undefined }))
-        : kitSpecCards(product?.descriptionHtml ?? "").map((c) => ({ key: c.key, label: c.label, value: c.value, icon: c.key as string | undefined }))
+        : []
   ).filter((r) => r.label.trim() && r.value.trim());
   if (!rows.length) return null;
 

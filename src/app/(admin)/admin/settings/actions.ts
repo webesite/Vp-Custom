@@ -80,6 +80,7 @@ export async function saveSettingsTabAction(saveKey: string, payload: Record<str
         "collectionPage.save": "collectionPage",
         "blogSettings.save": "blog",
         "pages.save": "pages",
+        "ui.save": "ui",
       };
       const field = map[saveKey];
       if (!field) throw new Error(`Unknown settings key: ${saveKey}`);

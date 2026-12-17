@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ImagePlus, Link2, Loader2, Plus, Trash2, Upload, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, FolderOpen, ImagePlus, Link2, Loader2, Plus, Trash2, Upload, X } from "lucide-react";
 import { imageUrl } from "@/lib/theme/settings";
+import { MediaPickerModal } from "./media-picker-modal";
 
 /* ------------------------------------------------------------------ */
 /*  Form kit for the new admin panel (client side). Every page uses    */
@@ -80,6 +81,7 @@ export function ImageInput({ value, onChange, small }: { value: string; onChange
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [linkOpen, setLinkOpen] = useState(false);
+  const [libOpen, setLibOpen] = useState(false);
   const [link, setLink] = useState("");
   async function pick(files: FileList | null) {
     const f = files?.[0];
@@ -119,6 +121,9 @@ export function ImageInput({ value, onChange, small }: { value: string; onChange
           <button type="button" onClick={() => ref.current?.click()} className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
             <Upload size={13} /> Upload
           </button>
+          <button type="button" onClick={() => setLibOpen(true)} className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50">
+            <FolderOpen size={13} /> Library
+          </button>
           <button type="button" onClick={() => setLinkOpen((o) => !o)} className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
             <Link2 size={13} /> Link
           </button>
@@ -147,6 +152,7 @@ export function ImageInput({ value, onChange, small }: { value: string; onChange
         </div>
       )}
       {err && <p className="mt-1 text-xs text-rose-600">{err}</p>}
+      <MediaPickerModal open={libOpen} onClose={() => setLibOpen(false)} onSelect={(item) => onChange(item.url)} />
     </div>
   );
 }

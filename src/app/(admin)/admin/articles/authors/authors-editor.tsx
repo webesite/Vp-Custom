@@ -45,6 +45,11 @@ export function AuthorsEditor({ initial }: { initial: BlogAuthor[] }) {
   }
 
   async function save() {
+    const badLink = list.some((a) => a.links.some((l) => l.url.trim() && !/^https:\/\//.test(l.url.trim())));
+    if (badLink) {
+      window.alert("Please fix profile links so every link starts with https:// before saving.");
+      return;
+    }
     const out = list.map((a) => ({
       ...a,
       slug: a.slug || slugOf(a.name),

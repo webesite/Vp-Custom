@@ -16,8 +16,22 @@ export function RedirectsClient({ list }: { list: { id: string; path: string; ta
   const shown = q ? list.filter((r) => (r.path + " " + r.target).toLowerCase().includes(q.toLowerCase())) : list;
 
   async function add() {
+    const p = path.trim();
+    const t = target.trim();
+    if (!p.startsWith("/")) {
+      setMsg({ ok: false, text: "Old path must start with / (e.g. /products/old-name)." });
+      return;
+    }
+    if (p === t) {
+      setMsg({ ok: false, text: "Old path and new path cannot be identical." });
+      return;
+    }
+    if (list.some((r) => r.path.toLowerCase() === p.toLowerCase())) {
+      setMsg({ ok: false, text: `A redirect from "${p}" already exists.` });
+      return;
+    }
     setBusy("add");
-    const r = await addRedirectAction(path.trim(), target.trim());
+    const r = await addRedirectAction(p, t);
     setBusy(null);
     setMsg({ ok: r.ok, text: r.ok ? "Redirect added." : r.error || "Failed." });
     if (r.ok) {
@@ -26,7 +40,8 @@ export function RedirectsClient({ list }: { list: { id: string; path: string; ta
       router.refresh();
     }
   }
-  async function remove(id: string) {
+  async function remove(id: string, fromPath: string) {
+    if (!window.confirm(`Delete redirect "${fromPath}"? Customers visiting that old URL will see a 404.`)) return;
     setBusy(id);
     const r = await removeRedirectAction(id);
     setBusy(null);
@@ -58,7 +73,7 @@ export function RedirectsClient({ list }: { list: { id: string; path: string; ta
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-slate-700">{r.path}</span>
               <ArrowRight size={14} className="shrink-0 text-slate-300" />
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-emerald-700">{r.target}</span>
-              <button onClick={() => remove(r.id)} disabled={busy === r.id} className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Delete ${r.path}`}>
+              <button onClick={() => remove(r.id, r.path)} disabled={busy === r.id} className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Delete ${r.path}`}>
                 {busy === r.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
               </button>
             </li>

@@ -115,6 +115,8 @@ export type BuyBoxProps = {
   intro: string;
   /** "Frequently bought together": matching pods / coils or other kits, each with a quick add button. */
   together: BuyBoxTogether[];
+  /** Heading of that box (Admin → Settings → Product page). */
+  togetherTitle?: string;
   title: string;
   vendor: string;
   vendorUrl: string | null;
@@ -437,7 +439,11 @@ export function ProductBuyBox(p: BuyBoxProps) {
       {/* ---------- gallery ---------- */}
       <div className="vp-pd__gallery">
         <div className="vp-pd__stage">
-          {pct > 0 && <span className="vp-pd__sale">-{pct}%</span>}
+          {p.variants.length > 0 && (p.variants.every((v) => !v.available) || (!!variant && !available)) ? (
+            <span className="vp-pd__sale is-soldout">Out of Stock</span>
+          ) : pct > 0 ? (
+            <span className="vp-pd__sale">-{pct}%</span>
+          ) : null}
           {current ? (
             <button type="button" className="vp-pd__main" onClick={() => setZoom(true)} aria-label="Zoom image">
               <ShopImage key={current.url} src={current.url} width={1000} alt={current.alt || p.title} loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 100vw, 50vw" />
@@ -499,9 +505,17 @@ export function ProductBuyBox(p: BuyBoxProps) {
               <span>({p.rating.count} {p.rating.count === 1 ? "review" : "reviews"})</span>
             </a>
           )}
-          <span className={`vp-pd__stock${available ? (low ? " is-low" : "") : " is-out"}`}>
+          <span className={`vp-pd__stock${p.variants.length > 0 && p.variants.every((v) => !v.available) ? " is-out" : !variant ? "" : available ? (low ? " is-low" : "") : " is-out"}`}>
             <i aria-hidden="true" />
-            {!variant ? "Choose an option" : !available ? p.labels.soldOut : low ? `Only ${stockLeft} left` : "In stock"}
+            {p.variants.length > 0 && p.variants.every((v) => !v.available)
+              ? p.labels.soldOut
+              : !variant
+                ? "Choose an option"
+                : !available
+                  ? p.labels.soldOut
+                  : low
+                    ? `Only ${stockLeft} left`
+                    : "In stock"}
           </span>
           <div className="vp-pd__share">
             <span>Share:</span>
@@ -552,7 +566,7 @@ export function ProductBuyBox(p: BuyBoxProps) {
         )}
         {p.together.length > 0 && (
           <div className="vp-pd__fbt">
-            <p className="vp-pd__fbt-title">Frequently bought together</p>
+            <p className="vp-pd__fbt-title">{p.togetherTitle || "Frequently bought together"}</p>
             <div className="vp-pd__fbt-grid">
               {p.together.map((t) => (
                 <div key={t.handle} className="vp-pd__fbt-card">
@@ -717,12 +731,26 @@ export function ProductBuyBox(p: BuyBoxProps) {
             </div>
           </div>
           <div className="vp-pd__row">
-            <button type="button" className={`vp-pd__add${done ? " is-done" : ""}${locked ? " is-locked" : ""}`} onClick={() => submit("add")} disabled={!!variant && !available} aria-disabled={locked}>
-              {!!variant && !available ? p.labels.soldOut : busy === "add" ? "Adding…" : done ? "Added to cart ✓" : missing.length ? `Select ${missing[0]} first` : p.labels.add}
+            <button
+              type="button"
+              className={`vp-pd__add${done ? " is-done" : ""}${locked && !(p.variants.length > 0 && p.variants.every((v) => !v.available)) ? " is-locked" : ""}`}
+              onClick={() => submit("add")}
+              disabled={(!!variant && !available) || (p.variants.length > 0 && p.variants.every((v) => !v.available))}
+              aria-disabled={locked}
+            >
+              {(!!variant && !available) || (p.variants.length > 0 && p.variants.every((v) => !v.available))
+                ? p.labels.soldOut
+                : busy === "add"
+                  ? "Adding…"
+                  : done
+                    ? "Added to cart ✓"
+                    : missing.length
+                      ? `Select ${missing[0]} first`
+                      : p.labels.add}
             </button>
             <WishlistButton handle={p.handle} className="vp-pd__wishbtn"><Svg d={HEART_D} /></WishlistButton>
           </div>
-          {(!variant || available) && (
+          {(!variant || available) && !(p.variants.length > 0 && p.variants.every((v) => !v.available)) && (
             <button type="button" className={`vp-pd__now-btn${locked ? " is-locked" : ""}`} onClick={() => submit("buy")} aria-disabled={locked}>
               {busy === "buy" ? "Going to checkout…" : p.labels.buy}
             </button>
@@ -731,7 +759,9 @@ export function ProductBuyBox(p: BuyBoxProps) {
           {p.whatsapp && (
             <a className="vp-pd__wa" href={`https://wa.me/${p.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
-              Order on WhatsApp
+              {(!!variant && !available) || (p.variants.length > 0 && p.variants.every((v) => !v.available))
+                ? "Ask for restock on WhatsApp"
+                : "Order on WhatsApp"}
             </a>
           )}
           {p.labels.deliveryNote && (

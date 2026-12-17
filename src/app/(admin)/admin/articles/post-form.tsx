@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, ExternalLink, Search, Trash2, X } from "lucide-react";
 import { Field, ImageInput, SaveBar, Section, Toggle, inputCls, useDirty, useSaver } from "../_components/kit";
+import { SlugInput } from "../_components/slug-input";
 import { RichText } from "../_components/rich-text";
 import { deletePostAction, savePostAction } from "./actions";
 
@@ -215,8 +216,13 @@ export function PostForm({
               <Field label="Tags" hint="Comma separated">
                 <input value={v.tags} onChange={(e) => set({ tags: e.target.value })} className={inputCls} />
               </Field>
-              <Field label="URL handle" hint={id ? "Changing it changes the post address." : "Empty = made from the title."}>
-                <input value={v.handle} onChange={(e) => set({ handle: e.target.value })} className={`${inputCls} font-mono text-xs`} />
+              <Field label="URL handle" hint={id ? "Locked to protect live post links." : "Empty = made from the title."}>
+                <SlugInput
+                  prefix="/blogs/news/"
+                  value={v.handle}
+                  onChange={(val) => set({ handle: val })}
+                  lockedByDefault={Boolean(id)}
+                />
               </Field>
             </div>
           </Section>

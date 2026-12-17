@@ -102,7 +102,18 @@ function SingleMenuEditor({ menu }: { menu: AdminMenuData }) {
                 <button type="button" onClick={() => addChild(i)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50">
                   + Sub
                 </button>
-                <button type="button" onClick={() => removeTop(i)} className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 hover:bg-rose-50" title="Remove">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const label = it.title || "this menu link";
+                    const subCount = (it.items ?? []).length;
+                    const extra = subCount ? ` and its ${subCount} sub-link${subCount === 1 ? "" : "s"}` : "";
+                    if (!window.confirm(`Remove "${label}"${extra}?`)) return;
+                    removeTop(i);
+                  }}
+                  className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 hover:bg-rose-50"
+                  title="Remove"
+                >
                   <Trash2 size={13} />
                 </button>
               </div>
@@ -135,7 +146,14 @@ function SingleMenuEditor({ menu }: { menu: AdminMenuData }) {
                         placeholder="/url"
                         className="min-w-[140px] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs"
                       />
-                      <button type="button" onClick={() => removeChild(i, j)} className="rounded-lg border border-rose-200 bg-white p-1 text-rose-600 hover:bg-rose-50">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!window.confirm(`Remove sub-link "${sub.title || "this item"}"?`)) return;
+                          removeChild(i, j);
+                        }}
+                        className="rounded-lg border border-rose-200 bg-white p-1 text-rose-600 hover:bg-rose-50"
+                      >
                         <Trash2 size={12} />
                       </button>
                     </div>

@@ -71,8 +71,8 @@ export async function SiteFooter() {
               ) : (
                 <>
                   <span className="text-base font-black tracking-wider transition-colors font-outfit">
-                    <span className="text-zinc-950 group-hover:text-brand">VAPE</span> <span className="text-zinc-950 group-hover:text-brand">POD</span>{" "}
-                    <span className="relative text-brand group-hover:text-brand/80">S</span>
+                    <span className="text-zinc-950 group-hover:text-brand">VAPE</span>{" "}
+                    <span className="relative text-brand group-hover:text-brand/80">PODS</span>
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full animate-ping bg-brand ml-3.5"></span>
                 </>
@@ -82,7 +82,7 @@ export async function SiteFooter() {
             <InlineParagraphs className="leading-relaxed font-medium" html={footerBlurb} />
 
             <div className="grid grid-cols-2 gap-3 pt-2">
-              {socials.map((so) => (
+              {socials.filter((so) => str(s, so.key).trim()).map((so) => (
                 <a
                   key={so.key}
                   href={str(s, so.key)}
@@ -124,7 +124,12 @@ export async function SiteFooter() {
             <ul className="space-y-2 text-xs font-semibold">
               {(cols.length
                 ? cols
-                : ["JUUL 2 Devices", "JUUL 2 Pods", "JUUL 1 Devices", "JUUL 1 Pods", "Starter Kits", "All Products"].map((title) => ({ title, url: "/collections/all" }))
+                : [
+                    { title: "Pod Kits", url: "/collections/pod-kits" },
+                    { title: "New Arrivals", url: "/collections/new-arrivals" },
+                    { title: "Deals", url: "/collections/deals" },
+                    { title: "All Products", url: "/collections/all" },
+                  ]
               ).map((l, i) => (
                 <li key={i}>
                   <Link href={l.url} className={colLinkCls}>{l.title}</Link>

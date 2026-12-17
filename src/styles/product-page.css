@@ -225,7 +225,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
 }
 .vp-pd__stock.is-low { color: #c2410c; }
-.vp-pd__stock.is-out { color: #a1a1aa; }
+.vp-pd__stock.is-out { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 4px 11px; border-radius: 999px; }
 
 .vp-pd__price {
   display: flex;
@@ -288,7 +288,7 @@
   color: #09090b;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 14%, transparent);
 }
-.vp-pd__value.is-out { color: #a1a1aa; background: #fafafa; text-decoration: line-through; }
+.vp-pd__value.is-out { color: #dc2626; background: #fff1f2; border-color: #fecdd3; text-decoration: line-through; }
 .vp-pd__value.is-out.is-on { text-decoration: line-through; }
 
 /* add-ons */
@@ -372,7 +372,7 @@
 .vp-pd__add { color: #fff; background: var(--color-brand); box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--color-brand) 80%, transparent); }
 .vp-pd__add:hover { background: color-mix(in srgb, var(--color-brand) 86%, #000); }
 .vp-pd__add.is-done { background: #15803d; }
-.vp-pd__add:disabled { color: #a1a1aa; background: #f4f4f5; box-shadow: none; cursor: not-allowed; }
+.vp-pd__add:disabled { color: #dc2626; background: #fef2f2; border: 1.5px solid #fca5a5; box-shadow: none; cursor: not-allowed; }
 .vp-pd__now-btn { color: #fff; background: #09090b; }
 .vp-pd__now-btn:hover { background: #27272a; }
 .vp-pd__add:active, .vp-pd__now-btn:active { transform: scale(0.99); }
@@ -835,8 +835,10 @@ html, body { overflow-x: clip !important; }
 }
 .vp-pd__add.is-locked:hover, .vp-pd__now-btn.is-locked:hover, .vp-pd__bar button.is-locked:hover, .vp-qv__add.is-locked:hover { background: #d4d4d8; color: #52525b; }
 
-/* discounts are good news: green, not red */
+/* discounts are good news: green, not red; out-of-stock is clear red */
 .vp-pd__sale { background: #059669; box-shadow: 0 6px 16px -8px rgba(5, 150, 105, .6); }
+.vp-pd__sale.is-soldout { background: #dc2626; color: #fff; box-shadow: 0 6px 16px -8px rgba(220, 38, 38, .65); }
+.vp-pd__bar button:disabled { color: #dc2626; background: #fef2f2; border: 1.5px solid #fca5a5; box-shadow: none; cursor: not-allowed; }
 .vp-pd__save { color: #047857; background: #d1fae5; }
 
 /* Specifications: colourful spec sheet right under the buy box */

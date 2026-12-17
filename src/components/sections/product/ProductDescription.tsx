@@ -42,7 +42,13 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
   const more = t("general.read_more");
   const less = t("general.read_less");
   const adminShipping = siteSettings.productPage?.shippingText?.trim();
+  const adminShippingHtml = siteSettings.productPage?.shippingTabHtml?.trim();
   const adminReturn = siteSettings.productPage?.returnText?.trim();
+  const minOrder = Number(siteSettings.checkout?.minOrderAmount) || 85;
+  const freeDelivery = Number(siteSettings.checkout?.freeShippingThreshold) || 300;
+  const deliveryFee = Number(siteSettings.checkout?.deliveryFee) || 30;
+  const remoteExtra = 35;
+  const remoteTotal = deliveryFee + remoteExtra;
   const rawAdminCards = product?.metafields["vape.feature_cards"];
   const adminCards: (FeatureCardProps & { key: string })[] = Array.isArray(rawAdminCards)
     ? (rawAdminCards as Record<string, unknown>[])
@@ -141,6 +147,10 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
             {adminReturn && <p className="text-xs font-medium text-zinc-600">{adminReturn}</p>}
           </div>
         )}
+        {adminShippingHtml ? (
+          <div className="prose prose-sm max-w-none text-zinc-700" dangerouslySetInnerHTML={{ __html: tidyHtml(adminShippingHtml) }} />
+        ) : (
+        <>
         <div className="space-y-6">
           <h3 className="text-2xl sm:text-3xl font-black text-zinc-900">Shipping &amp; Delivery Information</h3>
           <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
@@ -153,9 +163,9 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
           <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
             We deliver anywhere across the UAE.<br /><br />
             <strong>Important note:</strong> We are unable to ship internationally due to customs and international shipping regulations.<br /><br />
-            You just have to order a minimum amount of 85 AED to get your favorite vape in your doorstep.<br />
-            Free Delivery is available from 300 AED. Spend AED 300 or more and delivery is on us, completely free.<br />
-            Orders below 300 AED will be applied for a 30 AED flat delivery charge.
+            Minimum order is AED {minOrder}.<br />
+            Free Delivery is available from AED {freeDelivery}. Spend AED {freeDelivery} or more and delivery is completely free.<br />
+            Orders below AED {freeDelivery} have a flat AED {deliveryFee} delivery charge.
           </p>
         </div>
 
@@ -163,18 +173,18 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
           <h4 className="text-xl font-black text-zinc-900">Dubai and Sharjah Delivery</h4>
           <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
             We know how important it is to get your order quickly. That is why we have made our Dubai and Sharjah delivery as fast and convenient as possible.<br /><br />
-            <strong>Free Delivery:</strong> Free Delivery is available from 300 AED.<br />
-            <strong>Delivery Charges:</strong> Orders below 300 AED will be applied for a 30 AED flat delivery fee.<br />
-            <strong>Same Day Delivery:</strong> Place your order before 9:00 PM and we will have it at your doorstep the very same day. No waiting around.<br />
-            <strong>Next Day Delivery:</strong> Ordered after 9:00 PM? No problem. Your order will be on its way the following morning.<br /><br />
-            We Deliver 7 Days a Week. That is right. Whether it is a weekday or the weekend, our delivery team is out there getting your order to you.
+            <strong>Free Delivery:</strong> Free Delivery is available from AED {freeDelivery}.<br />
+            <strong>Delivery Charges:</strong> Orders below AED {freeDelivery} carry a flat AED {deliveryFee} delivery fee.<br />
+            <strong>Same Day Delivery:</strong> Place your order before 9:00 PM and we will have it at your doorstep the very same day.<br />
+            <strong>Next Day Delivery:</strong> Ordered after 9:00 PM? Your order will be on its way the following morning.<br /><br />
+            We deliver 7 days a week across Dubai and Sharjah.
           </p>
         </div>
 
         <div className="space-y-4">
           <h4 className="text-xl font-black text-zinc-900">Outside Dubai and Sharjah</h4>
           <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
-            We also deliver to all other Emirates across the UAE. Here are our shipping and delivery policies outside of Dubai and Sharjah.<br /><br />
+            We also deliver to all other Emirates across the UAE.<br /><br />
             <strong>Delivery time:</strong><br />
             &bull; Service Days: Deliveries run 6 days a week. We are closed on Sundays.<br />
             &bull; Same Day Delivery: Orders placed before 2:00 PM will be delivered the same day.<br />
@@ -182,19 +192,19 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
             &bull; Note: Orders placed after 2:00 PM on Saturday will be delivered on Monday.<br /><br />
             <strong>Delivery charges and Payment:</strong><br />
             &bull; Cash on delivery only: Card payment is not available for deliveries outside Dubai and Sharjah.<br />
-            &bull; Free Delivery: Orders over AED 200 qualify for free delivery.<br />
-            &bull; Delivery Charge: Orders under AED 200 carry a delivery charge of AED 30.<br />
-            &bull; Minimum Order: A minimum order of AED 85 is required.
+            &bull; Free Delivery: Orders of AED {freeDelivery} and above qualify for free delivery.<br />
+            &bull; Delivery Charge: Orders under AED {freeDelivery} carry a delivery charge of AED {deliveryFee}.<br />
+            &bull; Minimum Order: A minimum order of AED {minOrder} is required.
           </p>
         </div>
 
         <div className="space-y-4">
           <h4 className="text-xl font-black text-zinc-900">Outside City Areas</h4>
           <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
-            To get delivery areas that are further from the city, here is what to expect.<br /><br />
+            For remote areas further from city centres:<br /><br />
             <strong>Delivery Time:</strong> Delivery within 2 working days. We are closed on Sundays.<br />
-            <strong>Charges:</strong> Areas further from the city carry an additional charge of AED 35.<br />
-            <strong>Note:</strong> For orders over AED 300 heading to these areas, a delivery charge of AED 35 applies.
+            <strong>Charges:</strong> Remote areas carry an additional charge of AED {remoteExtra}.<br />
+            <strong>Note:</strong> Orders of AED {freeDelivery}+ receive an AED {deliveryFee} discount (AED {remoteExtra} applies).
           </p>
         </div>
 
@@ -216,23 +226,23 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
               <tr>
                 <td className="px-4 py-3 font-medium">Dubai and Sharjah</td>
                 <td className="px-4 py-3">Same day or next morning</td>
-                <td className="px-4 py-3">AED 85</td>
-                <td className="px-4 py-3">AED 300 and above</td>
-                <td className="px-4 py-3">AED 30</td>
+                <td className="px-4 py-3">AED {minOrder}</td>
+                <td className="px-4 py-3">AED {freeDelivery} and above</td>
+                <td className="px-4 py-3">AED {deliveryFee}</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium">Outside Dubai and Sharjah</td>
                 <td className="px-4 py-3">Same day or next day</td>
-                <td className="px-4 py-3">AED 85</td>
-                <td className="px-4 py-3">AED 300 and above</td>
-                <td className="px-4 py-3">AED 30</td>
+                <td className="px-4 py-3">AED {minOrder}</td>
+                <td className="px-4 py-3">AED {freeDelivery} and above</td>
+                <td className="px-4 py-3">AED {deliveryFee}</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium">Outside city areas</td>
                 <td className="px-4 py-3">Within 2 working days</td>
-                <td className="px-4 py-3">AED 85</td>
-                <td className="px-4 py-3">AED 300+ get 30 AED Discount</td>
-                <td className="px-4 py-3">AED 65</td>
+                <td className="px-4 py-3">AED {minOrder}</td>
+                <td className="px-4 py-3">AED {freeDelivery}+ get AED {deliveryFee} discount</td>
+                <td className="px-4 py-3">AED {remoteTotal}</td>
               </tr>
             </tbody>
           </table>
@@ -242,39 +252,15 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
         </div>
 
         <div className="space-y-4">
-          <h4 className="text-xl font-black text-zinc-900">Pre Order &amp; Address Changes</h4>
-          <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
-            <strong>Pre Order:</strong> Interested in an item that is currently not available or on pre-order? Simply reach out to us via WhatsApp or email. We will sort it out for you. You can also leave us a note when placing your order and we will get back to you with all the details.<br /><br />
-            <strong>Changing Your Delivery Address:</strong> After an order is placed, it will be sent to the address you provided. If you need to change delivery location, please contact us as soon as possible. You can contact us via WhatsApp or email. We will do our best to update it before dispatch.<br />
-            <em>Please note: If a refund becomes necessary, the original shipping fee will not be included.</em>
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          <h4 className="text-xl font-black text-zinc-900">Need Help?</h4>
-          <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600">
-            Any questions about your order or delivery? Our team is always happy to help. Reach out to us on WhatsApp or email. We will get back to you as quickly as we can.
-          </p>
-        </div>
-
-        <div className="space-y-4">
           <h4 className="text-xl font-black text-zinc-900">Terms And Conditions</h4>
           <ul className="text-[13px] sm:text-sm leading-relaxed font-medium list-disc pl-5 space-y-2 text-zinc-600">
-            <li>You must be 21 years or older to place and receive an order. Orders placed by minors will not be delivered or refunded.</li>
-            <li>We dispatch every order via courier or private car. Sometimes things are outside our control. Like bad weather or heavy traffic may cause a small delay. We always do our best to deliver every order on time.</li>
-            <li>We ship without requiring a signature. Just make sure someone is available at the delivery address to collect the parcel when it arrives.</li>
-            <li>We take great care of your order from the moment it leaves us to the moment it reaches you. Your satisfaction matters to us. We make sure every order is packed and handled with care.</li>
-            <li>When your order arrives, please have your Emirates ID or Passport ready. Payment can be made by cash or card at the time of delivery.</li>
-            <li>Our products are strictly for adults. You must be 21 years or older to place and receive an order. Any order found to have been placed by a minor will not be handed over and will not be eligible for a refund.</li>
+            <li>You must be 21 years or older to place and receive an order. Please have your Emirates ID or Passport ready on delivery.</li>
+            <li>Payment can be made by cash or card at delivery (cash only outside Dubai &amp; Sharjah).</li>
+            <li>If you need to update your delivery address, contact us on WhatsApp before dispatch.</li>
           </ul>
         </div>
-
-        <div className="p-6 rounded-2xl border bg-brand/10 border-brand/20">
-          <h4 className="text-lg font-black mb-2 text-brand-dark">Our Promise to You</h4>
-          <p className="text-[13px] sm:text-sm leading-relaxed font-medium text-brand-dark">
-            We take great care of your order from the moment it leaves us to the moment it reaches you. Your satisfaction is our top priority. We make sure every order is packed and handled with care. We do our best to deliver on time.
-          </p>
-        </div>
+        </>
+        )}
       </div>
         </div>
       </div>

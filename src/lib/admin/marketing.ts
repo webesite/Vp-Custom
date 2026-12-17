@@ -155,17 +155,51 @@ export async function getSmtpConfig(): Promise<{ host: string; port: number; use
   };
 }
 
+function parseFrom(from: string): { name: string; email: string } {
+  const m = from.match(/^\s*"?([^"<]+?)"?\s*<([^>]+)>\s*$/);
+  if (m) return { name: m[1].trim(), email: m[2].trim() };
+  return { name: "Vape Pods", email: from.trim() || "noreply@vappods.ae" };
+}
+
+export function getBrevoApiKey(smtpPass?: string): string {
+  if (smtpPass && smtpPass.trim().startsWith("xkeysib-")) return smtpPass.trim();
+  return (process.env.BREVO_API_KEY || "").trim();
+}
+
 export async function sendMail(to: string, subject: string, html: string, template = "manual"): Promise<void> {
   const cfg = await getSmtpConfig();
-  if (!cfg.host || !cfg.user) throw new Error("SMTP is not configured. Configure it in Admin -> Emails.");
-  const transporter = nodemailer.createTransport({
-    host: cfg.host,
-    port: cfg.port,
-    secure: cfg.secure,
-    auth: { user: cfg.user, pass: cfg.pass },
-  });
+  const brevoKey = getBrevoApiKey(cfg.pass);
   try {
-    await transporter.sendMail({ from: cfg.from, to, subject, html });
+    if (brevoKey) {
+      const sender = parseFrom(cfg.from);
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "api-key": brevoKey,
+          "content-type": "application/json",
+          accept: "application/json",
+        },
+        body: JSON.stringify({
+          sender,
+          to: [{ email: to }],
+          subject,
+          htmlContent: html,
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`Brevo API ${res.status}: ${body || res.statusText}`);
+      }
+    } else {
+      if (!cfg.host || !cfg.user) throw new Error("Email is not configured. Set BREVO_API_KEY or configure SMTP in Admin -> Emails.");
+      const transporter = nodemailer.createTransport({
+        host: cfg.host,
+        port: cfg.port,
+        secure: cfg.secure,
+        auth: { user: cfg.user, pass: cfg.pass },
+      });
+      await transporter.sendMail({ from: cfg.from, to, subject, html });
+    }
     await sql("INSERT INTO email_log (to_email, subject, template, status) VALUES ($1, $2, $3, 'sent')", [to, subject, template]);
   } catch (e) {
     await sql("INSERT INTO email_log (to_email, subject, template, status, error) VALUES ($1, $2, $3, 'failed', $4)", [

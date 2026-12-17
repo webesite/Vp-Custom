@@ -1,14 +1,53 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { SETTING_GROUPS, SettingsNav } from "../_components/settings-nav";
 import { Field, ImageInput, ListEditor, SaveBar, Section, StringList, Toggle, inputCls, useDirty, useSaver } from "../_components/kit";
+import { HtmlContentField } from "../_components/html-content";
 import { syncAction } from "../actions/settings";
 import { saveSettingsTabAction } from "./actions";
+import { STORE_UI_DEFAULTS } from "@/lib/store-ui";
 
 type S = any;
 type Opt = { value: string; label: string };
+
+const ICON_OPTIONS: Opt[] = [
+  { value: "Truck", label: "Delivery Truck" },
+  { value: "ShieldCheck", label: "Authentic / Shield" },
+  { value: "Zap", label: "Express / Fast" },
+  { value: "Headset", label: "Customer Support" },
+  { value: "Award", label: "Award / Quality" },
+  { value: "CheckCircle", label: "Verified Check" },
+  { value: "Clock", label: "Same-Day Clock" },
+  { value: "Gift", label: "Free Gift / Offer" },
+  { value: "CreditCard", label: "Card / COD Payment" },
+  { value: "Package", label: "Sealed Package" },
+  { value: "MapPin", label: "UAE Location" },
+  { value: "Phone", label: "Phone" },
+  { value: "Mail", label: "Email" },
+  { value: "MessageCircle", label: "WhatsApp / Chat" },
+  { value: "Users", label: "Customers" },
+  { value: "Star", label: "Star Rating" },
+];
+
+const GRADIENT_OPTIONS: Opt[] = [
+  { value: "from-emerald-50 to-teal-100", label: "Emerald Mint" },
+  { value: "from-sky-50 to-blue-100", label: "Ocean Blue" },
+  { value: "from-violet-50 to-purple-100", label: "Soft Violet" },
+  { value: "from-amber-50 to-orange-100", label: "Warm Amber" },
+  { value: "from-rose-50 to-pink-100", label: "Soft Rose" },
+  { value: "from-slate-50 to-zinc-100", label: "Neutral Slate" },
+];
+
+const BADGE_COLOR_OPTIONS: Opt[] = [
+  { value: "bg-emerald-100 text-emerald-800", label: "Emerald Green" },
+  { value: "bg-sky-100 text-sky-800", label: "Sky Blue" },
+  { value: "bg-violet-100 text-violet-800", label: "Violet" },
+  { value: "bg-amber-100 text-amber-800", label: "Warm Amber" },
+  { value: "bg-rose-100 text-rose-800", label: "Rose Red" },
+  { value: "bg-slate-100 text-slate-800", label: "Neutral Slate" },
+];
 
 export function SettingsEditor({
   tab,
@@ -50,6 +89,7 @@ export function SettingsEditor({
         {t === "theme" && <ThemeTab s={settings} />}
         {t === "home" && <HomeTab s={settings.home || {}} collections={collections} />}
         {t === "checkout" && <CheckoutTab s={settings.checkout || {}} checkout={checkout} />}
+        {t === "cards" && <CardsTab s={settings.ui || {}} />}
         {t === "product" && <ProductTab s={settings.productPage || {}} />}
         {t === "collection" && <CollectionTab s={settings.collectionPage || {}} />}
         {t === "blog" && <BlogTab s={settings.blog || {}} />}
@@ -164,13 +204,15 @@ function ThemeTab({ s }: { s: S }) {
     topbarLinks: (th.topbarLinks || []) as { label: string; url: string }[],
     footerLinks: ((th.footerLinks || []) as { title: string; links: { label: string; url: string }[] }[]).map((g) => ({
       title: g.title || "",
-      linksText: (g.links || []).map((l) => `${l.label} | ${l.url}`).join("\n"),
+      links: Array.isArray(g.links) ? g.links.map((l) => ({ label: l.label || "", url: l.url || "/" })) : [],
     })),
     megaBanner: { title: "", subtitle: "", badge: "", href: "", ...(th.megaBanner || {}) },
+    megaCategories: (th.megaCategories || []) as { handle: string; title?: string; subtitle?: string }[],
     preset: th.colors?.preset || "emerald",
     headingFont: th.fonts?.heading || "playfair",
     bodyFont: th.fonts?.body || "system",
     logoUrl: s.logoUrl || "",
+    layout: { logoDesktop: "", sectionGap: "", sectionGapMobile: "", buttonColor: "", ...(th.layout || {}) } as Record<string, string>,
   };
   const { v, setV, bar } = useTab(initial, "theme.save", (x) => ({
     searchPlaceholder: x.searchPlaceholder,
@@ -178,18 +220,13 @@ function ThemeTab({ s }: { s: S }) {
     topbarLinks: x.topbarLinks,
     footerLinks: x.footerLinks.map((g) => ({
       title: g.title,
-      links: g.linksText
-        .split("\n")
-        .map((l) => l.trim())
-        .filter(Boolean)
-        .map((l) => {
-          const [label, url] = l.split("|").map((p) => p.trim());
-          return { label: label || "", url: url || "/" };
-        }),
+      links: g.links.filter((l) => l.label.trim() || l.url.trim()).map((l) => ({ label: l.label.trim(), url: l.url.trim() || "/" })),
     })),
     megaBanner: x.megaBanner,
+    megaCategories: x.megaCategories.filter((c) => c.handle?.trim()),
     colors: { preset: x.preset },
     fonts: { heading: x.headingFont, body: x.bodyFont },
+    layout: x.layout,
     ...(x.logoUrl && x.logoUrl !== initial.logoUrl ? { logoUrl: x.logoUrl } : {}),
   }));
   const PRESETS = [
@@ -239,6 +276,25 @@ function ThemeTab({ s }: { s: S }) {
           </div>
         </div>
       </Section>
+      <Section title="Layout & buttons" desc="Sizes in pixels. Empty = website default.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Logo height on computer" hint="Default 66">
+            <input inputMode="numeric" value={v.layout.logoDesktop} onChange={(e) => setV({ ...v, layout: { ...v.layout, logoDesktop: e.target.value } })} placeholder="66" className={inputCls} />
+          </Field>
+          <Field label="View all button colour" hint="Default green #10b981">
+            <div className="flex items-center gap-2">
+              <input type="color" value={/^#[0-9a-f]{6}$/i.test(v.layout.buttonColor) ? v.layout.buttonColor : "#10b981"} onChange={(e) => setV({ ...v, layout: { ...v.layout, buttonColor: e.target.value } })} className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" aria-label="Pick colour" />
+              <input value={v.layout.buttonColor} onChange={(e) => setV({ ...v, layout: { ...v.layout, buttonColor: e.target.value } })} placeholder="#10b981" className={inputCls} />
+            </div>
+          </Field>
+          <Field label="Space above & below home sections (computer)" hint="Default 56">
+            <input inputMode="numeric" value={v.layout.sectionGap} onChange={(e) => setV({ ...v, layout: { ...v.layout, sectionGap: e.target.value } })} placeholder="56" className={inputCls} />
+          </Field>
+          <Field label="Space above & below home sections (phone)" hint="Default 40">
+            <input inputMode="numeric" value={v.layout.sectionGapMobile} onChange={(e) => setV({ ...v, layout: { ...v.layout, sectionGapMobile: e.target.value } })} placeholder="40" className={inputCls} />
+          </Field>
+        </div>
+      </Section>
       <Section title="Header">
         <div className="space-y-4">
           <Field label="Search box placeholder">
@@ -268,23 +324,124 @@ function ThemeTab({ s }: { s: S }) {
           ))}
         </div>
       </Section>
+      <Section title="Mega menu category subtitles" desc="Optional custom subtitles for categories shown in the top dropdown menu.">
+        <ListEditor
+          items={v.megaCategories}
+          onChange={(x) => setV({ ...v, megaCategories: x })}
+          addLabel="Add category subtitle"
+          newItem={() => ({ handle: "", title: "", subtitle: "" })}
+          itemLabel={(x) => x.title || x.handle || "Category"}
+          fields={[
+            { key: "handle", label: "Collection slug (e.g. pod-kits)" },
+            { key: "title", label: "Display title (optional)" },
+            { key: "subtitle", label: "Short subtitle", wide: true },
+          ]}
+        />
+      </Section>
       <Section title="Footer">
         <div className="space-y-4">
           <Field label="Newsletter text">
             <input value={v.newsletterText} onChange={(e) => setV({ ...v, newsletterText: e.target.value })} className={inputCls} />
           </Field>
-          <Field label="Footer link columns" hint="One link per line as: Label | /url">
-            <ListEditor
-              items={v.footerLinks}
-              onChange={(x) => setV({ ...v, footerLinks: x })}
-              addLabel="Add column"
-              newItem={() => ({ title: "", linksText: "" })}
-              itemLabel={(x) => x.title || "Column"}
-              fields={[
-                { key: "title", label: "Column title", wide: true },
-                { key: "linksText", label: "Links", type: "textarea" },
-              ]}
-            />
+          <Field label="Footer link columns">
+            <div className="space-y-3">
+              {v.footerLinks.map((col, ci) => (
+                <div key={ci} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <div className="flex items-center gap-2">
+                    <input
+                      value={col.title}
+                      onChange={(e) =>
+                        setV({
+                          ...v,
+                          footerLinks: v.footerLinks.map((c, idx) => (idx === ci ? { ...c, title: e.target.value } : c)),
+                        })
+                      }
+                      placeholder="Column heading (e.g. Quick Links)"
+                      className={`${inputCls} font-semibold`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!window.confirm(`Remove footer column "${col.title || "this column"}"?`)) return;
+                        setV({ ...v, footerLinks: v.footerLinks.filter((_, idx) => idx !== ci) });
+                      }}
+                      className="rounded-lg border border-rose-200 bg-white p-2 text-rose-600 hover:bg-rose-50"
+                      title="Remove column"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                  <div className="space-y-1.5 pl-2">
+                    {col.links.map((lk, li) => (
+                      <div key={li} className="flex flex-wrap items-center gap-2">
+                        <input
+                          value={lk.label}
+                          onChange={(e) =>
+                            setV({
+                              ...v,
+                              footerLinks: v.footerLinks.map((c, idx) =>
+                                idx === ci ? { ...c, links: c.links.map((l, j) => (j === li ? { ...l, label: e.target.value } : l)) } : c,
+                              ),
+                            })
+                          }
+                          placeholder="Link text"
+                          className={`${inputCls} min-w-[140px] flex-1`}
+                        />
+                        <input
+                          value={lk.url}
+                          onChange={(e) =>
+                            setV({
+                              ...v,
+                              footerLinks: v.footerLinks.map((c, idx) =>
+                                idx === ci ? { ...c, links: c.links.map((l, j) => (j === li ? { ...l, url: e.target.value } : l)) } : c,
+                              ),
+                            })
+                          }
+                          placeholder="/collections/all"
+                          className={`${inputCls} min-w-[160px] flex-1 font-mono text-xs`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setV({
+                              ...v,
+                              footerLinks: v.footerLinks.map((c, idx) =>
+                                idx === ci ? { ...c, links: c.links.filter((_, j) => j !== li) } : c,
+                              ),
+                            })
+                          }
+                          className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 hover:bg-rose-50"
+                          title="Remove link"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setV({
+                          ...v,
+                          footerLinks: v.footerLinks.map((c, idx) =>
+                            idx === ci ? { ...c, links: [...c.links, { label: "", url: "/" }] } : c,
+                          ),
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50"
+                    >
+                      <Plus size={12} /> Add link
+                    </button>
+                  </div>
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => setV({ ...v, footerLinks: [...v.footerLinks, { title: "", links: [{ label: "", url: "/" }] }] })}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+              >
+                <Plus size={13} /> Add footer column
+              </button>
+            </div>
           </Field>
         </div>
       </Section>
@@ -299,7 +456,7 @@ const HOME_SECTIONS = [
   ["banners", "Promo banners"],
   ["categories", "Shop by category"],
   ["features", "Features strip"],
-  ["brand", "Featured brand (TEREA / JUUL)"],
+  ["brand", "Featured brand"],
   ["flavors", "Flavours dial"],
   ["faq", "FAQ"],
   ["trust", "Trust & reviews"],
@@ -384,7 +541,7 @@ function HomeTab({ s, collections }: { s: S; collections: Opt[] }) {
             { key: "subtitle", label: "Subtitle" },
             { key: "collection", label: "Collection", type: "select", options: collections },
             { key: "tag", label: "Tag" },
-            { key: "color", label: "Gradient (CSS classes)", wide: true },
+            { key: "color", label: "Card background style", type: "select", options: GRADIENT_OPTIONS, wide: true },
           ]}
         />
       </Section>
@@ -396,7 +553,7 @@ function HomeTab({ s, collections }: { s: S; collections: Opt[] }) {
           newItem={() => ({ icon: "Truck", title: "", desc: "" })}
           itemLabel={(x) => x.title || "Feature"}
           fields={[
-            { key: "icon", label: "Icon name (e.g. Truck, Headset)" },
+            { key: "icon", label: "Icon", type: "select", options: ICON_OPTIONS },
             { key: "title", label: "Title" },
             { key: "desc", label: "Description", type: "textarea" },
           ]}
@@ -503,13 +660,96 @@ function CheckoutTab({ s, checkout }: { s: S; checkout: { shippingFee?: number; 
   );
 }
 
+/* ---------------- Cart drawer & product cards ---------------- */
+function CardsTab({ s }: { s: S }) {
+  const D = STORE_UI_DEFAULTS;
+  const c = s.cart || {};
+  const k = s.card || {};
+  const { v, setV, bar } = useTab(
+    {
+      cart: {
+        title: c.title || "",
+        countText: c.countText || "",
+        freeText: c.freeText || "",
+        progressText: c.progressText || "",
+        checkoutLabel: c.checkoutLabel || "",
+        trustText: c.trustText || "",
+        showTrust: c.showTrust !== false,
+        emptyTitle: c.emptyTitle || "",
+        emptyText: c.emptyText || "",
+        emptyButton: c.emptyButton || "",
+        emptyLink: c.emptyLink || "",
+      },
+      card: {
+        addLabel: k.addLabel || "",
+        chooseLabel: k.chooseLabel || "",
+        soldOutLabel: k.soldOutLabel || "",
+        perksText: k.perksText || "",
+        showPerks: k.showPerks !== false,
+      },
+    },
+    "ui.save"
+  );
+  type CartKey = Exclude<keyof typeof D.cart, "showTrust">;
+  type CardKey = "addLabel" | "chooseLabel" | "soldOutLabel" | "perksText";
+  const cartField = (key: CartKey, label: string, hint?: string, wide = false) => (
+    <Field label={label} hint={hint} className={wide ? "sm:col-span-2" : ""}>
+      <input value={v.cart[key]} onChange={(e) => setV({ ...v, cart: { ...v.cart, [key]: e.target.value } })} placeholder={D.cart[key]} className={inputCls} />
+    </Field>
+  );
+  const cardField = (key: CardKey, label: string, hint?: string) => (
+    <Field label={label} hint={hint}>
+      <input value={v.card[key]} onChange={(e) => setV({ ...v, card: { ...v.card, [key]: e.target.value } })} placeholder={D.card[key]} className={inputCls} />
+    </Field>
+  );
+  return (
+    <div className="space-y-5">
+      <Section title="Side cart (cart drawer)" desc="The panel that slides in when a customer adds a product. Delivery fee and free-delivery amount come from Cart & checkout.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {cartField("title", "Heading")}
+          {cartField("countText", "Text after the item count", "Shown as: 2 items in your cart")}
+          {cartField("progressText", "Free-delivery progress text", "{amount} = how much more they need to add", true)}
+          {cartField("freeText", "Text when delivery is free", undefined, true)}
+          {cartField("checkoutLabel", "Checkout button")}
+          {cartField("trustText", "Line under the checkout button")}
+          <Field label="Show the line under the checkout button">
+            <Toggle checked={v.cart.showTrust} onChange={(x) => setV({ ...v, cart: { ...v.cart, showTrust: x } })} label={v.cart.showTrust ? "Shown" : "Hidden"} />
+          </Field>
+        </div>
+      </Section>
+      <Section title="Empty cart">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {cartField("emptyTitle", "Heading")}
+          {cartField("emptyText", "Text")}
+          {cartField("emptyButton", "Button")}
+          {cartField("emptyLink", "Button link")}
+        </div>
+      </Section>
+      <Section title="Product cards" desc="The product boxes on the home page, collections, wishlist and recommendations. Empty = the built-in text of each section.">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {cardField("addLabel", "Add to cart button")}
+          {cardField("chooseLabel", "Button for products with flavours", "Opens the product page to pick a flavour")}
+          {cardField("soldOutLabel", "Sold out text")}
+          {cardField("perksText", "Footer line on each card")}
+          <Field label="Show the footer line on each card">
+            <Toggle checked={v.card.showPerks} onChange={(x) => setV({ ...v, card: { ...v.card, showPerks: x } })} label={v.card.showPerks ? "Shown" : "Hidden"} />
+          </Field>
+        </div>
+      </Section>
+      {bar}
+    </div>
+  );
+}
+
 /* ---------------- Product page ---------------- */
 function ProductTab({ s }: { s: S }) {
   const { v, setV, bar } = useTab(
     {
       trustBadges: (s.trustBadges || []) as any[],
       shippingText: s.shippingText || "",
+      shippingTabHtml: s.shippingTabHtml || "",
       returnText: s.returnText || "",
+      reviewHighlights: (s.reviewHighlights || []) as string[],
       specOrder: (s.specOrder || []) as string[],
       addLabel: s.addLabel || "",
       buyLabel: s.buyLabel || "",
@@ -518,6 +758,8 @@ function ProductTab({ s }: { s: S }) {
       showWhatsapp: s.showWhatsapp !== false,
       showColour: s.showColour !== false,
       whatsappNumber: s.whatsappNumber || "",
+      showTogether: s.showTogether !== false,
+      togetherTitle: s.togetherTitle || "",
     },
     "productPage.save"
   );
@@ -548,6 +790,16 @@ function ProductTab({ s }: { s: S }) {
           </Field>
         </div>
       </Section>
+      <Section title="Frequently bought together" desc="Which products show there is set per product (Products → edit → Frequently bought together).">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Box on product pages">
+            <Toggle checked={v.showTogether} onChange={(c) => setV({ ...v, showTogether: c })} label={v.showTogether ? "Shown" : "Hidden"} />
+          </Field>
+          <Field label="Heading">
+            <input value={v.togetherTitle} onChange={(e) => setV({ ...v, togetherTitle: e.target.value })} placeholder="Frequently bought together" className={inputCls} />
+          </Field>
+        </div>
+      </Section>
       <Section title="Trust badges under the buy button">
         <ListEditor
           items={v.trustBadges}
@@ -556,19 +808,25 @@ function ProductTab({ s }: { s: S }) {
           newItem={() => ({ icon: "Truck", title: "", sub: "" })}
           itemLabel={(x) => x.title || "Badge"}
           fields={[
-            { key: "icon", label: "Icon name" },
+            { key: "icon", label: "Icon", type: "select", options: ICON_OPTIONS },
             { key: "title", label: "Title" },
             { key: "sub", label: "Subtitle", wide: true },
           ]}
         />
       </Section>
-      <Section title="Shipping & returns tab">
-        <div className="space-y-3">
-          <Field label="Shipping text">
-            <textarea rows={4} value={v.shippingText} onChange={(e) => setV({ ...v, shippingText: e.target.value })} className={inputCls} />
+      <Section title="Reviews sidebar highlights" desc="Short pills shown next to customer reviews (e.g. Same-Day UAE Delivery, 100% Sealed Genuine).">
+        <StringList values={v.reviewHighlights} onChange={(x) => setV({ ...v, reviewHighlights: x })} placeholder="Type highlight and press Enter" />
+      </Section>
+      <Section title="Shipping & returns tab" desc="Leave full content empty to use the automatic delivery table powered by Checkout settings.">
+        <div className="space-y-4">
+          <Field label="Short shipping highlight (top banner)">
+            <textarea rows={2} value={v.shippingText} onChange={(e) => setV({ ...v, shippingText: e.target.value })} className={inputCls} />
           </Field>
-          <Field label="Return text">
-            <textarea rows={4} value={v.returnText} onChange={(e) => setV({ ...v, returnText: e.target.value })} className={inputCls} />
+          <Field label="Short return policy note">
+            <textarea rows={2} value={v.returnText} onChange={(e) => setV({ ...v, returnText: e.target.value })} className={inputCls} />
+          </Field>
+          <Field label="Full Shipping & Delivery tab content (optional override)">
+            <HtmlContentField value={v.shippingTabHtml} onChange={(html) => setV({ ...v, shippingTabHtml: html })} />
           </Field>
         </div>
       </Section>
@@ -711,7 +969,7 @@ function BlogTab({ s }: { s: S }) {
           itemLabel={(x) => x.category || "Category"}
           fields={[
             { key: "category", label: "Category" },
-            { key: "cls", label: "Colour classes", placeholder: "bg-emerald-100 text-emerald-800" },
+            { key: "cls", label: "Badge colour", type: "select", options: BADGE_COLOR_OPTIONS },
           ]}
         />
       </Section>
@@ -750,7 +1008,7 @@ function InfoTab({ s }: { s: S }) {
           newItem={() => ({ icon: "", title: "", text: "" })}
           itemLabel={(x) => x.title || "Value"}
           fields={[
-            { key: "icon", label: "Icon name" },
+            { key: "icon", label: "Icon", type: "select", options: ICON_OPTIONS },
             { key: "title", label: "Title" },
             { key: "text", label: "Text", type: "textarea" },
           ]}
@@ -761,10 +1019,10 @@ function InfoTab({ s }: { s: S }) {
           items={v.aboutStats}
           onChange={(x) => setV({ ...v, aboutStats: x })}
           addLabel="Add number"
-          newItem={() => ({ icon: "", value: "", label: "" })}
+          newItem={() => ({ icon: "Award", value: "", label: "" })}
           itemLabel={(x) => x.label || "Number"}
           fields={[
-            { key: "icon", label: "Icon name" },
+            { key: "icon", label: "Icon", type: "select", options: ICON_OPTIONS },
             { key: "value", label: "Value" },
             { key: "label", label: "Label", wide: true },
           ]}
@@ -775,10 +1033,10 @@ function InfoTab({ s }: { s: S }) {
           items={v.contactCards}
           onChange={(x) => setV({ ...v, contactCards: x })}
           addLabel="Add card"
-          newItem={() => ({ icon: "", title: "", value: "", sub: "", href: "" })}
+          newItem={() => ({ icon: "Phone", title: "", value: "", sub: "", href: "" })}
           itemLabel={(x) => x.title || "Card"}
           fields={[
-            { key: "icon", label: "Icon name" },
+            { key: "icon", label: "Icon", type: "select", options: ICON_OPTIONS },
             { key: "title", label: "Title" },
             { key: "value", label: "Value" },
             { key: "sub", label: "Sub-text" },

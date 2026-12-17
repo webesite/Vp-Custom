@@ -2,22 +2,15 @@
 
 import { useState } from "react";
 import { inputCls } from "./kit";
-
-const EXAMPLE = `<h2>Heading</h2>
-<p>Paragraph with <strong>bold</strong> text and a <a href="/collections/all">link</a>.</p>
-<img src="https://…/image.jpg" alt="Describe the image" />
-<table>
-  <thead><tr><th>Device</th><th>Battery</th><th>Price</th></tr></thead>
-  <tbody><tr><td>Example kit</td><td>1000 mAh</td><td>AED 99</td></tr></tbody>
-</table>`;
+import { RichText } from "./rich-text";
 
 /**
- * Raw HTML box for the "Page content" section, with a live preview.
- * Headings, paragraphs, lists, tables, images and links are styled on the shop like a clean document.
+ * Visual WYSIWYG editor for "Page content" sections (Products, Collections, Homepage),
+ * with Preview and an optional Advanced HTML tab for power users.
  */
 export function HtmlContentField({ value, onChange }: { value: string; onChange: (html: string) => void }) {
-  const [tab, setTab] = useState<"html" | "preview">("html");
-  const btn = (t: "html" | "preview", label: string) => (
+  const [tab, setTab] = useState<"visual" | "preview" | "html">("visual");
+  const btn = (t: "visual" | "preview" | "html", label: string) => (
     <button
       type="button"
       onClick={() => setTab(t)}
@@ -29,21 +22,19 @@ export function HtmlContentField({ value, onChange }: { value: string; onChange:
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-1">
-        {btn("html", "HTML")}
+        {btn("visual", "Visual Editor")}
         {btn("preview", "Preview")}
-        {!value.trim() && tab === "html" && (
-          <button type="button" onClick={() => onChange(EXAMPLE)} className="ml-auto text-xs font-medium text-emerald-700 hover:underline">
-            Insert example
-          </button>
-        )}
+        {btn("html", "Advanced HTML")}
       </div>
-      {tab === "html" ? (
+      {tab === "visual" ? (
+        <RichText value={value} onChange={onChange} />
+      ) : tab === "html" ? (
         <textarea
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          rows={16}
+          rows={14}
           spellCheck={false}
-          placeholder="<h2>…</h2><p>…</p><table>…</table><img src=… alt=… />"
+          placeholder="<h2>…</h2><p>…</p>"
           className={`${inputCls} font-mono text-xs leading-relaxed`}
         />
       ) : value.trim() ? (
@@ -55,7 +46,7 @@ export function HtmlContentField({ value, onChange }: { value: string; onChange:
         <p className="rounded-lg border border-dashed border-slate-200 p-5 text-sm text-slate-400">Nothing to preview yet.</p>
       )}
       <p className="text-xs text-slate-500">
-        Use h2, h3, p, ul, ol, table, img and a tags. Leave empty to hide the section on this page.
+        Leave empty to hide this section on the storefront.
       </p>
     </div>
   );

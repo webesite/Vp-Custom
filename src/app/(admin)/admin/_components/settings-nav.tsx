@@ -18,6 +18,7 @@ import {
   Percent,
   Search,
   ShieldCheck,
+  ShoppingBag,
   ShoppingCart,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +29,7 @@ export const SETTING_GROUPS: { key: string; label: string; desc: string; icon: L
   { key: "home", label: "Home page", desc: "Section order, promo banners, tiles, trust numbers", icon: Home, tone: "bg-sky-100 text-sky-600" },
   { key: "inventory", label: "Inventory", desc: "Count stock, or just in stock / out of stock", icon: Boxes, tone: "bg-teal-100 text-teal-600" },
   { key: "checkout", label: "Cart & checkout", desc: "Delivery fee, delivery per city, payment labels", icon: ShoppingCart, tone: "bg-emerald-100 text-emerald-600" },
+  { key: "cards", label: "Cart drawer & cards", desc: "Side cart texts, product card buttons and footer", icon: ShoppingBag, tone: "bg-green-100 text-green-600" },
   { key: "product", label: "Product page", desc: "Trust badges, shipping & returns, spec order", icon: Package, tone: "bg-amber-100 text-amber-600" },
   { key: "collection", label: "Collection page", desc: "Paging, Shop All hero, sorting, filters, quiz", icon: LayoutGrid, tone: "bg-indigo-100 text-indigo-600" },
   { key: "blog", label: "Blog", desc: "Blog categories and badge colours", icon: Newspaper, tone: "bg-cyan-100 text-cyan-600" },

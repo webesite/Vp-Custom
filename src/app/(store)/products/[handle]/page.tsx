@@ -27,22 +27,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Fixed product page order: buy box, specifications, description, reviews, you may also like (plus the floating chat button). */
-const PRODUCT_ORDER = ["juul1-product-main", "juul1-product-specs", "juul1-product-description", "juul1-product-reviews", "juul1-product-recommendations", "floating-socials"];
+/** Ensure product specs section exists while respecting Admin-configured section order and additions. */
 function productLayout(t: TemplateJson | null): TemplateJson | null {
   if (!t) return t;
-  const sections: TemplateJson["sections"] = {};
-  const order: string[] = [];
-  for (const type of PRODUCT_ORDER) {
-    const id = t.order.find((k) => t.sections[k]?.type === type) ?? Object.keys(t.sections).find((k) => t.sections[k]?.type === type);
-    if (id) {
-      // specifications always show (the section hides itself when a product has no specs)
-      sections[id] = type === "juul1-product-specs" ? { ...t.sections[id], disabled: false } : t.sections[id];
-      if (type === "juul1-product-specs" || !sections[id].disabled) order.push(id);
-    } else if (type === "juul1-product-specs") {
-      sections.tech_specs = { type, settings: {} };
-      order.push("tech_specs");
-    }
+  const sections = { ...t.sections };
+  const order = [...t.order];
+  const hasSpecs = order.some((k) => sections[k]?.type === "juul1-product-specs");
+  if (!hasSpecs) {
+    sections.tech_specs = { type: "juul1-product-specs", settings: {} };
+    const mainIdx = order.findIndex((k) => sections[k]?.type === "juul1-product-main");
+    order.splice(mainIdx >= 0 ? mainIdx + 1 : 0, 0, "tech_specs");
   }
   return { ...t, sections, order };
 }

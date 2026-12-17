@@ -7,6 +7,8 @@ import {
   ArrowLeft, Check, Copy, ExternalLink, GripVertical, ImagePlus, Loader2, Plus, Search, Star, Trash2, Upload, X,
 } from "lucide-react";
 import { RichText } from "../../_components/rich-text";
+import { MediaPickerModal } from "../../_components/media-picker-modal";
+import { SlugInput } from "../../_components/slug-input";
 import { HtmlContentField } from "../../_components/html-content";
 import { Toggle } from "../../_components/kit";
 import type { AdminProductDetail, AdminProductFeatureCard, EditorContext } from "./data";
@@ -270,6 +272,7 @@ export function ProductForm({
   const [uploading, setUploading] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [urlInput, setUrlInput] = useState("");
+  const [libOpen, setLibOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   // ----- options & variants -----
@@ -414,19 +417,37 @@ export function ProductForm({
     return () => clearTimeout(t);
   }, [justSaved]);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const firstRender = useRef(true);
+  const formSnap = useMemo(
+    () =>
+      JSON.stringify([
+        title, handle, description, status, vendor, productType, tags, seoTitle, seoDescription,
+        collectionIds, media, options, rows, specs, customSpecs, featuredSpecKeys, nicotineOptions,
+        flavors, featureCards, faqs, contentHtml, reviews, related, addons, mergeOptions,
+      ]),
+    [
+      title, handle, description, status, vendor, productType, tags, seoTitle, seoDescription,
+      collectionIds, media, options, rows, specs, customSpecs, featuredSpecKeys, nicotineOptions,
+      flavors, featureCards, faqs, contentHtml, reviews, related, addons, mergeOptions,
+    ],
+  );
+  const baseSnapRef = useRef<string | null>(null);
+  const settledRef = useRef(false);
+
+  // Lock in baseline snapshot after initial mount + RichText DOM normalization settle
+  useEffect(() => {
+    const id = setTimeout(() => {
+      baseSnapRef.current = formSnap;
+      settledRef.current = true;
+      setDirty(false);
+    }, 150);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    setDirty(true);
-  }, [
-    title, handle, description, status, vendor, productType, tags, seoTitle, seoDescription,
-    collectionIds, media, options, rows, specs, customSpecs, featuredSpecKeys, nicotineOptions,
-    flavors, featureCards, faqs, contentHtml, reviews, related, addons,
-  ]);
+    if (!settledRef.current || baseSnapRef.current === null) return;
+    setDirty(formSnap !== baseSnapRef.current);
+  }, [formSnap]);
 
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
@@ -474,7 +495,16 @@ export function ProductForm({
   const [allCompare, setAllCompare] = useState("");
   const [allStock, setAllStock] = useState("");
   const [bulkScope, setBulkScope] = useState("");
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+  const selectedSet = useMemo(() => new Set(selectedKeys), [selectedKeys]);
+  const allVisibleSelected = visibleRows.length > 0 && visibleRows.every((r) => selectedSet.has(r.key));
+  const toggleRowKey = (key: string) =>
+    setSelectedKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  const toggleAllVisible = () =>
+    setSelectedKeys(allVisibleSelected ? [] : visibleRows.map((r) => r.key));
   const bulkTargetRows = useMemo(() => {
+    const picked = visibleRows.filter((r) => selectedSet.has(r.key));
+    if (picked.length) return picked;
     if (!bulkScope) return visibleRows;
     const sep = bulkScope.indexOf(":");
     if (sep < 0) return visibleRows;
@@ -482,7 +512,7 @@ export function ProductForm({
     const val = bulkScope.slice(sep + 1);
     const matched = visibleRows.filter((r) => r.options[oi] === val);
     return matched.length ? matched : visibleRows;
-  }, [bulkScope, visibleRows]);
+  }, [bulkScope, visibleRows, selectedSet]);
 
   const setAllRows = (patch: Partial<VariantRow>, scoped = false) =>
     setRows((all) => {
@@ -624,6 +654,7 @@ export function ProductForm({
 
     setSaving(false);
     if (!r.ok) return notify(false, r.error || "Save failed.");
+    baseSnapRef.current = formSnap;
     setDirty(false);
     notify(true, r.message || "Saved.");
     const newId = r.id || productId;
@@ -796,16 +827,24 @@ export function ProductForm({
                   <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
                     <Upload size={14} /> Upload
                   </button>
+                  <button type="button" onClick={() => setLibOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50">
+                    Choose from Library
+                  </button>
                 </div>
+                <MediaPickerModal
+                  open={libOpen}
+                  onClose={() => setLibOpen(false)}
+                  onSelect={(item) => setMedia((m) => [...m, { key: `src:${item.url}:${Date.now()}`, source: item.url, url: item.url, alt: item.alt || title }])}
+                />
                 <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => addFiles(e.target.files)} />
                 {uploading > 0 && <p className="flex items-center gap-1.5 text-xs text-slate-500"><Loader2 size={14} className="animate-spin" /> Uploading {uploading}…</p>}
                 <div className="mt-1 flex w-full max-w-md gap-2">
-                  <input value={urlInput} onChange={(e) => setUrlInput(e.target.value)} placeholder="…or paste an image link (https://…)" className={inputCls} />
+                  <input value={urlInput} onChange={(e) => setUrlInput(e.target.value)} placeholder="…or paste an image link (/media/… or https://…)" className={inputCls} />
                   <button
                     type="button"
                     onClick={() => {
                       const u = urlInput.trim();
-                      if (!/^https?:\/\//.test(u)) return notify(false, "Paste a full https:// image link.");
+                      if (!/^(\/media\/|https?:\/\/)/.test(u)) return notify(false, "Paste a /media/… or https:// image link.");
                       setMedia((m) => [...m, { key: `src:${u}:${Date.now()}`, source: u, url: u, alt: "" }]);
                       setUrlInput("");
                     }}
@@ -955,13 +994,20 @@ export function ProductForm({
                 </span>
               </div>
               {visibleRows.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-violet-200 bg-violet-50/40 px-3 py-2 text-xs">
-                  <span className="font-semibold text-violet-700">Set for:</span>
-                  {liveOptions.length > 1 ? (
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/40 px-3 py-2 text-xs">
+                  <span className="font-semibold text-emerald-800">Set for:</span>
+                  {selectedKeys.length > 0 ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100 px-2 py-1 font-semibold text-emerald-900">
+                      {selectedKeys.length} marked
+                      <button type="button" onClick={() => setSelectedKeys([])} className="text-emerald-700 hover:underline">
+                        (clear)
+                      </button>
+                    </span>
+                  ) : liveOptions.length > 1 ? (
                     <select
                       value={bulkScope}
                       onChange={(e) => setBulkScope(e.target.value)}
-                      className="h-8 rounded-lg border border-violet-200 bg-white px-2 text-xs font-semibold text-violet-800 outline-none focus:border-violet-400"
+                      className="h-8 rounded-lg border border-emerald-200 bg-white px-2 text-xs font-semibold text-emerald-900 outline-none focus:border-emerald-500"
                     >
                       <option value="">All {visibleRows.length} versions</option>
                       {liveOptions.map((o, oi) =>
@@ -973,20 +1019,29 @@ export function ProductForm({
                       )}
                     </select>
                   ) : (
-                    <span className="font-semibold text-violet-700">all {visibleRows.length} versions:</span>
+                    <span className="font-semibold text-emerald-800">all {visibleRows.length} versions:</span>
                   )}
-                  <input value={allPrice} onChange={(e) => setAllPrice(e.target.value)} inputMode="decimal" placeholder="Price" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-violet-400" />
-                  <button type="button" disabled={!allPrice} onClick={() => setAllRows({ price: allPrice }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50 disabled:opacity-40">Apply</button>
+                  <input value={allPrice} onChange={(e) => setAllPrice(e.target.value)} inputMode="decimal" placeholder="Price" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-emerald-500" />
+                  <button type="button" disabled={!allPrice} onClick={() => setAllRows({ price: allPrice }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-50 disabled:opacity-40">Apply</button>
                   {sale && (
                     <>
-                      <input value={allCompare} onChange={(e) => setAllCompare(e.target.value)} inputMode="decimal" placeholder="Old price" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-violet-400" />
-                      <button type="button" disabled={!allCompare} onClick={() => setAllRows({ compareAtPrice: allCompare }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50 disabled:opacity-40">Apply</button>
+                      <input value={allCompare} onChange={(e) => setAllCompare(e.target.value)} inputMode="decimal" placeholder="Old price" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-emerald-500" />
+                      <button type="button" disabled={!allCompare} onClick={() => setAllRows({ compareAtPrice: allCompare }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-50 disabled:opacity-40">Apply</button>
                     </>
                   )}
-                  {tracked && (
+                  {tracked ? (
                     <>
-                      <input value={allStock} onChange={(e) => setAllStock(e.target.value.replace(/[^\d]/g, ""))} inputMode="numeric" placeholder="Stock" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-violet-400" />
-                      <button type="button" disabled={!allStock} onClick={() => setAllRows({ stock: allStock }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-violet-700 ring-1 ring-violet-200 hover:bg-violet-50 disabled:opacity-40">Apply</button>
+                      <input value={allStock} onChange={(e) => setAllStock(e.target.value.replace(/[^\d]/g, ""))} inputMode="numeric" placeholder="Stock" className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:border-emerald-500" />
+                      <button type="button" disabled={!allStock} onClick={() => setAllRows({ stock: allStock }, true)} className="rounded-lg bg-white px-2 py-1 font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-50 disabled:opacity-40">Apply</button>
+                    </>
+                  ) : (
+                    <>
+                      <button type="button" onClick={() => setAllRows({ stock: IN_STOCK }, true)} className="rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-700">
+                        Mark in stock
+                      </button>
+                      <button type="button" onClick={() => setAllRows({ stock: "0" }, true)} className="rounded-lg bg-rose-600 px-2.5 py-1 font-semibold text-white hover:bg-rose-700">
+                        Mark out of stock
+                      </button>
                     </>
                   )}
                 </div>
@@ -996,18 +1051,40 @@ export function ProductForm({
                 <table className="w-full border-collapse text-sm [&_td]:border [&_td]:border-slate-200 [&_th]:border [&_th]:border-slate-200">
                   <thead className="bg-slate-50 text-left text-xs text-slate-500">
                     <tr>
+                      {visibleRows.length > 1 && (
+                        <th className="w-9 px-2.5 py-2 text-center">
+                          <input
+                            type="checkbox"
+                            checked={allVisibleSelected}
+                            onChange={toggleAllVisible}
+                            aria-label="Select all variants"
+                            className="h-4 w-4 cursor-pointer rounded accent-emerald-600"
+                          />
+                        </th>
+                      )}
                       {liveOptions.map((o) => (
                         <th key={o.name} className="border-r border-slate-200 px-3 py-2 font-semibold text-slate-600">{o.name}</th>
                       ))}
                       <th className="px-3 py-2 font-medium">Price (AED)</th>
                       {sale && <th className="px-3 py-2 font-medium">Old price</th>}
-                      <th className="px-3 py-2 font-medium">{tracked ? "Stock" : "In stock"}</th>
+                      <th className="px-3 py-2 font-medium">{tracked ? "Stock" : "Availability"}</th>
                       {liveOptions.length > 0 && liveMedia.length > 0 && <th className="px-3 py-2 font-medium">Image</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {visibleRows.map((r) => (
-                      <tr key={r.key}>
+                      <tr key={r.key} className={selectedSet.has(r.key) ? "bg-emerald-50/40" : ""}>
+                        {visibleRows.length > 1 && (
+                          <td className="px-2.5 py-2 text-center">
+                            <input
+                              type="checkbox"
+                              checked={selectedSet.has(r.key)}
+                              onChange={() => toggleRowKey(r.key)}
+                              aria-label={`Select ${r.options.join(" / ") || "variant"}`}
+                              className="h-4 w-4 cursor-pointer rounded accent-emerald-600"
+                            />
+                          </td>
+                        )}
                         {liveOptions.map((o, oi) => (
                           <td key={o.name} className="whitespace-nowrap border-r border-slate-100 px-3 py-2 font-medium text-slate-700">
                             {r.options[oi]}
@@ -1569,19 +1646,17 @@ export function ProductForm({
                   <Field label="Meta description" hint={`${seoDescription.length}/160`}>
                     <textarea value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} rows={3} className={inputCls} />
                   </Field>
-                  <Field label="URL handle" hint={isNew ? "Empty = made from the title." : "Changing it changes the page address — add a redirect from the old one."}>
-                    <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 text-sm focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20">
-                      <span className="pl-3 text-slate-400">/products/</span>
-                      <input
-                        value={handle}
-                        onChange={(e) => {
-                          setHandleTouched(true);
-                          setHandle(slug(e.target.value) + (e.target.value.endsWith("-") ? "-" : ""));
-                        }}
-                        placeholder={slug(title)}
-                        className="w-full rounded-r-lg bg-white px-2 py-2 outline-none"
-                      />
-                    </div>
+                  <Field label="URL handle" hint={isNew ? "Empty = made from the title." : "Locked to protect live SEO links. Click Edit only if you plan to add a redirect."}>
+                    <SlugInput
+                      prefix="/products/"
+                      value={handle}
+                      onChange={(val) => {
+                        setHandleTouched(true);
+                        setHandle(slug(val) + (val.endsWith("-") ? "-" : ""));
+                      }}
+                      placeholder={slug(title)}
+                      lockedByDefault={!isNew}
+                    />
                   </Field>
                 </div>
               </Panel>

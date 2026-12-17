@@ -13,7 +13,38 @@ export interface BulkSpecItem {
   featuredImage?: string;
   status: string;
   vape: Record<string, string>;
-  related: { handle: string; title: string }[];
+  related: { handle: string; title: string; image?: string }[];
+}
+
+export interface PickerProduct {
+  id: string;
+  handle: string;
+  title: string;
+  image?: string;
+}
+
+export async function searchBulkProductsAction(q: string): Promise<PickerProduct[]> {
+  await requirePerm("catalog");
+  const term = q.trim();
+  const rows = term
+    ? await sql<{ id: string; handle: string; title: string; image: string }>(
+        `SELECT p.id::text, p.handle, p.title,
+                COALESCE((SELECT '/media/' || f.filename FROM product_images pi JOIN files f ON f.id = pi.file_id WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1), '') AS image
+           FROM products p
+          WHERE p.status = 'active' AND (p.title ILIKE $1 OR p.handle ILIKE $1 OR p.vendor ILIKE $1)
+          ORDER BY lower(p.title) ASC
+          LIMIT 40`,
+        [like(term)],
+      )
+    : await sql<{ id: string; handle: string; title: string; image: string }>(
+        `SELECT p.id::text, p.handle, p.title,
+                COALESCE((SELECT '/media/' || f.filename FROM product_images pi JOIN files f ON f.id = pi.file_id WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1), '') AS image
+           FROM products p
+          WHERE p.status = 'active'
+          ORDER BY lower(p.title) ASC
+          LIMIT 40`,
+      );
+  return rows.map((r) => ({ id: r.id, handle: r.handle, title: r.title, image: r.image || undefined }));
 }
 
 const PER_PAGE = 25;
@@ -99,14 +130,17 @@ export async function listBulkSpecsAction(opts: {
       }
     }
 
-    const relProdMap = new Map<number, { handle: string; title: string }>();
+    const relProdMap = new Map<number, { handle: string; title: string; image?: string }>();
     if (allRelatedIds.size) {
-      const relProds = await sql<{ id: string; handle: string; title: string }>(
-        "SELECT id::text, handle, title FROM products WHERE id = ANY($1::bigint[])",
+      const relProds = await sql<{ id: string; handle: string; title: string; image: string }>(
+        `SELECT p.id::text, p.handle, p.title,
+                COALESCE((SELECT '/media/' || f.filename FROM product_images pi JOIN files f ON f.id = pi.file_id WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1), '') AS image
+           FROM products p
+          WHERE p.id = ANY($1::bigint[])`,
         [[...allRelatedIds]],
       );
       for (const rp of relProds) {
-        relProdMap.set(Number(rp.id), { handle: rp.handle, title: rp.title });
+        relProdMap.set(Number(rp.id), { handle: rp.handle, title: rp.title, image: rp.image || undefined });
       }
     }
 
@@ -119,7 +153,7 @@ export async function listBulkSpecsAction(opts: {
         featuredImage: p.image || undefined,
         status: p.status,
         vape: vapeByPid.get(p.id) ?? {},
-        related: relIds.map((rid) => relProdMap.get(rid)).filter((x): x is { handle: string; title: string } => Boolean(x)),
+        related: relIds.map((rid) => relProdMap.get(rid)).filter((x): x is { handle: string; title: string; image?: string } => Boolean(x)),
       };
     });
 

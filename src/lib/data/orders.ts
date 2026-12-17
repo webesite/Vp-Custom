@@ -2,6 +2,7 @@ import "server-only";
 import { tx, sql } from "@/lib/db";
 import { getCart, maxQty } from "./cart";
 import { getCheckoutSettings } from "./shop";
+import { sendOrderEmails } from "@/lib/admin/order-emails";
 
 export const EMIRATES = ["Abu Dhabi", "Ajman", "Dubai", "Fujairah", "Ras Al Khaimah", "Sharjah", "Umm Al Quwain"] as const;
 
@@ -101,7 +102,40 @@ export async function placeOrder(cartId: string, input: CheckoutInput): Promise<
     );
     await c.query("DELETE FROM carts WHERE id = $1", [cartId]);
     await c.query("INSERT INTO audit_log (action, entity, entity_id, detail) VALUES ('order.created', 'order', $1, $2)", [r.rows[0].id, JSON.stringify({ number: r.rows[0].number, total })]);
-    return { number: r.rows[0].number, token: r.rows[0].token };
+    return {
+      number: r.rows[0].number,
+      token: r.rows[0].token,
+      _notify: {
+        orderId: r.rows[0].id,
+        orderToken: r.rows[0].token,
+        orderName: `#${r.rows[0].number}`,
+        createdAt: new Date().toISOString(),
+        customerName: address.name,
+        customerEmail: email,
+        phone,
+        currency: cart.currency,
+        subtotal,
+        shipping,
+        totalAmount: total,
+        total: `${cart.currency} ${total.toFixed(2)}`,
+        status: "New",
+        address: [address.address1, address.address2, address.city, address.province].filter(Boolean).join(", "),
+        addressLines: [address.name, phone, address.address1, address.address2, address.city, address.province, address.country].filter(Boolean),
+        paymentMethod: "Cash on delivery",
+        note: input.note.trim() || "Payment: Cash on delivery (COD)",
+        items: lines.map((l) => ({
+          title: l.title,
+          variant: l.variantTitle || "",
+          quantity: l.quantity,
+          unitPrice: l.price,
+          lineTotal: l.price * l.quantity,
+          image: l.image,
+        })),
+      },
+    };
+  }).then((res) => {
+    void sendOrderEmails(["order_received", "staff_new_order"], res._notify);
+    return { number: res.number, token: res.token };
   });
 }
 

@@ -9,7 +9,8 @@ export const ADMIN_BRAND = {
   fullName: isAdminDemo ? "Webestone" : "Vape Pods UAE",
   adminTitle: isAdminDemo ? "Webestone Admin" : "Vape Pods Admin",
   shortTitle: isAdminDemo ? "Webestone" : "VP Admin",
-  logoSrc: "/media/logo.png",
-  collapsedLogoSrc: "/media/icon.png",
-  printLogoSrc: "/media/logo.png",
+  logoSrc: "/media/vape_pods_logo_90b1d9f8-c203-4ede-bc59-4746a4f1336a.png",
+  whiteLogoSrc: "/media/vape_pods_logo_white.png",
+  collapsedLogoSrc: "/media/vape_pods_white_favicon.png",
+  printLogoSrc: "/media/vape_pods_logo_white.png",
 } as const;

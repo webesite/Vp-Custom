@@ -31,7 +31,16 @@ export function DiscountsClient({ initial }: { initial: DiscountCode[] }) {
             e.preventDefault();
             const clean = code.trim().toUpperCase();
             if (!clean) return;
-            persist([...list.filter((d) => d.code !== clean), { code: clean, type, value: Number(value || 0), minOrder: Number(minOrder || 0), active: true, note: "" }]);
+            const numVal = Number(value || 0);
+            const numMin = Math.max(0, Number(minOrder || 0));
+            if (numVal <= 0 || (type === "percentage" && numVal > 100)) {
+              setMsg(type === "percentage" ? "Percentage must be between 1 and 100." : "Discount amount must be greater than 0.");
+              return;
+            }
+            if (list.some((d) => d.code === clean) && !window.confirm(`Discount code "${clean}" already exists. Replace it?`)) {
+              return;
+            }
+            persist([...list.filter((d) => d.code !== clean), { code: clean, type, value: numVal, minOrder: numMin, active: true, note: "" }]);
             setCode("");
           }}
           className="space-y-3 p-5 text-sm"
@@ -42,8 +51,8 @@ export function DiscountsClient({ initial }: { initial: DiscountCode[] }) {
             <option value="fixed">Fixed amount (AED)</option>
           </select>
           <div className="grid grid-cols-2 gap-2">
-            <input type="number" step="0.01" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Value" className="w-full rounded-xl border border-slate-200 px-3 py-2" />
-            <input type="number" step="0.01" value={minOrder} onChange={(e) => setMinOrder(e.target.value)} placeholder="Min order" className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+            <input type="number" step="0.01" min="0.01" max={type === "percentage" ? "100" : undefined} value={value} onChange={(e) => setValue(e.target.value)} placeholder="Value" className="w-full rounded-xl border border-slate-200 px-3 py-2" />
+            <input type="number" step="0.01" min="0" value={minOrder} onChange={(e) => setMinOrder(e.target.value)} placeholder="Min order" className="w-full rounded-xl border border-slate-200 px-3 py-2" />
           </div>
           <button disabled={pending} type="submit" className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 font-semibold text-white">
             <Plus size={14} /> Add code
@@ -73,7 +82,14 @@ export function DiscountsClient({ initial }: { initial: DiscountCode[] }) {
                   >
                     {d.active ? "Active" : "Paused"}
                   </button>
-                  <button onClick={() => persist(list.filter((x) => x.code !== d.code))} className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50">
+                  <button
+                    onClick={() => {
+                      if (!window.confirm(`Delete discount code "${d.code}"?`)) return;
+                      persist(list.filter((x) => x.code !== d.code));
+                    }}
+                    className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50"
+                    aria-label={`Delete ${d.code}`}
+                  >
                     <Trash2 size={13} />
                   </button>
                 </div>

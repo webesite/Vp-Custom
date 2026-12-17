@@ -3,7 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import { sql } from "@/lib/db";
 import { guard } from "@/lib/admin/guard";
 import { getOrderDetail } from "@/lib/admin/order-workflow";
-import { ADMIN_BRAND, isAdminDemoMode } from "@/lib/admin/brand";
+import { ADMIN_BRAND } from "@/lib/admin/brand";
+import { getSiteSettings } from "@/lib/data/site-config";
 import { dateTime, money } from "../../_components/ui";
 import { PrintButton } from "../[id]/print-button";
 
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: `Delivery slips | ${ADMIN_BRAND.adminTitle}` };
 
 const thumb = (src: string) =>
-  src && (src.startsWith("/media/") || src.startsWith("/images/")) ? `/_next/image?url=${encodeURIComponent(src)}&w=96&q=75` : src;
+  src && src.startsWith("/media/") ? `${src}${src.includes("?") ? "&" : "?"}width=120` : src;
 
 /* Delivery slips for one or more orders: /admin/orders/print?ids=1,2,3 (one slip per printed page). */
 export default async function PrintSlipsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -22,11 +23,13 @@ export default async function PrintSlipsPage({ searchParams }: { searchParams: P
     .filter((s) => /^\d+$/.test(s))
     .slice(0, 50);
 
-  const [orders, shopRows] = await Promise.all([
+  const [orders, shopRows, site] = await Promise.all([
     Promise.all(ids.map((id) => getOrderDetail(id))).then((l) => l.filter((o): o is NonNullable<typeof o> => o !== null)),
     sql<{ value: { phone?: string } }>("SELECT value FROM settings WHERE key = 'shop'").catch(() => []),
+    getSiteSettings().catch(() => null),
   ]);
   const storePhone = shopRows[0]?.value?.phone || "";
+  const printLogo = ADMIN_BRAND.printLogoSrc;
 
   return (
     <div>
@@ -48,9 +51,9 @@ export default async function PrintSlipsPage({ searchParams }: { searchParams: P
               <header className="flex items-center justify-between gap-4 border-b-4 border-[#d4a017] bg-[#064e3b] px-6 py-4 text-white print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={ADMIN_BRAND.printLogoSrc}
+                  src={`${printLogo}?width=360`}
                   alt={ADMIN_BRAND.fullName}
-                  className={isAdminDemoMode() ? "h-10 w-auto rounded-lg bg-white px-2.5 py-1" : "h-10 w-auto"}
+                  className="h-9 w-auto max-w-[190px] object-contain"
                 />
                 <div className="text-right text-xs leading-relaxed text-emerald-100">
                   <p className="font-semibold text-white">Delivery slip</p>

@@ -4,6 +4,7 @@ import { lineChoices } from "@/lib/cart-display";
 import Link from "next/link";
 import { useCart } from "./CartContext";
 import { formatMoney } from "@/lib/money-format";
+import { useStoreUi } from "@/components/ui/StoreUi";
 
 const Svg = ({ d, className }: { d: string; className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -15,9 +16,16 @@ const TRUCK = "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2|M15 18H
 const TRASH = "M3 6h18|M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6|M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2|M10 11v6|M14 11v6";
 const CASH = "M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z|M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z|M6 12h.01M18 12h.01";
 
+/** "Add {amount} more…": puts the amount where {amount} is (or at the end). */
+function withAmount(text: string, amount: React.ReactNode) {
+  const [a, b] = text.includes("{amount}") ? text.split("{amount}", 2) : [text + " ", ""];
+  return <>{a}{amount}{b}</>;
+}
+
 /** snippets/cart-drawer.liquid — delivery follows Admin → Settings → Checkout, same as the checkout page. */
 export function CartDrawer({ showColour = false, shippingFee = 0, freeShippingOver = 0, moneyFormat = "" }: { showColour?: boolean; shippingFee?: number; freeShippingOver?: number; moneyFormat?: string }) {
   const { cart, count, isOpen, closeDrawer, changeLine } = useCart();
+  const t = useStoreUi().cart;
   const fmtMoney = (n: number) => (moneyFormat ? formatMoney(n, moneyFormat) : `${cart?.currency || "AED"} ${n.toFixed(2)}`);
   const lines = cart?.lines ?? [];
   const subtotal = cart?.total ?? 0;
@@ -32,8 +40,8 @@ export function CartDrawer({ showColour = false, shippingFee = 0, freeShippingOv
         <header className="vp-cd__head">
           <span className="vp-cd__badge"><Svg d={BAG} /></span>
           <div className="vp-cd__title">
-            <h2>Shopping Cart</h2>
-            <p><span data-j1-cart-drawer-count>{count}</span> {count === 1 ? "item" : "items"} in your cart</p>
+            <h2>{t.title}</h2>
+            <p><span data-j1-cart-drawer-count>{count}</span> {count === 1 ? "item" : "items"} {t.countText}</p>
           </div>
           <button type="button" onClick={closeDrawer} aria-label="Close cart" className="vp-cd__close"><Svg d="M18 6 6 18|m6 6 12 12" /></button>
         </header>
@@ -43,9 +51,9 @@ export function CartDrawer({ showColour = false, shippingFee = 0, freeShippingOv
             <p>
               <Svg d={TRUCK} />
               {toFree > 0 ? (
-                <span>Add <b>{fmtMoney(toFree)}</b> more for <b>free delivery</b></span>
+                <span>{withAmount(t.progressText, <b key="a">{fmtMoney(toFree)}</b>)}</span>
               ) : (
-                <span>🎉 You get <b>free delivery</b> on this order</span>
+                <span>{t.freeText}</span>
               )}
               {freeShippingOver > 0 && <em>{pct}%</em>}
             </p>
@@ -57,9 +65,9 @@ export function CartDrawer({ showColour = false, shippingFee = 0, freeShippingOv
           {count === 0 ? (
             <div className="vp-cd__empty">
               <span className="vp-cd__emptyicon"><Svg d={BAG} /></span>
-              <h3>Your cart is empty</h3>
-              <p>Find your next pod kit and it will show up here.</p>
-              <Link href="/collections/pod-systems" onClick={closeDrawer} className="vp-cd__shop">Start shopping <Svg d="M5 12h14|m12 5 7 7-7 7" /></Link>
+              <h3>{t.emptyTitle}</h3>
+              <p>{t.emptyText}</p>
+              <Link href={t.emptyLink} onClick={closeDrawer} className="vp-cd__shop">{t.emptyButton} <Svg d="M5 12h14|m12 5 7 7-7 7" /></Link>
             </div>
           ) : (
             lines.map((item) => {
@@ -103,10 +111,10 @@ export function CartDrawer({ showColour = false, shippingFee = 0, freeShippingOv
             <div className="is-total"><dt>Total</dt><dd>{fmtMoney(subtotal + shipping)}</dd></div>
           </dl>
           <Link href="/cart/checkout" prefetch={false} onClick={closeDrawer} className="vp-cd__checkout">
-            Proceed to Checkout
+            {t.checkoutLabel}
             <Svg d="M5 12h14|m12 5 7 7-7 7" />
           </Link>
-          <p className="vp-cd__trust"><Svg d={CASH} /> Cash on delivery</p>
+          {t.showTrust && t.trustText && <p className="vp-cd__trust"><Svg d={CASH} /> {t.trustText}</p>}
         </footer>
       </aside>
     </div>

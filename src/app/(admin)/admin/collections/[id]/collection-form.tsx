@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { RichText } from "../../_components/rich-text";
+import { SlugInput } from "../../_components/slug-input";
 import { HtmlContentField } from "../../_components/html-content";
 import { Field, ImageInput, ListEditor, SaveBar, Section, Toggle, inputCls, useDirty, useSaver } from "../../_components/kit";
 import { deleteCollectionAction } from "../actions";
@@ -799,15 +800,13 @@ export function CollectionForm({
               <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{f.seoDescription || f.descriptionHtml.replace(/<[^>]+>/g, " ").trim().slice(0, 160)}</p>
             </div>
             <div className="space-y-3">
-              <Field label="URL slug" hint="Example: juul-in-abu-dhabi">
-                <div className="flex items-center overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20">
-                  <span className="select-none border-r border-slate-100 bg-slate-50 px-3 py-2.5 text-xs text-slate-400">/collections/</span>
-                  <input
-                    value={f.handle}
-                    onChange={(e) => set({ handle: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })}
-                    className="w-full px-3 py-2.5 text-sm text-slate-900 outline-none"
-                  />
-                </div>
+              <Field label="URL slug" hint="Example: pod-kits-in-dubai · Locked to protect live links.">
+                <SlugInput
+                  prefix="/collections/"
+                  value={f.handle}
+                  onChange={(val) => set({ handle: val.toLowerCase().replace(/[^a-z0-9-]+/g, "-") })}
+                  lockedByDefault={Boolean(detail.handle)}
+                />
               </Field>
               <Field label="Page title" hint={`${f.seoTitle.length}/70`}><input value={f.seoTitle} onChange={(e) => set({ seoTitle: e.target.value })} className={inputCls} /></Field>
               <Field label="Meta description" hint={`${f.seoDescription.length}/160`}><textarea rows={3} value={f.seoDescription} onChange={(e) => set({ seoDescription: e.target.value })} className={inputCls} /></Field>

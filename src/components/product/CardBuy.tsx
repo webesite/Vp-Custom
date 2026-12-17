@@ -3,9 +3,11 @@
 import { useRef, useState } from "react";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { CardSelect } from "./CardSelect";
+import { useStoreUi } from "@/components/ui/StoreUi";
 
 /** Quantity stepper + Add to cart on a product card. */
-export function CardBuy({ variantId, title, label, max }: { variantId: string; title: string; label: string; max?: number | null }) {
+export function CardBuy({ variantId, title, label: sectionLabel, max }: { variantId: string; title: string; label: string; max?: number | null }) {
+  const label = useStoreUi().cardSet.addLabel || sectionLabel;
   const [qty, setQty] = useState(1);
   const cap = max && max > 0 ? Math.min(max, 99) : 99;
   return (
@@ -35,8 +37,8 @@ export type CardChoiceVariant = { id: string; opts: string[]; available: boolean
  */
 export function CardChoiceBuy({
   title,
-  label,
-  soldOutLabel,
+  label: sectionLabel,
+  soldOutLabel: sectionSoldOut,
   options,
   variants,
   strengths = [],
@@ -51,6 +53,9 @@ export function CardChoiceBuy({
   /** Price shown until a variant is picked (the product's lowest price). */
   base: { now: string; was: string; save: string };
 }) {
+  const { cardSet } = useStoreUi();
+  const label = cardSet.addLabel || sectionLabel;
+  const soldOutLabel = cardSet.soldOutLabel || sectionSoldOut;
   // nothing is pre-selected: the customer picks every option on purpose
   const [picked, setPicked] = useState<string[]>(() => options.map(() => ""));
   const [strength, setStrength] = useState(strengths.length === 1 ? strengths[0] : "");

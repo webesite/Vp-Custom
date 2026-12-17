@@ -1,3 +1,4 @@
+import { env } from "@/core/config/env";
 import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
@@ -12,7 +13,6 @@ import { sql } from "@/lib/db";
 import { imageUrl } from "@/lib/theme/settings";
 import { ProductBuyBox } from "./ProductBuyBox";
 import { cardNeedsChoice } from "@/components/product/ProductCard";
-import { kitSpecCards } from "@/lib/kit-specs";
 import { matchingAddonHandles } from "@/lib/data/matching-addons";
 
 
@@ -61,7 +61,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   const pickedAddons = productRefHandles(product.metafields["custom.addons"]);
   const addonHandles = pickedAddons.length ? pickedAddons : await matchingAddonHandles(product.title, product.vendor, product.handle);
   const addons = (await getProductsByHandles(addonHandles)).slice(0, 4);
-  const specCards = keySpecKeys.length || customSpecs.some((c) => c?.featured) ? [] : kitSpecCards(product.descriptionHtml);
+  const specCards: never[] = [];
   // "Frequently bought together": matching pods / coils, else other kits from the same brand, else the same collection
   let together: CardProduct[] = addons.filter((a) => a.available).slice(0, 2);
   if (together.length < 2) {
@@ -119,7 +119,8 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           handle={product.handle}
           crumbs={[{ label: "Home", url: "/" }, { label: str(s, "breadcrumb_collection") || "Shop", url: collectionUrl }]}
           intro={intro}
-          together={together.map((t, i) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, // quick add only when there is nothing to choose (one variant, no flavours); otherwise the customer picks first
+          togetherTitle={pp.togetherTitle?.trim() || "Frequently bought together"}
+          together={pp.showTogether === false ? [] : together.map((t, i) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, // quick add only when there is nothing to choose (one variant, no flavours); otherwise the customer picks first
             variantId: t.variant?.available && t.variantCount === 1 && !cardNeedsChoice(t) ? t.variant.id : null,
             // flavours are picked on the product page only, so no quick view for those
             quick: cardNeedsChoice(t) ? null : quickData[i] }))}
@@ -151,7 +152,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           }}
           lowStockAt={lowStockRaw === "" ? 5 : Math.max(0, parseInt(lowStockRaw, 10) || 0)}
           whatsapp={whatsapp}
-          pageUrl={`https://vappods.ae/products/${product.handle}`}
+          pageUrl={`${env.SITE_URL.replace(/\/$/, "")}/products/${product.handle}`}
         />
       </div>
     </section>

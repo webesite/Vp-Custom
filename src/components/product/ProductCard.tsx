@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ShopImage } from "@/components/ui/ShopImage";
 import { PlaceholderSvg } from "@/components/ui/PlaceholderSvg";
 import { WishlistButton } from "@/components/wishlist/WishlistContext";
+import { CardText } from "@/components/ui/StoreUi";
 import { CardBuy, CardChoiceBuy } from "./CardBuy";
 import { CardPerks } from "./CardPerks";
 import type { CardChoice, CardProduct } from "@/lib/data/products";
@@ -29,7 +30,7 @@ export type ProductCardData = {
   strengths?: string[];
 };
 
-export type CardBadge = { label: string; kind?: "top" | "deal" | "plain"; icon?: "trophy" | "star" | "fire" };
+export type CardBadge = { label: string; kind?: "top" | "deal" | "soldout" | "plain"; icon?: "trophy" | "star" | "fire" };
 
 const ICONS = {
   trophy: <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />,
@@ -75,13 +76,19 @@ export function ProductCard({
   const hasCompare = p.compare > p.price;
   const pct = hasCompare ? Math.round(((p.compare - p.price) * 100) / p.compare) : 0;
   const lowLeft = lowStock > 0 && p.quantity != null && p.quantity > 0 && p.quantity <= lowStock ? p.quantity : 0;
-  const b: CardBadge | null = badge !== undefined ? badge : hasCompare ? { label: `-${pct}% Off`, kind: "deal", icon: "fire" } : null;
+  const b: CardBadge | null = !p.available
+    ? { label: soldOutLabel || "Sold Out", kind: "soldout" }
+    : badge !== undefined
+      ? badge
+      : hasCompare
+        ? { label: `-${pct}% Off`, kind: "deal", icon: "fire" }
+        : null;
   const r = p.rating;
   return (
-    <article className={`vp-bsx-card vp-bsx-card--t${index % 4}`}>
+    <article className={`vp-bsx-card vp-bsx-card--t${index % 4}${!p.available ? " is-soldout-card" : ""}`}>
       <div className="vp-bsx-card__media">
         {b && (
-          <span className={`vp-bsx-card__badge${b.kind === "top" ? " is-top" : b.kind === "deal" ? " is-deal" : ""}`}>
+          <span className={`vp-bsx-card__badge${b.kind === "top" ? " is-top" : b.kind === "deal" ? " is-deal" : b.kind === "soldout" ? " is-soldout" : ""}`}>
             {b.icon && (
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 {ICONS[b.icon]}
@@ -117,7 +124,10 @@ export function ProductCard({
         )}
         {extra}
         {!p.available ? (
-          <p className="vp-bsx-card__status is-out">{soldOutLabel}</p>
+          <p className="vp-bsx-card__status is-out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6M9 9l6 6" /></svg>
+            <CardText k="soldOutLabel" fallback={soldOutLabel} />
+          </p>
         ) : lowLeft ? (
           <p className="vp-bsx-card__status is-low">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{ICONS.fire}</svg>
@@ -151,13 +161,13 @@ export function ProductCard({
             </div>
             {p.available && p.needsChoice ? (
               <Link href={p.url} className="vp-bsx__add vp-bsx__add--full">
-                {chooseLabel}
+                <CardText k="chooseLabel" fallback={chooseLabel} />
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
               </Link>
             ) : p.available && p.variantId ? (
               <CardBuy variantId={p.variantId} title={p.title} label={addLabel} max={p.quantity} />
             ) : (
-              <span className="vp-bsx__add is-disabled">{soldOutLabel}</span>
+              <span className="vp-bsx__add is-disabled"><CardText k="soldOutLabel" fallback={soldOutLabel} /></span>
             )}
           </div>
         )}

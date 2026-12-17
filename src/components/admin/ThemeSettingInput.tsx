@@ -1,5 +1,6 @@
 import type { SchemaSetting } from "@/lib/theme/store";
 import type { SettingValue } from "@/lib/theme/types";
+import { ThemeColorInput, ThemeImageInput, ThemeRichTextInput } from "./ThemeSettingControls";
 
 const asString = (type: string, v: SettingValue): string => {
   if (v == null) return type === "checkbox" ? "false" : "";
@@ -31,7 +32,10 @@ export function ThemeSettingInput({ path, s, value }: { path: string; s: SchemaS
       break;
     case "richtext":
     case "inline_richtext":
-      control = <textarea name={name} defaultValue={orig} rows={s.type === "richtext" ? 5 : 2} />;
+      control = <ThemeRichTextInput name={name} defaultValue={orig} />;
+      break;
+    case "image_picker":
+      control = <ThemeImageInput name={name} defaultValue={orig} />;
       break;
     case "number":
       control = <input type="number" name={name} defaultValue={orig} step="any" />;
@@ -62,27 +66,28 @@ export function ThemeSettingInput({ path, s, value }: { path: string; s: SchemaS
       break;
     case "color":
     case "color_background":
-      control = <input type="text" name={name} defaultValue={orig} placeholder="#000000" />;
+      control = <ThemeColorInput name={name} defaultValue={orig} />;
       break;
     default:
       control = <input type="text" name={name} defaultValue={orig} placeholder={s.placeholder} />;
   }
   const hint =
-    s.type === "image_picker" ? "shopify://shop_images/<filename> (upload under Admin → Files, then use its filename)" :
-    s.type === "product" || s.type === "collection" || s.type === "page" || s.type === "blog" ? `${s.type} handle` :
-    s.type === "product_list" || s.type === "collection_list" ? "Comma-separated handles" :
-    s.type === "url" ? "/collections/…, https://… or shopify://…" : null;
-  return (
-    <label className="f">
-      {s.type !== "checkbox" && (
-        <span>
-          {s.label ?? s.id} <small className="muted mono">{s.type}</small>
-        </span>
-      )}
+    s.type === "product" || s.type === "collection" || s.type === "page" || s.type === "blog"
+      ? `Enter the ${s.type} URL slug (e.g. pod-kits)`
+      : s.type === "product_list" || s.type === "collection_list"
+        ? "Comma-separated URL slugs"
+        : s.type === "url"
+          ? "e.g. /collections/pod-kits or https://..."
+          : null;
+  const wrapTag = s.type === "image_picker" || s.type === "richtext" || s.type === "inline_richtext";
+  const inner = (
+    <>
+      {s.type !== "checkbox" && <span style={{ fontWeight: 600 }}>{s.label ?? s.id}</span>}
       <input type="hidden" name={`tt|${path}`} value={s.type} />
       <input type="hidden" name={`to|${path}`} value={orig} />
       {control}
       {(s.info || hint) && <small>{s.info ?? hint}</small>}
-    </label>
+    </>
   );
+  return wrapTag ? <div className="f">{inner}</div> : <label className="f">{inner}</label>;
 }

@@ -25,7 +25,7 @@ export async function SiteHeader() {
   const section = await getGroupSection("header-group", "header");
   if (!section) return null;
   const s = section.settings;
-  const [settings, menu, shop, t, siteSettings, facts, logos, cats, card] = await Promise.all([
+  const [settings, menu, shop, t, siteSettings, facts, logos] = await Promise.all([
     getThemeSettings(),
     getMenu(str(s, "menu")),
     getShop(),
@@ -33,11 +33,34 @@ export async function SiteHeader() {
     getSiteSettings(),
     getBusinessFacts().catch(() => null),
     getBrandLogos().catch(() => ({}) as Record<string, string>),
-    Promise.all(MEGA_CATEGORIES.map((c) => getCollectionProducts(c.handle, 1).catch(() => ({ collection: null, products: [] })))),
-    getCollectionProducts(handleOf(linkUrl(str(s, "mega_card_url"), "/collections/best-sellers")) || "best-sellers", 2).catch(() => ({ collection: null, products: [] })),
+  ]);
+  const adminCats = (siteSettings.theme?.megaCategories ?? []).filter((c) => c.handle?.trim());
+  const catDefs = adminCats.length
+    ? adminCats.map((c, idx) => ({
+        handle: c.handle.trim(),
+        titleOverride: c.title?.trim() || "",
+        sub: c.subtitle?.trim() || "",
+        icon: MEGA_CATEGORIES[idx % MEGA_CATEGORIES.length].icon,
+      }))
+    : MEGA_CATEGORIES.map((c) => ({ ...c, titleOverride: "" }));
+  const mb = siteSettings.theme?.megaBanner;
+  const megaCardUrl = mb?.href?.trim() || linkUrl(str(s, "mega_card_url"), "/collections/best-sellers");
+  const [cats, card] = await Promise.all([
+    Promise.all(catDefs.map((c) => getCollectionProducts(c.handle, 1).catch(() => ({ collection: null, products: [] })))),
+    getCollectionProducts(handleOf(megaCardUrl) || "best-sellers", 2).catch(() => ({ collection: null, products: [] })),
   ]);
   const megaCategories: MegaCategory[] = cats.flatMap((r, i) =>
-    r.collection ? [{ title: r.collection.title, url: r.collection.url, sub: MEGA_CATEGORIES[i].sub, icon: specIconSvg(MEGA_CATEGORIES[i].icon, r.collection.title), image: r.collection.image?.url ?? r.products[0]?.image?.url ?? "" }] : [],
+    r.collection
+      ? [
+          {
+            title: catDefs[i].titleOverride || r.collection.title,
+            url: r.collection.url,
+            sub: catDefs[i].sub,
+            icon: specIconSvg(catDefs[i].icon, catDefs[i].titleOverride || r.collection.title),
+            image: r.collection.image?.url ?? r.products[0]?.image?.url ?? "",
+          },
+        ]
+      : [],
   );
   const brandLogo = (url: string) => {
     const ref = logos[handleOf(url)];
@@ -69,10 +92,11 @@ export async function SiteHeader() {
         megaCategories={megaCategories}
         mega={{
           heading: str(s, "mega_heading") || "Popular brands",
-          label: str(s, "mega_card_label") || "Top pick",
-          title: str(s, "mega_card_title") || "Top Pod Kits in the UAE",
+          label: mb?.badge?.trim() || str(s, "mega_card_label") || "Top pick",
+          title: mb?.title?.trim() || str(s, "mega_card_title") || "Top Pod Kits in the UAE",
+          subtitle: mb?.subtitle?.trim() || "",
           button: str(s, "mega_card_button") || "Shop Best Sellers",
-          url: linkUrl(str(s, "mega_card_url"), "/collections/best-sellers"),
+          url: megaCardUrl,
           images: card.products.map((x) => x.image?.url ?? "").filter(Boolean),
         }}
         ctaLabel={str(s, "cta_label")}

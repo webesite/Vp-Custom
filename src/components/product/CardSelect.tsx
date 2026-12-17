@@ -74,7 +74,7 @@ export function CardSelect({
       setOpen(false);
     };
     const onScroll = (e: Event) => {
-      if (list.current?.contains(e.target as Node)) return;
+      if (e.target instanceof Node && list.current?.contains(e.target)) return;
       setOpen(false);
     };
     document.addEventListener("pointerdown", close);

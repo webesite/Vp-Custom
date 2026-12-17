@@ -3,7 +3,7 @@ import type { SectionProps } from "../index";
 import { str } from "@/lib/theme/settings";
 import { getT } from "@/lib/theme/i18n";
 import { parseGid } from "@/lib/db";
-import { getProductReviewsForStore } from "@/lib/data/site-config";
+import { getProductReviewsForStore, getSiteSettings } from "@/lib/data/site-config";
 import type { MetaObject } from "@/lib/data/metafields";
 import { liquidFloat } from "@/lib/liquid";
 import { ReviewCard, reviewFromMetaobject, type ReviewData } from "@/components/product/ReviewCard";
@@ -19,7 +19,10 @@ export default async function ProductReviews({ section, ctx }: SectionProps) {
   const s = section.settings;
   const product = ctx?.product;
   const mf = product?.metafields ?? {};
-  const t = await getT();
+  const [t, siteSettings] = await Promise.all([getT(), getSiteSettings().catch(() => null)]);
+  const highlights = (siteSettings?.productPage?.reviewHighlights ?? []).filter((h) => h.trim());
+  const defaultHighlights = ["Same-Day UAE Delivery", "100% Sealed Genuine"];
+  const activeHighlights = highlights.length ? highlights : defaultHighlights;
   const productIdNum = product ? parseGid(product.id, "Product") : null;
   const storeReviews = productIdNum ? await getProductReviewsForStore(productIdNum) : [];
   const legacyItems = Array.isArray(mf["custom.product_reviews"]) ? (mf["custom.product_reviews"] as MetaObject[]) : [];
@@ -106,9 +109,10 @@ export default async function ProductReviews({ section, ctx }: SectionProps) {
               <div className="p-6 rounded-3xl border space-y-3 bg-zinc-50/50 border-zinc-200 text-center md:text-left">
                 <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Service Highlights</h4>
                 <div className="flex flex-wrap justify-center gap-2 md:justify-start">
-                  <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand/10 text-brand">&#9889; 3-Hour Dubai Delivery</span>
-                  <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand/10 text-brand">&#128230; 100% Sealed Genuine</span>
-                  {hasScore && <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand/10 text-brand">&#11088; Rated {liquidFloat(score)} by users</span>}
+                  {activeHighlights.map((h, i) => (
+                    <span key={i} className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand/10 text-brand">{h}</span>
+                  ))}
+                  {hasScore && <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand/10 text-brand">Rated {liquidFloat(score)} / 5</span>}
                 </div>
               </div>
             </div>

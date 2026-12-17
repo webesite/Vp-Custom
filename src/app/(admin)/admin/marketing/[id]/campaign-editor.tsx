@@ -19,7 +19,7 @@ import type { Audience, CampaignFull, CampaignStats, ProductCard } from "../lib"
 import { STATUS_STYLE } from "../marketing-client";
 
 const thumb = (src: string) =>
-  src && (src.startsWith("/media/") || src.startsWith("/images/")) ? `/_next/image?url=${encodeURIComponent(src)}&w=96&q=75` : src;
+  src && src.startsWith("/media/") ? `${src}${src.includes("?") ? "&" : "?"}width=120` : src;
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
 
 const AUDIENCES: { type: Audience["type"]; label: string }[] = [

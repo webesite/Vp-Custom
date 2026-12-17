@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Archive, FilePen, LayoutGrid, Plus, RotateCcw, Search, SlidersHorizontal, Store, Table2 } from "lucide-react";
 import { collectionOptions, listProductsV2, type ProductSort, type ProductStatusFilter, type StockFilter } from "@/lib/admin/products-v2";
 import { ADMIN_BRAND } from "@/lib/admin/brand";
+import { isInventoryTracked } from "../stock/data";
 import { ProductTable } from "./product-table";
 
 export const dynamic = "force-dynamic";
@@ -19,9 +20,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const collection = (sp.collection || "").slice(0, 120);
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);
 
-  const [{ rows, total, counts }, cols] = await Promise.all([
+  const [{ rows, total, counts }, cols, tracked] = await Promise.all([
     listProductsV2({ q, status, collection, stock, sort, page, perPage: PER_PAGE }),
     collectionOptions(),
+    isInventoryTracked(),
   ]);
   const all = counts.all;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
@@ -84,7 +86,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           </select>
           <select name="stock" defaultValue={stock} className={select} aria-label="Stock">
             <option value="">Any stock</option>
-            <option value="low">Low stock (1–5)</option>
+            {tracked && <option value="low">Low stock (1–5)</option>}
             <option value="out">Out of stock</option>
           </select>
           <select name="sort" defaultValue={sort} className={select} aria-label="Sort">
@@ -93,7 +95,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             <option value="sold">Best selling</option>
             <option value="title">Title A–Z</option>
             <option value="price">Price low–high</option>
-            <option value="stock">Stock low–high</option>
+            {tracked && <option value="stock">Stock low–high</option>}
           </select>
         </div>
       </form>
@@ -116,7 +118,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         })}
       </div>
 
-      <ProductTable rows={rows} tracked={true} />
+      <ProductTable rows={rows} tracked={tracked} />
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-3 text-sm text-slate-500">
         <span>

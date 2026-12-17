@@ -103,9 +103,9 @@ export default async function Features({ section }: SectionProps) {
                   <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
                 </svg>
               </div>
-              <h3 className="text-lg font-bold text-zinc-800"><RawSetting html={str(s, "feature_4_title")} /></h3>
+              <h3 className="text-lg font-bold text-zinc-800"><RawSetting html={f(3).title} /></h3>
               <p className="text-xs sm:text-sm font-light leading-relaxed text-zinc-500">
-                <RawSetting html={str(s, "feature_4_desc")} />
+                <RawSetting html={f(3).desc} />
               </p>
             </div>
           </div>

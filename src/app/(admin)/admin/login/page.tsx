@@ -57,11 +57,14 @@ export default function AdminLoginPage() {
     <div className="admin-v2 grid min-h-screen place-items-center bg-[#e9edf2] bg-[radial-gradient(60rem_30rem_at_10%_-10%,#ede9fe,transparent),radial-gradient(50rem_30rem_at_110%_110%,#d1fae5,transparent)] px-4">
       <style>{ADMIN_THEME_CSS}</style>
       <div className="w-full max-w-sm">
-        <div className="mb-6 flex flex-col items-center justify-center gap-1 text-center">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-800 text-lg font-extrabold text-white shadow">
-            {ADMIN_BRAND.name.slice(0, 2).toUpperCase()}
-          </div>
-          <h1 className="mt-2 text-xl font-bold text-slate-800">{ADMIN_BRAND.adminTitle}</h1>
+        <div className="mb-6 flex flex-col items-center justify-center gap-2 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={ADMIN_BRAND.logoSrc}
+            alt={ADMIN_BRAND.fullName}
+            className="h-11 w-auto max-w-[200px] object-contain"
+          />
+          <h1 className="text-base font-bold text-slate-700">{ADMIN_BRAND.adminTitle}</h1>
         </div>
 
         <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

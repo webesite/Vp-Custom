@@ -255,34 +255,54 @@ export function renderCampaignHtml(
   storeName: string,
 ): string {
   const base = siteUrl.replace(/\/$/, "");
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "";
+  const mediaUrl = (raw: string, w: number) => {
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const clean = raw.replace(/^\/media\//, "").split("?")[0];
+    if (cloud && clean) return `https://res.cloudinary.com/${cloud}/image/upload/w_${w},c_limit,f_auto,q_auto/vappods/${encodeURIComponent(clean)}`;
+    return `${base}${raw.startsWith("/") ? raw : `/${raw}`}`;
+  };
+  const logoUrl = mediaUrl("/media/vape_pods_logo_white.png", 360);
   const btnHref = c.buttonUrl ? (c.buttonUrl.startsWith("http") ? c.buttonUrl : `${base}${c.buttonUrl.startsWith("/") ? "" : "/"}${c.buttonUrl}`) : "";
   const cards = products.length
     ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:24px 0 8px"><tr>${products
         .map((p, i) => {
-          const img = p.image ? (p.image.startsWith("http") ? p.image : `${base}${p.image}`) : "";
+          const img = p.image ? mediaUrl(p.image, 320) : "";
           const rowBreak = i > 0 && i % 2 === 0 ? "</tr><tr>" : "";
           return `${rowBreak}<td width="50%" valign="top" style="padding:6px">
             <div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;background:#fff">
               ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" style="width:100%;max-width:160px;height:140px;object-fit:contain;margin:0 auto 8px;display:block"/>` : ""}
-              <div style="font-size:13px;font-weight:600;color:#0f172a;line-height:1.35">${esc(p.title)}</div>
-              <div style="font-size:13px;font-weight:700;color:#047857;margin-top:4px">AED ${p.price.toFixed(2)}</div>
+              <div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.35">${esc(p.title)}</div>
+              <div style="font-size:13px;font-weight:800;color:#065f46;margin-top:4px">AED ${p.price.toFixed(2)}</div>
             </div>
           </td>`;
         })
         .join("")}</tr></table>`
     : "";
 
-  return `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1e293b">
+  return `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f4f6f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b">
   ${c.preheader ? `<div style="display:none;max-height:0;overflow:hidden">${esc(c.preheader)}</div>` : ""}
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
-    <tr><td style="background:#064e3b;padding:20px 24px;color:#ffffff;font-size:18px;font-weight:700">${esc(storeName)}</td></tr>
-    <tr><td style="padding:24px;font-size:15px;line-height:1.6;color:#334155">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
+    <tr>
+      <td style="background:#064e3b;border-bottom:3px solid #d4a017;padding:18px 24px">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+          <tr>
+            <td align="left" valign="middle">
+              <img src="${esc(logoUrl)}" alt="${esc(storeName)}" height="32" style="display:block;height:32px;width:auto;max-width:190px;border:0" />
+            </td>
+            <td align="right" valign="middle" style="font-size:12px;font-weight:600;color:#d1fae5;white-space:nowrap">Exclusive Offer</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr><td style="padding:24px;font-size:14.5px;line-height:1.65;color:#334155">
       ${c.body || "<p style='color:#94a3b8'>Write your message…</p>"}
       ${cards}
-      ${c.buttonText && btnHref ? `<div style="margin:24px 0 8px;text-align:center"><a href="${esc(btnHref)}" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:10px">${esc(c.buttonText)}</a></div>` : ""}
+      ${c.buttonText && btnHref ? `<div style="margin:24px 0 8px;text-align:center"><a href="${esc(btnHref)}" style="display:inline-block;background:#064e3b;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 26px;border-radius:10px">${esc(c.buttonText)}</a></div>` : ""}
     </td></tr>
     <tr><td style="background:#f8fafc;padding:16px 24px;font-size:12px;color:#64748b;text-align:center;border-top:1px solid #e2e8f0">
-      You received this email because you subscribed to updates from ${esc(storeName)}.
+      <strong style="color:#064e3b">${esc(storeName)} UAE</strong> · You received this email because you subscribed to updates.
     </td></tr>
   </table></body></html>`;
 }

@@ -9,7 +9,7 @@ html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc
   padding: 12px 22px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(180deg, #10b981, #059669);
+  background: linear-gradient(180deg, var(--vp-cta, #10b981), color-mix(in srgb, var(--vp-cta, #10b981) 82%, #000));
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -18,14 +18,14 @@ html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc
   text-decoration: none;
   line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 16px -8px rgba(5,150,105,.7);
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 16px -8px color-mix(in srgb, var(--vp-cta, #10b981) 70%, transparent);
   transition: background .15s, box-shadow .15s, transform .15s;
 }
 html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc__all, .vp-bg__all, .vp-brands__all, .vp-mg__all):hover {
-  background: linear-gradient(180deg, #059669, #047857);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vp-cta, #10b981) 82%, #000), color-mix(in srgb, var(--vp-cta, #10b981) 66%, #000));
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 10px 22px -10px rgba(4,120,87,.8);
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 10px 22px -10px color-mix(in srgb, var(--vp-cta, #10b981) 80%, transparent);
   transform: translateY(-1px);
 }
 html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc__all, .vp-bg__all, .vp-brands__all, .vp-mg__all) :is(svg, .vp-hd__svg) {
@@ -36,14 +36,14 @@ html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc
   transition: transform .15s;
 }
 html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc__all, .vp-bg__all, .vp-brands__all, .vp-mg__all):hover :is(svg, .vp-hd__svg) { transform: translateX(3px); }
-html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc__all, .vp-bg__all, .vp-brands__all, .vp-mg__all):focus-visible { outline: 2px solid #10b981; outline-offset: 3px; }
+html body :is(.vp-bsx__all, .vp-tabs__more .vp-btn--outline, .vp-bs__all, .vp-bc__all, .vp-bg__all, .vp-brands__all, .vp-mg__all):focus-visible { outline: 2px solid var(--vp-cta, #10b981); outline-offset: 3px; }
 
 /* smaller inside the mega menu and section headers */
 html body :is(.vp-mg__all, .vp-bs__all, .vp-bc__all, .vp-brands__all) { padding: 9px 16px; font-size: 13.5px; border-radius: 9px; }
 html body .vp-mg__all { align-self: flex-start; margin-top: 14px; }
 
 /* Home sections: tighter vertical rhythm (was 80px top + 80px bottom = 160px between sections) */
-html body :is(section.vp-shop, section.vp-bsx, section.vp-brands, section.vp-doc-sec, section.vp-bg-sec) { padding-top: 56px; padding-bottom: 56px; }
+html body :is(section.vp-shop, section.vp-bsx, section.vp-brands, section.vp-doc-sec, section.vp-bg-sec) { padding-top: var(--vp-sec-pad, 56px); padding-bottom: var(--vp-sec-pad, 56px); }
 @media (max-width: 767px) {
-  html body :is(section.vp-shop, section.vp-bsx, section.vp-brands, section.vp-doc-sec, section.vp-bg-sec) { padding-top: 40px; padding-bottom: 40px; }
+  html body :is(section.vp-shop, section.vp-bsx, section.vp-brands, section.vp-doc-sec, section.vp-bg-sec) { padding-top: var(--vp-sec-pad-m, 40px); padding-bottom: var(--vp-sec-pad-m, 40px); }
 }

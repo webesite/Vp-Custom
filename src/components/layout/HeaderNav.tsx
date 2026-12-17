@@ -10,7 +10,7 @@ import { HeaderSearch } from "./HeaderSearch";
 
 export type NavLink = { title: string; url: string; items: { title: string; url: string; logo?: string }[] };
 
-export type MegaCard = { heading: string; label: string; title: string; button: string; url: string; images?: string[] };
+export type MegaCard = { heading: string; label: string; title: string; subtitle?: string; button: string; url: string; images?: string[] };
 
 export type MegaCategory = { title: string; url: string; sub: string; image: string; icon?: string };
 
@@ -368,7 +368,7 @@ export function HeaderNav(p: Props) {
                   <span className="vp-mg__card-txt">
                     {p.mega.label && <span className="vp-mg__pill">{p.mega.label}</span>}
                     <span className="vp-mg__card-title">{p.mega.title}</span>
-                    <span className="vp-mg__card-sub">The most popular and reliable pod systems</span>
+                    <span className="vp-mg__card-sub">{p.mega.subtitle || "The most popular and reliable pod systems"}</span>
                     {p.mega.button && (
                       <span className="vp-mg__card-btn">
                         {p.mega.button}

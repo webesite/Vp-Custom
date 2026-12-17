@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import { mediaUrl } from "@/lib/data/media";
+import { isInventoryTracked } from "../../stock/data";
 
 export interface EditorCollection {
   id: string;
@@ -100,7 +101,7 @@ export interface AdminProductDetail {
 }
 
 export async function editorContext(): Promise<EditorContext> {
-  const [cols, flavorRows] = await Promise.all([
+  const [cols, flavorRows, tracked] = await Promise.all([
     sql<{ id: string; title: string; handle: string; n: string }>(
       `SELECT c.id::text, c.title, c.handle,
               (SELECT count(*) FROM collection_products cp WHERE cp.collection_id = c.id)::text AS n
@@ -110,10 +111,11 @@ export async function editorContext(): Promise<EditorContext> {
     sql<{ id: string; fields: Record<string, string> }>(
       "SELECT id::text, fields FROM metaobjects WHERE type = 'flavor' ORDER BY id ASC LIMIT 100",
     ).catch(() => []),
+    isInventoryTracked(),
   ]);
 
   return {
-    tracked: true,
+    tracked,
     collections: cols.map((c) => ({
       id: c.id,
       title: c.title,

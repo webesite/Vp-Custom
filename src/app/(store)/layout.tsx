@@ -14,6 +14,8 @@ import { CartProvider } from "@/components/cart/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { WishlistProvider } from "@/components/wishlist/WishlistContext";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
+import { StoreUiProvider } from "@/components/ui/StoreUi";
+import { layoutCssVars, resolveStoreUi } from "@/lib/store-ui";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -31,16 +33,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const fav = seo.favicon || settings.favicon;
   const apple = seo.appleIcon || (fav ? imageUrl(fav) + "&width=180&height=180&crop=center" : "");
 
+  const allowIndexing = !process.env.SITE_LOCK_PASSWORD && process.env.DISABLE_INDEXING !== "true";
   return {
     metadataBase: new URL(env.SITE_URL),
     title,
     description,
-    robots: {
-      index: false,
-      follow: false,
-      nocache: true,
-      googleBot: { index: false, follow: false },
-    },
+    robots: allowIndexing
+      ? { index: true, follow: true }
+      : {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: { index: false, follow: false },
+        },
     verification: tracking.gscCode ? { google: tracking.gscCode } : undefined,
     openGraph: {
       siteName: shop.name,
@@ -74,13 +79,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getMoneyFormats(),
   ]);
   const announcements = (siteSettings.announcements ?? []).filter((x) => String(x).trim());
-  const gaId = tracking.gaId || (!tracking.gtmId ? "G-CBW8LK6TEP" : "");
+  const ui = resolveStoreUi((siteSettings as { ui?: unknown }).ui);
+  const layoutVars = layoutCssVars(siteSettings.theme?.layout);
+  const gaId = tracking.gaId || "";
   // snippets/css-variables.liquid
   const cssVars = `:root{--font-primary--family:"Work Sans",sans-serif;--font-primary--style:normal;--font-primary--weight:400;--page-width:${s.max_page_width};--page-margin:${s.min_page_margin}px;--color-background:${s.background_color};--color-foreground:${s.foreground_color};--color-brand:${s.brand_color || "#10b981"};--color-success:${s.success_color || "#e11d48"};--color-rating:${s.rating_color || "#fbbf24"};--style-border-radius-inputs:${s.input_corner_radius}px;}`;
   return (
     <html lang="en">
       <head>
-        <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+        <style dangerouslySetInnerHTML={{ __html: cssVars + layoutVars }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -91,6 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <NavigationProgress />
+        <StoreUiProvider value={ui}>
         <CartProvider>
           <WishlistProvider labels={{ added: t("general.wishlist.added"), removed: t("general.wishlist.removed"), view: t("general.wishlist.view_link") }}>
             {announcements.length > 0 && (
@@ -105,6 +113,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <CartDrawer showColour={siteSettings.productPage?.showColour !== false} shippingFee={checkout.shippingFee} freeShippingOver={checkout.freeShippingOver} moneyFormat={fmt.money} />
           </WishlistProvider>
         </CartProvider>
+        </StoreUiProvider>
 
         {tracking.gtmId && (
           <Script id="gtm" strategy="afterInteractive">

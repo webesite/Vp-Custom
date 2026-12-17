@@ -4,7 +4,9 @@ import nodemailer from "nodemailer";
 import { revalidatePath } from "next/cache";
 import { requirePerm } from "@/lib/admin/auth";
 import { saveEmailTemplates, saveSmtpSetting } from "@/lib/admin/extras";
-import { getSmtpConfig, sendMail } from "@/lib/admin/marketing";
+import { getBrevoApiKey, getSmtpConfig, sendMail } from "@/lib/admin/marketing";
+import { renderOrderEmailHtml, resolveEmailLogoUrl, wrapEmailHtml, type EmailOrderItem } from "@/lib/admin/order-emails";
+import { getSiteSettings } from "@/lib/data/site-config";
 import { sql } from "@/lib/db";
 import {
   DEFAULT_TEMPLATES,
@@ -65,7 +67,19 @@ export async function checkConnectionAction(): Promise<R> {
   try {
     await requirePerm("settings");
     const cfg = await getSmtpConfig();
-    if (!cfg.host || !cfg.user) return { ok: false, error: "Enter SMTP server and username first." };
+    const brevoKey = getBrevoApiKey(cfg.pass);
+    if (brevoKey) {
+      const res = await fetch("https://api.brevo.com/v3/account", {
+        headers: { "api-key": brevoKey, accept: "application/json" },
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        return { ok: false, error: `Brevo API ${res.status}: ${body || res.statusText}` };
+      }
+      const acc = (await res.json()) as { email?: string; companyName?: string };
+      return { ok: true, message: `Connected to Brevo API (${acc.companyName || acc.email || "OK"}).` };
+    }
+    if (!cfg.host || !cfg.user) return { ok: false, error: "Enter SMTP server and username first, or set BREVO_API_KEY." };
     const transporter = nodemailer.createTransport({
       host: cfg.host,
       port: cfg.port,
@@ -83,15 +97,6 @@ function renderVars(text: string, vars: Record<string, string>) {
   return text.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => vars[k] ?? "");
 }
 
-function wrapHtml(body: string, storeName: string) {
-  return `<!doctype html><html><body style="margin:0;padding:24px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#1e293b">
-<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;border:1px solid #e2e8f0;overflow:hidden">
-<div style="background:#064e3b;color:#fff;padding:18px 24px;font-weight:700;font-size:16px">${storeName}</div>
-<div style="padding:24px;font-size:14px;line-height:1.6">${body}</div>
-<div style="padding:14px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">Cash on Delivery · UAE</div>
-</div></body></html>`;
-}
-
 export async function previewTemplateAction(
   key: string,
   draft?: Partial<EmailTemplate>
@@ -99,29 +104,129 @@ export async function previewTemplateAction(
   try {
     await requirePerm("settings");
     if (!isEvent(key)) return { ok: false, error: "Unknown template." };
-    const saved = await readSetting<Record<string, Partial<EmailTemplate>>>("email_templates", {});
-    const shop = await readSetting<{ name?: string }>("shop", { name: "Vape Pods" });
-    const ord = await sql<{ name: string; total_price: string; status: string; shipping_address: Record<string, unknown> | null }>(
-      "SELECT name, total_price::text, status, shipping_address FROM orders ORDER BY created_at DESC LIMIT 1"
-    ).catch(() => []);
+    const [saved, shop, meta, logoUrl, site, ord] = await Promise.all([
+      readSetting<Record<string, Partial<EmailTemplate>>>("email_templates", {}),
+      readSetting<{ name?: string }>("shop", { name: "Vape Pods" }),
+      readSetting<Partial<EmailSettings>>("email_settings", {}),
+      resolveEmailLogoUrl(),
+      getSiteSettings().catch(() => null),
+      sql<{
+        id: string;
+        number: number;
+        token: string;
+        created_at: Date;
+        phone: string | null;
+        subtotal: string;
+        shipping: string;
+        total: string;
+        currency: string;
+        note: string;
+        fulfillment_status: string;
+        shipping_address: Record<string, string> | null;
+        lines: { title?: string; variantTitle?: string; quantity?: number; price?: number; image?: string }[] | null;
+      }>(
+        "SELECT id::text, number, token, created_at, phone, subtotal::text, shipping::text, total::text, currency, COALESCE(note,'') AS note, fulfillment_status, shipping_address, lines FROM orders ORDER BY created_at DESC LIMIT 1"
+      ).catch(() => []),
+    ]);
 
     const tpl = { ...DEFAULT_TEMPLATES[key], ...(saved[key] ?? {}), ...(draft ?? {}) };
     const o = ord[0];
-    const addr = o?.shipping_address
-      ? [o.shipping_address.address1, o.shipping_address.city].filter(Boolean).join(", ")
-      : "Dubai, UAE";
+    const sa = o?.shipping_address ?? null;
+    const currency = o?.currency || "AED";
+    const subtotalNum = o ? Number(o.subtotal || 0) : 135;
+    const shippingNum = o ? Number(o.shipping || 0) : 0;
+    const totalNum = o ? Number(o.total || 0) : 135;
+    const customerName = sa?.name || "Ahmed Al Mansoori";
+    const phone = sa?.phone || o?.phone || "+971 50 123 4567";
+    const addr = sa
+      ? [sa.address1, sa.address2, sa.city, sa.province].filter(Boolean).join(", ")
+      : "Business Bay, Dubai";
+    const addressLines = sa
+      ? [customerName, phone, sa.address1, sa.address2, sa.city, sa.province, sa.country || "United Arab Emirates"].filter(Boolean)
+      : [customerName, phone, "Business Bay", "Dubai", "United Arab Emirates"];
+
+    const items: EmailOrderItem[] =
+      o && Array.isArray(o.lines) && o.lines.length
+        ? o.lines.map((l) => {
+            const qty = Number(l.quantity || 1);
+            const unit = Number(l.price || 0);
+            return {
+              title: l.title || "Product",
+              variant: l.variantTitle || "",
+              quantity: qty,
+              unitPrice: unit,
+              lineTotal: unit * qty,
+              image: l.image || null,
+            };
+          })
+        : [
+            {
+              title: "Vaporesso XROS 6 Pod Kit",
+              variant: "Midnight Black",
+              quantity: 1,
+              unitPrice: 135,
+              lineTotal: 135,
+              image: "/media/demo-vaporesso-xros-6-pod-kit-1.jpg",
+            },
+          ];
+
+    const statusLabel =
+      key === "order_received" || key === "staff_new_order"
+        ? "New"
+        : key === "order_confirmed"
+          ? "Confirmed"
+          : key === "order_shipped"
+            ? "Shipped"
+            : key === "order_delivered"
+              ? "Delivered"
+              : key === "order_cancelled"
+                ? "Cancelled"
+                : key === "order_returned"
+                  ? "Returned"
+                  : o?.fulfillment_status || "Confirmed";
+
+    const storeName = meta.fromName || shop.name || "Vape Pods";
     const vars = {
-      order_name: o?.name || "#1042",
-      customer_name: String((o?.shipping_address as Record<string, unknown> | null)?.name || "Customer"),
-      total: `AED ${Number(o?.total_price || 150).toFixed(2)}`,
-      status: o?.status || "confirmed",
-      address: addr || "Dubai, UAE",
-      store_name: shop.name || "Vape Pods",
+      order_name: o ? `#${o.number}` : "#1042",
+      customer_name: customerName,
+      total: `${currency} ${totalNum.toFixed(2)}`,
+      status: statusLabel,
+      address: addr,
+      store_name: storeName,
     };
+
+    const html = renderOrderEmailHtml({
+      bodyHtml: renderVars(tpl.body, vars),
+      storeName,
+      logoUrl,
+      isStaff: key.startsWith("staff_"),
+      publicUrl: meta.publicUrl || "https://vappods.ae",
+      storeWhatsapp: site?.productPage?.whatsappNumber || site?.phone || "",
+      data: {
+        orderId: o?.id,
+        orderToken: o?.token,
+        orderName: vars.order_name,
+        createdAt: o?.created_at?.toISOString(),
+        customerName,
+        phone,
+        currency,
+        subtotal: subtotalNum,
+        shipping: shippingNum,
+        totalAmount: totalNum,
+        total: vars.total,
+        status: statusLabel,
+        address: addr,
+        addressLines,
+        paymentMethod: "Cash on delivery",
+        note: o?.note || "Payment: Cash on delivery (COD)",
+        items,
+      },
+    });
+
     return {
       ok: true,
       subject: renderVars(tpl.subject, vars),
-      html: wrapHtml(renderVars(tpl.body, vars), vars.store_name),
+      html,
     };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Could not render preview." };
@@ -186,9 +291,11 @@ export async function viewLoggedEmailAction(id: number): Promise<{ ok: boolean; 
       [Number(id)]
     );
     if (!r[0]) return { ok: false, error: "Log entry not found." };
-    const html = wrapHtml(
+    const logoUrl = await resolveEmailLogoUrl();
+    const html = wrapEmailHtml(
       `<p><strong>To:</strong> ${r[0].to_email}</p><p><strong>Subject:</strong> ${r[0].subject}</p><p><strong>Template:</strong> ${r[0].template}</p><p><strong>Status:</strong> ${r[0].status}</p>`,
-      "Email Log"
+      "Vape Pods",
+      logoUrl
     );
     return { ok: true, html };
   } catch (e) {
@@ -204,7 +311,8 @@ export async function resendEmailAction(id: number): Promise<R> {
       [Number(id)]
     );
     if (!r[0]) return { ok: false, error: "Log entry not found." };
-    await sendMail(r[0].to_email, r[0].subject, wrapHtml(`<p>${r[0].subject}</p>`, "Vape Pods"), r[0].template);
+    const logoUrl = await resolveEmailLogoUrl();
+    await sendMail(r[0].to_email, r[0].subject, wrapEmailHtml(`<p>${r[0].subject}</p>`, "Vape Pods", logoUrl), r[0].template);
     revalidatePath("/admin/emails");
     return { ok: true, message: "Sent again." };
   } catch (e) {

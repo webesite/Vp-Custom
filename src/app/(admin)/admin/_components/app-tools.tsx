@@ -110,7 +110,7 @@ function pushHelp(e: unknown): string {
   const brave = (navigator as unknown as { brave?: unknown }).brave !== undefined;
   if (brave) return "Brave blocks this: open brave://settings/privacy and turn on “Use Google services for push messaging”, then try again — or use Google Chrome.";
   if (/huawei|honor/i.test(ua)) return "This phone has no Google push service. Please use the order emails, or a phone with Google Play.";
-  if (/samsungbrowser|miuibrowser|opr\/|ucbrowser/i.test(ua)) return "This browser cannot get alerts. Please open vapmart.ae/admin in Google Chrome and install the app from there.";
+  if (/samsungbrowser|miuibrowser|opr\/|ucbrowser/i.test(ua)) return "This browser cannot get alerts. Please open this admin page in Google Chrome and install the app from there.";
   if (/push service/i.test(msg))
     return "The phone's push service did not answer. Please: 1) use Google Chrome, 2) update Chrome and “Google Play services” in the Play Store, 3) Settings → Apps → Chrome → Battery: Unrestricted, then try again.";
   return msg || "Could not turn on alerts.";
@@ -360,8 +360,8 @@ export function AppTools({ isOwner = false }: { isOwner?: boolean }) {
                 </button>
                 {soundHelp && (
                   <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-600">
-                    <a href="/sounds/new-order.mp3" download="vapemart-order.mp3" className="font-semibold text-violet-700 underline">Download</a>, then Android
-                    Settings → Apps → Chrome → Notifications → vapmart.ae → Sound → “vapemart-order”.
+                    <a href="/sounds/new-order.mp3" download="vappods-order.mp3" className="font-semibold text-violet-700 underline">Download</a>, then Android
+                    Settings → Apps → Chrome → Notifications → vappods.ae → Sound → “vappods-order”.
                   </p>
                 )}
               </div>

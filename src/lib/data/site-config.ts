@@ -14,9 +14,14 @@ export interface SiteSettings {
     topbarLinks?: { label: string; url: string }[];
     footerLinks?: { title: string; links: { label: string; url: string }[] }[];
     megaBanner?: { badge?: string; title?: string; subtitle?: string; href?: string };
+    megaCategories?: { handle: string; title?: string; subtitle?: string; icon?: string }[];
     colors?: { preset?: string };
     fonts?: { heading?: string; body?: string };
+    /** Desktop logo height, home section spacing (px) and the "View all" button colour. Empty = default. */
+    layout?: { logoDesktop?: string; sectionGap?: string; sectionGapMobile?: string; buttonColor?: string };
   };
+  /** Cart drawer and product card texts (see src/lib/store-ui.ts). */
+  ui?: { cart?: Record<string, unknown>; card?: Record<string, unknown> };
   home?: {
     promoBanners?: { eyebrow?: string; title?: string; desc?: string; buttonText?: string; buttonLink?: string; image?: string }[];
     categoryTiles?: { title?: string; subtitle?: string; collection?: string; tag?: string; color?: string }[];
@@ -41,7 +46,9 @@ export interface SiteSettings {
   productPage?: {
     trustBadges?: { icon: string; title: string; sub: string }[];
     shippingText?: string;
+    shippingTabHtml?: string;
     returnText?: string;
+    reviewHighlights?: string[];
     specOrder?: string[];
     deliveryNote?: string;
     lowStockAt?: string | number;
@@ -50,6 +57,9 @@ export interface SiteSettings {
     showWhatsapp?: boolean;
     showColour?: boolean;
     whatsappNumber?: string;
+    /** "Frequently bought together" box on the product page. */
+    showTogether?: boolean;
+    togetherTitle?: string;
   };
   collectionPage?: {
     itemsPerPage?: string | number;
@@ -60,6 +70,7 @@ export interface SiteSettings {
     quizSteps?: { title: string }[];
     shopAllHero?: { title?: string; subtitle?: string; image?: string };
     filters?: { colour?: boolean; brand?: boolean; price?: boolean };
+    quickPicks?: { label: string; filter: string }[];
   };
   blog?: {
     categories?: string[];

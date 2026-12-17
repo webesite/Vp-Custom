@@ -79,13 +79,11 @@ const NAV: { group: string; items: NavItem[] }[] = [
     group: "Website",
     items: [
       { label: "Homepage", href: "/admin/content", icon: Layers, perm: "website" },
-      { label: "Theme content", href: "/admin/theme", icon: Palette, perm: "website" },
       { label: "Menu", href: "/admin/menus", icon: MenuIcon, perm: "website" },
       { label: "Blog", href: "/admin/articles", icon: PenLine, perm: "website" },
       { label: "Blog authors", href: "/admin/articles/authors", icon: UsersRound, perm: "website" },
       { label: "Pages", href: "/admin/pages", icon: FileText, perm: "website" },
       { label: "Media", href: "/admin/files", icon: ImageIcon, perm: "website" },
-      { label: "Metaobjects", href: "/admin/metaobjects", icon: Database, perm: "website" },
       { label: "SEO", href: "/admin/seo", icon: Globe, perm: "website" },
     ],
   },
@@ -95,6 +93,13 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { label: "Settings", href: "/admin/settings", icon: Settings, perm: "settings" },
       { label: "Staff & access", href: "/admin/staff", icon: ShieldCheck, perm: "owner" },
       { label: "My account", href: "/admin/account", icon: UserRound },
+    ],
+  },
+  {
+    group: "Advanced",
+    items: [
+      { label: "Theme templates", href: "/admin/theme", icon: Palette, perm: "website" },
+      { label: "Metaobjects", href: "/admin/metaobjects", icon: Database, perm: "website" },
     ],
   },
 ];
