@@ -26,10 +26,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   const { name } = await params;
   const file = decodeURIComponent(name);
   if (!file || file.startsWith(".") || /[\\/]/.test(file)) return new Response("Not found", { status: 404 });
-  const src = path.join(MEDIA_DIR, file);
+  const src = path.join(/*turbopackIgnore: true*/ MEDIA_DIR, file);
   let stat;
   try {
-    stat = await fs.stat(src);
+    stat = await fs.stat(/*turbopackIgnore: true*/ src);
   } catch {
     const cdn = cloudinaryAssetUrl(file, clampDim(req.nextUrl.searchParams.get("width")));
     if (cdn) return Response.redirect(cdn, 307);
@@ -44,7 +44,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   const resizable = [".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"].includes(ext);
 
   if (!resizable || (!width && !height)) {
-    const body = await fs.readFile(src);
+    const body = await fs.readFile(/*turbopackIgnore: true*/ src);
     const type = resizable ? (await sharp(body).metadata().then((m) => (m.format ? `image/${m.format}` : null)).catch(() => null)) : null;
     return new Response(new Uint8Array(body), { headers: { "Content-Type": type || TYPES[ext] || "application/octet-stream", "Cache-Control": IMMUTABLE } });
   }

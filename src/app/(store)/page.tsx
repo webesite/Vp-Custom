@@ -6,6 +6,8 @@ import { getShop } from "@/lib/data/shop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeJsonLd } from "@/lib/seo/jsonld";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const shop = await getShop();
   return { title: { absolute: shop.homeTitle || shop.name }, description: shop.description || shop.name, alternates: { canonical: "/" } };

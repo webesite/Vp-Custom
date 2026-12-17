@@ -39,7 +39,7 @@ async function importImageFromUrl(url: string, alt: string): Promise<number> {
   for (let i = 0; i < 500; i++) {
     const candidate = i ? `${rawName}_${i}${info.ext}` : filename;
     const inDb = (await sql("SELECT 1 FROM files WHERE filename = $1", [candidate])).length > 0;
-    const onDisk = await fs.stat(path.join(MEDIA_DIR, candidate)).then(() => true, () => false);
+    const onDisk = await fs.stat(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ MEDIA_DIR, candidate)).then(() => true, () => false);
     if (!inDb && !onDisk) {
       filename = candidate;
       break;
@@ -47,7 +47,7 @@ async function importImageFromUrl(url: string, alt: string): Promise<number> {
   }
 
   await fs.mkdir(MEDIA_DIR, { recursive: true });
-  await fs.writeFile(path.join(MEDIA_DIR, filename), buf, { flag: "wx" });
+  await fs.writeFile(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ MEDIA_DIR, filename), buf, { flag: "wx" });
   const rows = await sql<{ id: string }>(
     "INSERT INTO files (filename, alt, mime_type, width, height, bytes, source_url) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id",
     [filename, alt.slice(0, 500), info.mime, meta.width ?? null, meta.height ?? null, buf.length, url],

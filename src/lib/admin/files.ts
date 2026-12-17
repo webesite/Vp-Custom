@@ -24,7 +24,7 @@ async function freeName(base: string, ext: string): Promise<string> {
   for (let i = 0; i < 1000; i++) {
     const n = `${base}${i ? `_${i}` : ""}${ext}`;
     const inDb = (await sql("SELECT 1 FROM files WHERE filename = $1", [n])).length > 0;
-    const onDisk = await fs.stat(path.join(MEDIA_DIR, n)).then(() => true, () => false);
+    const onDisk = await fs.stat(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ MEDIA_DIR, n)).then(() => true, () => false);
     if (!inDb && !onDisk) return n;
   }
   throw new Error("Could not name the file.");
@@ -47,7 +47,7 @@ export async function saveUpload(file: File, alt = ""): Promise<number> {
   const cloudUrl = await uploadBufferToCloudinary(buf, filename, ALLOWED[fmt][0]);
   try {
     await fs.mkdir(MEDIA_DIR, { recursive: true });
-    await fs.writeFile(path.join(MEDIA_DIR, filename), buf, { flag: "wx" });
+    await fs.writeFile(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ MEDIA_DIR, filename), buf, { flag: "wx" });
   } catch (e) {
     if (!cloudUrl) throw e;
   }
@@ -94,7 +94,7 @@ export async function deleteFile(id: string): Promise<void> {
   if (!f) throw new Error("File not found.");
   if (Number(f.used) > 0) throw new Error(`"${f.filename}" is still used (${f.used}×). Remove it from products / entries / theme first.`);
   await sql("DELETE FROM files WHERE id = $1", [Number(id)]);
-  await fs.unlink(path.join(MEDIA_DIR, f.filename)).catch(() => {});
+  await fs.unlink(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ MEDIA_DIR, f.filename)).catch(() => {});
 }
 
 export async function searchFileRefs(query: string): Promise<{ id: string; label: string; sub: string }[]> {

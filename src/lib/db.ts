@@ -13,9 +13,9 @@ function createPool(): Pool {
   const pool = new Pool({
     connectionString: url,
     ssl: isRemoteSsl ? { rejectUnauthorized: false } : undefined,
-    max: Number(process.env.DATABASE_POOL_MAX || (process.env.NEXT_PHASE === "phase-production-build" ? 2 : 10)),
+    max: Number(process.env.DATABASE_POOL_MAX || (process.env.NEXT_PHASE === "phase-production-build" ? 5 : 10)),
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: 20_000,
     statement_timeout: 15_000,
   });
   pool.on("error", (err) => console.error("[db] idle client error:", err.message));
