@@ -8,9 +8,11 @@ import { useCart } from "@/components/cart/CartContext";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 import { HeaderSearch } from "./HeaderSearch";
 
-export type NavLink = { title: string; url: string; items: { title: string; url: string }[] };
+export type NavLink = { title: string; url: string; items: { title: string; url: string; logo?: string }[] };
 
-export type MegaCard = { heading: string; label: string; title: string; button: string; url: string };
+export type MegaCard = { heading: string; label: string; title: string; button: string; url: string; images?: string[] };
+
+export type MegaCategory = { title: string; url: string; sub: string; image: string; icon?: string };
 
 type Props = {
   sectionId: string;
@@ -19,6 +21,7 @@ type Props = {
   wordmark: [string, string, string] | string[];
   menu: NavLink[];
   mega: MegaCard;
+  megaCategories?: MegaCategory[];
   ctaLabel: string;
   ctaUrl: string;
   wishlistLabel: string;
@@ -72,6 +75,8 @@ export function HeaderNav(p: Props) {
   }, [open]);
   const [hidden, setHidden] = useState(false);
   const [mega, setMega] = useState<number | null>(null);
+  const [moreBrands, setMoreBrands] = useState(false);
+  const [moreCats, setMoreCats] = useState(false);
   const [sub, setSub] = useState<number | null>(null);
   const lastY = useRef(0);
   const searchingRef = useRef(false);
@@ -142,6 +147,15 @@ export function HeaderNav(p: Props) {
   };
 
   const megaLink = mega !== null ? links[mega] : null;
+  const CAT_LIMIT = 4;
+  const BRAND_LIMIT = 6;
+  const cats = p.megaCategories ?? [];
+  const brands = megaLink?.items ?? [];
+  // Collapse again whenever the menu closes or another item opens.
+  useEffect(() => {
+    setMoreBrands(false);
+    setMoreCats(false);
+  }, [mega]);
 
   return (
     <>
@@ -282,42 +296,95 @@ export function HeaderNav(p: Props) {
         hidden={!megaLink}
       >
         {megaLink && (
-          <div className="vp-hd__mega-inner">
-            <div className="vp-hd__mega-main">
-              <p className="vp-hd__cap">{p.mega.heading || megaLink.title}</p>
-              <ul className="vp-hd__grid">
-                {megaLink.items.map((c, j) => (
+          <div className="vp-hd__mega-inner vp-mg">
+            {(p.megaCategories?.length ?? 0) > 0 && (
+              <div className="vp-mg__col vp-mg__col--cats">
+                <p className="vp-mg__cap">1. Choose category</p>
+                <ul className="vp-mg__cats">
+                  {(moreCats ? cats : cats.slice(0, cats.length > CAT_LIMIT ? CAT_LIMIT - 1 : CAT_LIMIT)).map((c) => (
+                    <li key={c.url}>
+                      <Link href={c.url} className={`vp-mg__cat${path(c.url) === pathname ? " is-active" : ""}`}>
+                        <span className="vp-mg__thumb" aria-hidden="true">
+                          {c.image ? (
+                            <img src={c.image} alt="" loading="lazy" />
+                          ) : (
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: c.icon ?? "" }} />
+                          )}
+                        </span>
+                        <span className="vp-mg__txt">
+                          <span className="vp-mg__name">{c.title}</span>
+                          <span className="vp-mg__sub">{c.sub}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                  {cats.length > CAT_LIMIT && (
+                    <li>
+                      <button type="button" className="vp-mg__more vp-mg__more--cat" onClick={() => setMoreCats((v) => !v)} aria-expanded={moreCats}>
+                        {moreCats ? "Show less" : `+${cats.length - (CAT_LIMIT - 1)} more`}
+                      </button>
+                    </li>
+                  )}
+                </ul>
+                {!megaLink.url.startsWith("#") && (
+                  <Link href={megaLink.url} className="vp-mg__all">
+                    View all {megaLink.title}
+                    <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+                  </Link>
+                )}
+              </div>
+            )}
+            <div className="vp-mg__col vp-mg__col--brands">
+              <p className="vp-mg__cap">{(p.megaCategories?.length ?? 0) > 0 ? "2. " : ""}{p.mega.heading || "Popular brands"}</p>
+              <ul className="vp-mg__brands">
+                {(moreBrands ? brands : brands.slice(0, brands.length > BRAND_LIMIT ? BRAND_LIMIT - 1 : BRAND_LIMIT)).map((c, j) => (
                   <li key={j}>
-                    <Link href={c.url} className={`vp-hd__item${path(c.url) === pathname ? " is-active" : ""}`}>
-                      <span className="vp-hd__badge" aria-hidden="true">
-                        {initials(c.title)}
+                    <Link href={c.url} className={`vp-mg__brand${path(c.url) === pathname ? " is-active" : ""}`}>
+                      <span className="vp-mg__logo" aria-hidden="true">
+                        {c.logo ? <img src={c.logo} alt="" loading="lazy" /> : initials(c.title)}
                       </span>
-                      <span className="vp-hd__item-title">{c.title}</span>
-                      <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm vp-hd__item-arrow" />
+                      <span className="vp-mg__name">{c.title}</span>
                     </Link>
                   </li>
                 ))}
+                {brands.length > BRAND_LIMIT && (
+                  <li>
+                    <button type="button" className="vp-mg__more" onClick={() => setMoreBrands((v) => !v)} aria-expanded={moreBrands}>
+                      {moreBrands ? "Show less" : `+${brands.length - (BRAND_LIMIT - 1)} more brands`}
+                      <Icon d={CHEVRON} className={`vp-hd__svg vp-hd__svg--sm vp-mg__more-ic${moreBrands ? " is-up" : ""}`} />
+                    </button>
+                  </li>
+                )}
               </ul>
-              {!megaLink.url.startsWith("#") && (
-                <Link href={megaLink.url} className="vp-hd__all">
-                  View all {megaLink.title}
-                  <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
-                </Link>
-              )}
+              <Link href={megaLink.url.startsWith("#") ? "/collections/pod-systems" : megaLink.url} className="vp-mg__all">
+                See all brands
+                <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+              </Link>
             </div>
             {p.mega.title && (
-              <Link href={p.mega.url} className="vp-hd__card">
-                <span>
-                  {p.mega.label && <span className="vp-hd__card-label">{p.mega.label}</span>}
-                  <span className="vp-hd__card-title">{p.mega.title}</span>
-                </span>
-                {p.mega.button && (
-                  <span className="vp-hd__card-btn">
-                    {p.mega.button}
-                    <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+              <div className="vp-mg__col vp-mg__col--card">
+                <p className="vp-mg__cap">{(p.megaCategories?.length ?? 0) > 0 ? "3. " : ""}Best seller</p>
+                <Link href={p.mega.url} className="vp-mg__card">
+                  <span className="vp-mg__card-txt">
+                    {p.mega.label && <span className="vp-mg__pill">{p.mega.label}</span>}
+                    <span className="vp-mg__card-title">{p.mega.title}</span>
+                    <span className="vp-mg__card-sub">The most popular and reliable pod systems</span>
+                    {p.mega.button && (
+                      <span className="vp-mg__card-btn">
+                        {p.mega.button}
+                        <Icon d={ARROW} className="vp-hd__svg vp-hd__svg--sm" />
+                      </span>
+                    )}
                   </span>
-                )}
-              </Link>
+                  {(p.mega.images?.length ?? 0) > 0 && (
+                    <span className="vp-mg__card-imgs" aria-hidden="true">
+                      {p.mega.images!.slice(0, 2).map((src, k) => (
+                        <img key={k} src={src} alt="" />
+                      ))}
+                    </span>
+                  )}
+                </Link>
+              </div>
             )}
           </div>
         )}

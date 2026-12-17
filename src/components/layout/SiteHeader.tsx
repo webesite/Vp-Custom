@@ -6,14 +6,26 @@ import { getBusinessFacts } from "@/lib/data/about";
 import { getBrandLogos } from "@/lib/data/brand-logos";
 import { getT } from "@/lib/theme/i18n";
 import { imageUrl, linkUrl, str } from "@/lib/theme/settings";
-import { HeaderNav } from "./HeaderNav";
+import { getCollectionProducts } from "@/lib/data/products";
+import { specIconSvg } from "@/lib/spec-icons";
+import { HeaderNav, type MegaCategory } from "./HeaderNav";
+
+/** Category tiles in the mega menu (existing collections), with a short line under each. */
+const MEGA_CATEGORIES: { handle: string; sub: string; icon: string }[] = [
+  { handle: "refillable-pod-kits", sub: "Easy to use, refillable systems", icon: "pod" },
+  { handle: "pre-filled-pod-kits", sub: "Convenient, pre-filled pods", icon: "flavour" },
+  { handle: "replacement-pods-coils", sub: "Pods, coils and cartridges", icon: "coil" },
+  { handle: "disposable-pods", sub: "Ready to vape, no refills", icon: "puffs" },
+];
+
+const handleOf = (url: string) => url.match(/^\/collections\/([^/?#]+)/)?.[1] ?? "";
 
 /** sections/header-group.json → sections/header.liquid */
 export async function SiteHeader() {
   const section = await getGroupSection("header-group", "header");
   if (!section) return null;
   const s = section.settings;
-  const [settings, menu, shop, t, siteSettings, facts] = await Promise.all([
+  const [settings, menu, shop, t, siteSettings, facts, logos, cats, card] = await Promise.all([
     getThemeSettings(),
     getMenu(str(s, "menu")),
     getShop(),
@@ -21,7 +33,16 @@ export async function SiteHeader() {
     getSiteSettings(),
     getBusinessFacts().catch(() => null),
     getBrandLogos().catch(() => ({}) as Record<string, string>),
+    Promise.all(MEGA_CATEGORIES.map((c) => getCollectionProducts(c.handle, 1).catch(() => ({ collection: null, products: [] })))),
+    getCollectionProducts(handleOf(linkUrl(str(s, "mega_card_url"), "/collections/best-sellers")) || "best-sellers", 2).catch(() => ({ collection: null, products: [] })),
   ]);
+  const megaCategories: MegaCategory[] = cats.flatMap((r, i) =>
+    r.collection ? [{ title: r.collection.title, url: r.collection.url, sub: MEGA_CATEGORIES[i].sub, icon: specIconSvg(MEGA_CATEGORIES[i].icon, r.collection.title), image: r.collection.image?.url ?? r.products[0]?.image?.url ?? "" }] : [],
+  );
+  const brandLogo = (url: string) => {
+    const ref = logos[handleOf(url)];
+    return ref ? imageUrl(ref, 160) : "";
+  };
   const logo = siteSettings.logoUrl
     ? {
         src: siteSettings.logoUrl,
@@ -44,13 +65,15 @@ export async function SiteHeader() {
         shopName={shop.name}
         logo={logo}
         wordmark={[str(s, "wordmark_part_1"), str(s, "wordmark_part_2"), str(s, "wordmark_part_3")]}
-        menu={menu.map((l) => ({ title: l.title, url: l.url, items: l.items.map((c) => ({ title: c.title, url: c.url })) }))}
+        menu={menu.map((l) => ({ title: l.title, url: l.url, items: l.items.map((c) => ({ title: c.title, url: c.url, logo: brandLogo(c.url) })) }))}
+        megaCategories={megaCategories}
         mega={{
-          heading: str(s, "mega_heading") || "Shop by brand",
-          label: str(s, "mega_card_label") || "Best sellers",
-          title: str(s, "mega_card_title") || "Top pod kits in the UAE",
-          button: str(s, "mega_card_button") || "Shop now",
+          heading: str(s, "mega_heading") || "Popular brands",
+          label: str(s, "mega_card_label") || "Top pick",
+          title: str(s, "mega_card_title") || "Top Pod Kits in the UAE",
+          button: str(s, "mega_card_button") || "Shop Best Sellers",
           url: linkUrl(str(s, "mega_card_url"), "/collections/best-sellers"),
+          images: card.products.map((x) => x.image?.url ?? "").filter(Boolean),
         }}
         ctaLabel={str(s, "cta_label")}
         ctaUrl={linkUrl(str(s, "cta_url"), "/collections/all")}
