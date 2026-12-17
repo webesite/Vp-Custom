@@ -8,7 +8,7 @@ import { getMoneyFormats } from "@/lib/data/shop";
 import { parseGid, sql } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { CollectionBrowser, type BrowserItem } from "./CollectionBrowser";
-import { parseKitSpecs, specFilterValues } from "@/lib/kit-specs";
+import { parseKitSpecsFromMetafields, specFilterValues, type CustomSpecRow } from "@/lib/kit-specs";
 import { cardNeedsChoice, cardStrengths } from "@/components/product/ProductCard";
 
 /** Keyword → colour family, so "Midnight Black" and "Carbon Fibre Grey" land in Black / Silver & Grey. */
@@ -55,6 +55,37 @@ async function optionValues(ids: number[]) {
 }
 const isColour = (name: string) => /^colou?rs?$/i.test(name.trim());
 
+/** Batched spec metafields for all collection products so sidebar filters read live Admin specs directly. */
+async function productSpecMetafields(ids: number[]) {
+  const out = new Map<number, { custom: CustomSpecRow[]; std: Record<string, string> }>();
+  if (!ids.length) return out;
+  const rows = await sql<{ owner_id: string; key: string; value: string }>(
+    `SELECT owner_id::text, key, value
+       FROM metafields
+      WHERE owner_type = 'product'
+        AND owner_id = ANY($1::bigint[])
+        AND namespace = 'vape'
+        AND key IN ('custom_specs', 'battery_capacity', 'e_liquid_capacity', 'coil_type')`,
+    [ids],
+  );
+  for (const r of rows) {
+    const id = Number(r.owner_id);
+    const entry = out.get(id) ?? { custom: [], std: {} };
+    if (r.key === "custom_specs") {
+      try {
+        const parsed: unknown = JSON.parse(r.value);
+        if (Array.isArray(parsed)) entry.custom = parsed as CustomSpecRow[];
+      } catch {
+        /* ignore invalid json */
+      }
+    } else {
+      entry.std[r.key] = r.value;
+    }
+    out.set(id, entry);
+  }
+  return out;
+}
+
 /** Small label above the title, by kind of collection. */
 function kindOf(handle: string, isBrand: boolean) {
   if (isBrand) return { eyebrow: "Brand", adj: "" };
@@ -80,7 +111,8 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
   // every collection page needs one H1: the collection's own name
   const Heading = "h1";
   const all = collection.allProducts;
-  const options = await optionValues(all.map((p) => parseGid(p.id, "Product")).filter((n): n is number => Boolean(n)));
+  const prodIds = all.map((p) => parseGid(p.id, "Product")).filter((n): n is number => Boolean(n));
+  const [options, specMeta] = await Promise.all([optionValues(prodIds), productSpecMetafields(prodIds)]);
   const items: BrowserItem[] = all.map((p) => ({
     id: p.id,
     url: p.url,
@@ -96,10 +128,11 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     choice: p.choice,
     strengths: cardStrengths(p),
     ...(() => {
-      const opts = options.get(parseGid(p.id, "Product") ?? 0) ?? {};
+      const pid = parseGid(p.id, "Product") ?? 0;
+      const opts = options.get(pid) ?? {};
       const rest = Object.fromEntries(Object.entries(opts).filter(([name]) => !isColour(name)));
-      // kit specs from the description (battery, power, coil, vaping style) become filters too
-      const sp = parseKitSpecs(p.descriptionHtml);
+      const sm = specMeta.get(pid);
+      const sp = parseKitSpecsFromMetafields(sm?.custom, sm?.std, p.descriptionHtml);
       return {
         colours: familiesOf(Object.entries(opts).filter(([name]) => isColour(name)).flatMap(([, v]) => v)),
         options: { ...specFilterValues(sp), ...rest },
