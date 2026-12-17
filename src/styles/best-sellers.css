@@ -122,5 +122,57 @@
   .vp-bsx-card__wish { top: 8px; right: 8px; width: 30px; height: 30px; }
 }
 .vp-bsx-card__spec { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #52525b; }
-/* keep price + buttons lined up across a row, whatever the title length */
-.vp-bsx-card__body > .vp-bsx-card__price { margin-top: auto; padding-top: 12px; }
+
+/* bottom block (options, price, buy) sits at the card bottom so rows line up */
+.vp-bsx__buybox { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; }
+.vp-bsx__buybox > .vp-bsx-card__price { margin-top: 0; }
+.vp-bsx__opts { display: grid; gap: 8px; margin-bottom: 12px; }
+@keyframes vp-bsx-shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Card option picker */
+.vp-cs { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 12px 0 10px; border: 1px solid #e4e4e7; border-radius: 14px; background: #fff; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(24,24,27,.04); transition: border-color .15s, box-shadow .15s; }
+.vp-cs:hover { border-color: #a1a1aa; }
+.vp-cs:focus-visible, .vp-cs.is-open { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.14); }
+.vp-cs.is-missing { border-color: #fca5a5; box-shadow: 0 0 0 3px rgba(239,68,68,.10); animation: vp-bsx-shake .35s; }
+.vp-cs__dot { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 2px #fff, 0 0 0 3px #e4e4e7; }
+.vp-cs__dot.is-none { background: conic-gradient(#f87171, #facc15, #4ade80, #60a5fa, #c084fc, #f87171); }
+.vp-cs.is-empty .vp-cs__dot { background: #fff; box-shadow: inset 0 0 0 1.5px #d4d4d8; border: 0; }
+.vp-cs__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.vp-cs__text small { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #a1a1aa; }
+.vp-cs__text b { margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 600; color: #18181b; }
+.vp-cs.is-empty .vp-cs__text b { font-weight: 500; color: #71717a; }
+.vp-cs__chev { flex: none; width: 16px; height: 16px; color: #71717a; transition: transform .2s; }
+.vp-cs.is-open .vp-cs__chev { transform: rotate(180deg); color: #10b981; }
+.vp-bsx__hint { margin: 0; font-size: 12px; font-weight: 500; color: #dc2626; }
+
+.vp-cs__list { position: fixed; z-index: 2147483000; max-height: 280px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid #ececef; border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(24,24,27,.25), 0 4px 12px rgba(24,24,27,.06); animation: vp-cs-in .14s ease-out; font-family: inherit; }
+.vp-cs__list.is-up { animation-name: vp-cs-in-up; }
+.vp-cs__item { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 10px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #27272a; cursor: pointer; }
+.vp-cs__item .vp-cs__dot { width: 20px; height: 20px; }
+.vp-cs__item.is-active { background: #f4f4f5; }
+.vp-cs__item.is-sel { background: #ecfdf5; color: #047857; font-weight: 600; }
+.vp-cs__item svg { flex: none; width: 16px; height: 16px; margin-left: auto; color: #10b981; }
+.vp-cs__name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vp-cs__item.is-out { cursor: not-allowed; color: #a1a1aa; }
+.vp-cs__item.is-out .vp-cs__name { text-decoration: line-through; }
+.vp-cs__item.is-out .vp-cs__dot { opacity: .4; }
+.vp-cs__item em { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #f4f4f5; font-size: 11px; font-style: normal; font-weight: 600; color: #71717a; }
+@keyframes vp-cs-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes vp-cs-in-up { from { opacity: 0; transform: translateY(4px); } }
+@container (max-width: 250px) {
+  .vp-cs { height: 44px; gap: 8px; padding: 0 10px 0 8px; }
+  .vp-cs__dot { width: 20px; height: 20px; }
+  .vp-cs__text small { font-size: 9.5px; }
+  .vp-cs__text b { font-size: 13px; }
+}
+
+/* Card footer: payment + delivery facts */
+.vp-bsx-perks { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 12px 0 0; padding: 9px 10px; border-radius: 12px; background: #f6f7f7; font-size: 13px; font-weight: 600; color: #3f3f46; }
+.vp-bsx-perks svg { flex: none; width: 17px; height: 17px; color: #059669; }
+@container (max-width: 250px) {
+  .vp-bsx-perks { padding: 8px; font-size: 12px; }
+  .vp-bsx-perks svg { width: 15px; height: 15px; }
+}
+@container (max-width: 250px) {
+  .vp-bsx__buy > .vp-bsx__add, .vp-bsx__buy > .vp-bsx__qty { flex: none; width: 100%; }
+}

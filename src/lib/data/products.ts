@@ -30,6 +30,13 @@ export type CardProduct = {
   rating: { avg: number; count: number } | null;
   /** How many variants (colours, flavours…) the product has. */
   variantCount: number;
+  /** Options to pick on the card (e.g. Colour, Flavour, Box size) and every variant; null for single-variant products. */
+  choice: CardChoice | null;
+};
+
+export type CardChoice = {
+  options: { name: string; values: string[] }[];
+  variants: { id: string; opts: string[]; available: boolean; quantity: number | null; price: number; compareAtPrice: number }[];
 };
 
 export type VariantRow = { id: string; title: string; price: string; compare: string | null; qty: number; policy: string; track: boolean; sku: string; options: (string | null)[] };
@@ -38,6 +45,7 @@ export type ProductRow = {
   id: string; handle: string; title: string; body_html: string; vendor: string; product_type: string; tags: string[];
   template_suffix: string | null; seo_title: string | null; seo_description: string | null; created_at: Date;
   variants: VariantRow[] | null; images: ImageRow[] | null;
+  option_names?: string[] | null;
 };
 
 /** Storefront-visible products: active and published. */
@@ -49,7 +57,8 @@ export const PRODUCT_SELECT = `
         'policy', v.inventory_policy, 'track', v.track_inventory, 'sku', v.sku, 'options', json_build_array(v.option1, v.option2, v.option3)) ORDER BY v.position)
        FROM variants v WHERE v.product_id = p.id) AS variants,
     (SELECT json_agg(json_build_object('filename', f.filename, 'alt', pi.alt, 'width', f.width, 'height', f.height) ORDER BY pi.position)
-       FROM product_images pi JOIN files f ON f.id = pi.file_id WHERE pi.product_id = p.id) AS images
+       FROM product_images pi JOIN files f ON f.id = pi.file_id WHERE pi.product_id = p.id) AS images,
+    (SELECT json_agg(o.name ORDER BY o.position) FROM product_options o WHERE o.product_id = p.id) AS option_names
   FROM products p`;
 
 export const variantAvailable = (v: Pick<VariantRow, "qty" | "policy" | "track">) => !v.track || v.policy === "continue" || v.qty > 0;
@@ -122,6 +131,27 @@ export function toCard(p: ProductRow, metafields: Record<string, unknown>): Card
     metafields,
     rating: cardRating(metafields),
     variantCount: vs.length,
+    choice: cardChoice(p.option_names ?? [], vs),
+  };
+}
+
+function cardChoice(names: string[], vs: VariantRow[]): CardChoice | null {
+  if (vs.length < 2) return null;
+  const options = names
+    .map((name, i) => ({ name: name.trim(), i, values: [...new Set(vs.map((v) => (v.options ?? [])[i]).filter((x): x is string => Boolean(x && x.trim() && x !== "Default Title")))] }))
+    .filter((o) => o.values.length > 0 && o.name.toLowerCase() !== "title");
+  // no named options stored: one dropdown with the variant titles
+  const useTitle = options.length === 0;
+  return {
+    options: useTitle ? [{ name: "Option", values: vs.map((v) => v.title) }] : options.map(({ name, values }) => ({ name, values })),
+    variants: vs.map((v) => ({
+      id: gid("ProductVariant", v.id),
+      opts: useTitle ? [v.title] : options.map((o) => (v.options ?? [])[o.i] ?? ""),
+      available: variantAvailable(v),
+      quantity: v.track ? v.qty : null,
+      price: Number(v.price),
+      compareAtPrice: Number(v.compare ?? 0),
+    })),
   };
 }
 

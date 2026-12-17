@@ -67,10 +67,10 @@ export default async function ProductRecommendations({ section, ctx }: SectionPr
           {list.map((p, i) => (
             <ProductCard
               key={p.id}
-              p={fromCardProduct(p, true)}
+              p={fromCardProduct(p)}
               money={money}
               index={i}
-              chooseLabel={p.variant?.available ? str(s, "buy_label") || "Choose options" : "View product"}
+              chooseLabel={str(s, "buy_label") || "Select Options"}
               soldOutLabel={str(s, "sold_out_label") || "Sold out"}
             />
           ))}

@@ -19,6 +19,9 @@ export type BrowserItem = {
   variantId: string | null;
   /** Has flavours / nicotine to pick, so the card sends the customer to the product page. */
   needsChoice?: boolean;
+  /** Options + variants picked on the card. */
+  choice?: import("@/lib/data/products").CardChoice | null;
+  strengths?: string[];
   /** Colour families, e.g. ["black", "blue"]. */
   colours: string[];
   /** Other variant options by name, e.g. { Flavour: ["Mint", "Mango"], "Nicotine Strength": ["20mg"] }. */
@@ -449,7 +452,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
                 return (
                   <ProductCard
                     key={p.id}
-                    p={{ url: p.url, handle: p.handle, title: p.title, vendor: p.vendor, image: p.image, price: p.price, compare: p.compare, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice, rating: p.rating }}
+                    p={{ url: p.url, handle: p.handle, title: p.title, vendor: p.vendor, image: p.image, price: p.price, compare: p.compare, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice, rating: p.rating, choice: p.choice, strengths: p.strengths }}
                     money={money}
                     index={i}
                     eager={i < 6}

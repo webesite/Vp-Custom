@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getProductsByHandles } from "@/lib/data/products";
 import { getShop } from "@/lib/data/shop";
-import { cardNeedsChoice } from "@/components/product/ProductCard";
+import { cardNeedsChoice, cardStrengths } from "@/components/product/ProductCard";
 
 /**
  * wishlist.liquid fetched `/products/<handle>.js` for each saved handle; this returns the same data
@@ -29,6 +29,8 @@ export async function GET(req: NextRequest) {
       available: p.variant?.available ?? false,
       variantId: p.variant?.id ?? null,
       needsChoice: cardNeedsChoice(p),
+      choice: p.choice,
+      strengths: cardStrengths(p),
     })),
   });
 }

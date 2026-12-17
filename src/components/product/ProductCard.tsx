@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import { ShopImage } from "@/components/ui/ShopImage";
 import { PlaceholderSvg } from "@/components/ui/PlaceholderSvg";
 import { WishlistButton } from "@/components/wishlist/WishlistContext";
-import { CardBuy } from "./CardBuy";
+import { CardBuy, CardChoiceBuy } from "./CardBuy";
+import { CardPerks } from "./CardPerks";
+import type { CardChoice, CardProduct } from "@/lib/data/products";
 
 /** Everything a product card needs, whatever list it comes from. */
 export type ProductCardData = {
@@ -21,6 +23,10 @@ export type ProductCardData = {
   /** Has flavours / options to pick, so the card links to the product page instead. */
   needsChoice?: boolean;
   rating?: { avg: number; count: number } | null;
+  /** Options + variants, picked right on the card. */
+  choice?: CardChoice | null;
+  /** Nicotine strengths to pick (added to the cart line). */
+  strengths?: string[];
 };
 
 export type CardBadge = { label: string; kind?: "top" | "deal" | "plain"; icon?: "trophy" | "star" | "fire" };
@@ -123,39 +129,58 @@ export function ProductCard({
             In stock
           </p>
         )}
-        <div className="vp-bsx-card__price">
-          <span className="vp-bsx-card__now">{money(p.price)}</span>
-          {hasCompare && <span className="vp-bsx-card__was">{money(p.compare)}</span>}
-          {hasCompare && <span className="vp-bsx-card__save">Save {money(p.compare - p.price)}</span>}
-        </div>
-        {p.available && p.needsChoice ? (
-          <Link href={p.url} className="vp-bsx__add vp-bsx__add--full">
-            {chooseLabel}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-          </Link>
-        ) : p.available && p.variantId ? (
-          <CardBuy variantId={p.variantId} title={p.title} label={addLabel} max={p.quantity} />
+        {p.available && p.choice && !p.needsChoice ? (
+          <CardChoiceBuy
+            title={p.title}
+            label={addLabel}
+            soldOutLabel={soldOutLabel}
+            options={p.choice.options}
+            strengths={p.strengths}
+            base={{ now: money(p.price), was: hasCompare ? money(p.compare) : "", save: hasCompare ? money(p.compare - p.price) : "" }}
+            variants={p.choice.variants.map((x) => {
+              const off = x.compareAtPrice > x.price;
+              return { id: x.id, opts: x.opts, available: x.available, quantity: x.quantity, now: money(x.price), was: off ? money(x.compareAtPrice) : "", save: off ? money(x.compareAtPrice - x.price) : "" };
+            })}
+          />
         ) : (
-          <span className="vp-bsx__add is-disabled">{soldOutLabel}</span>
+          <div className="vp-bsx__buybox">
+            <div className="vp-bsx-card__price">
+              <span className="vp-bsx-card__now">{money(p.price)}</span>
+              {hasCompare && <span className="vp-bsx-card__was">{money(p.compare)}</span>}
+              {hasCompare && <span className="vp-bsx-card__save">Save {money(p.compare - p.price)}</span>}
+            </div>
+            {p.available && p.needsChoice ? (
+              <Link href={p.url} className="vp-bsx__add vp-bsx__add--full">
+                {chooseLabel}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+              </Link>
+            ) : p.available && p.variantId ? (
+              <CardBuy variantId={p.variantId} title={p.title} label={addLabel} max={p.quantity} />
+            ) : (
+              <span className="vp-bsx__add is-disabled">{soldOutLabel}</span>
+            )}
+          </div>
         )}
-        {showShip && (
-          <p className="vp-bsx-card__ship">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
-            Same-day delivery in Dubai
-          </p>
-        )}
+        {showShip && <CardPerks />}
       </div>
     </article>
   );
 }
 
-/** True when the customer has to pick a colour / flavour / strength first. */
-export function cardNeedsChoice(x: import("@/lib/data/products").CardProduct): boolean {
-  return x.variantCount > 1 || [x.metafields["vape.flavors"], x.metafields["vape.nicotine_options"]].some((m) => Array.isArray(m) && m.length > 0);
+/** True when the card can't sell it directly: flavours from the Flavours list are picked on the product page. */
+export function cardNeedsChoice(x: CardProduct): boolean {
+  const f = x.metafields["vape.flavors"];
+  return Array.isArray(f) && f.length > 0;
+}
+
+/** Nicotine strengths set on the product (admin product editor). */
+export function cardStrengths(x: CardProduct): string[] {
+  const n = x.metafields["vape.nicotine_options"];
+  return Array.isArray(n) ? n.map((v) => String(v).trim()).filter(Boolean) : [];
 }
 
 /** Card data from the shared `CardProduct` list type. */
-export function fromCardProduct(x: import("@/lib/data/products").CardProduct, needsChoice = cardNeedsChoice(x)): ProductCardData {
+export function fromCardProduct(x: CardProduct, needsChoice = cardNeedsChoice(x)): ProductCardData {
   return {
     url: x.url,
     handle: x.handle,
@@ -169,5 +194,7 @@ export function fromCardProduct(x: import("@/lib/data/products").CardProduct, ne
     quantity: x.variant?.quantity ?? null,
     needsChoice,
     rating: x.rating,
+    choice: x.choice,
+    strengths: cardStrengths(x),
   };
 }
