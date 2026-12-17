@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AddToCartButton } from "@/components/cart/AddToCartButton";
-import { WishlistButton } from "@/components/wishlist/WishlistContext";
-import { ShopImage } from "@/components/ui/ShopImage";
+import { ProductCard } from "@/components/product/ProductCard";
 import { formatMoney } from "@/lib/money-format";
 import { SPEC_FILTERS, SPEC_VALUE_ORDER } from "@/lib/kit-specs";
 
@@ -447,52 +445,27 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
           <>
             <div className="vp-cb__grid">
               {visible.map((p, i) => {
-                const pct = p.compare > p.price ? Math.round(((p.compare - p.price) * 100) / p.compare) : 0;
                 const fams = labels.showColour ? COLOUR_FAMILIES.filter((c) => p.colours.includes(c.id)) : [];
                 return (
-                  <article key={p.id} className="vp-bs-card">
-                    <div className="vp-bs-card__media">
-                      <div className="vp-bs-card__tags">
-                        {pct > 0 && <span className="vp-bs-card__sale">-{pct}%</span>}
-                        {!p.available && <span className="vp-bs-card__stock">{labels.soldOut}</span>}
-                      </div>
-                      <WishlistButton handle={p.handle} className="vp-bs-card__wish">
-                        <Icon d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-                      </WishlistButton>
-                      <Link href={p.url} className="vp-bs-card__img" tabIndex={-1} aria-hidden="true">
-                        {p.image && <ShopImage src={p.image.url} width={600} alt="" loading={i < 6 ? "eager" : "lazy"} sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 340px" imgWidth={p.image.width} imgHeight={p.image.height} />}
-                      </Link>
-                    </div>
-                    <div className="vp-bs-card__body">
-                      <div className="vp-cb-card__meta">
-                        {p.vendor && <span className="vp-bs-card__vendor">{p.vendor}</span>}
-                        {p.rating && p.rating.count > 0 && (
-                          <span className="vp-cb-card__rating" aria-label={`Rated ${p.rating.avg.toFixed(1)} out of 5`}>★ {p.rating.avg.toFixed(1)}</span>
-                        )}
-                      </div>
-                      <h3 className="vp-bs-card__title"><Link href={p.url}>{p.title}</Link></h3>
-                      {fams.length > 0 && (
+                  <ProductCard
+                    key={p.id}
+                    p={{ url: p.url, handle: p.handle, title: p.title, vendor: p.vendor, image: p.image, price: p.price, compare: p.compare, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice, rating: p.rating }}
+                    money={money}
+                    index={i}
+                    eager={i < 6}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 340px"
+                    addLabel={labels.addToCart}
+                    chooseLabel="Choose flavour"
+                    soldOutLabel={labels.soldOut}
+                    extra={
+                      fams.length > 0 ? (
                         <div className="vp-cb-card__dots" aria-label={`${fams.length} colour ${fams.length === 1 ? "option" : "options"}`}>
                           {fams.slice(0, 6).map((c) => <span key={c.id} style={{ background: c.swatch }} title={c.label} />)}
                           {fams.length > 6 && <em>+{fams.length - 6}</em>}
                         </div>
-                      )}
-                      <div className="vp-bs-card__price">
-                        <span className="vp-bs-card__now">{money(p.price)}</span>
-                        {pct > 0 && <span className="vp-bs-card__was">{money(p.compare)}</span>}
-                      </div>
-                      {p.available && p.needsChoice ? (
-                        <Link href={p.url} className="vp-bs-card__add">Choose flavour</Link>
-                      ) : p.available && p.variantId ? (
-                        <AddToCartButton lines={[{ merchandiseId: p.variantId, quantity: 1 }]} ariaLabel={`Add ${p.title} to cart`} className="vp-bs-card__add">
-                          <Icon d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0" className="vp-bs-card__bag" />
-                          {labels.addToCart}
-                        </AddToCartButton>
-                      ) : (
-                        <span className="vp-bs-card__add is-disabled">{labels.soldOut}</span>
-                      )}
-                    </div>
-                  </article>
+                      ) : undefined
+                    }
+                  />
                 );
               })}
             </div>

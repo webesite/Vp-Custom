@@ -71,9 +71,9 @@ export default async function ShopByNeed({ section }: SectionProps) {
               </p>
             )}
             <div className="vp-grid vp-need__grid">
-              {list.slice(0, limit).map(([p, sp]) => (
+              {list.slice(0, limit).map(([p, sp], i) => (
                 <div key={p.id} className="vp-need__item">
-                  <ProductCardMini product={p} money={money} addLabel={addLabel} spec={sp.battery ? `${sp.battery.toLocaleString("en-US")} ${mahLabel} battery` : undefined} />
+                  <ProductCardMini product={p} money={money} addLabel={addLabel} index={i} spec={sp.battery ? `${sp.battery.toLocaleString("en-US")} ${mahLabel} battery` : undefined} />
                 </div>
               ))}
             </div>

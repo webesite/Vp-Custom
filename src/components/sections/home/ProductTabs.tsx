@@ -28,8 +28,8 @@ export default async function ProductTabs({ section }: SectionProps) {
       panel: (
         <>
           <div className="vp-grid">
-            {t.products.slice(0, limit).map((p) => (
-              <ProductCardMini key={p.id} product={p} money={money} addLabel={addLabel} />
+            {t.products.slice(0, limit).map((p, i) => (
+              <ProductCardMini key={p.id} product={p} money={money} addLabel={addLabel} index={i} />
             ))}
           </div>
           <div className="vp-tabs__more">

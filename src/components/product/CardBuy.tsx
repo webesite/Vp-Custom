@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
-/** Quantity stepper + Add to cart for a Best Sellers card. */
-export function BestSellerBuy({ variantId, title, label, max }: { variantId: string; title: string; label: string; max?: number | null }) {
+/** Quantity stepper + Add to cart on a product card. */
+export function CardBuy({ variantId, title, label, max }: { variantId: string; title: string; label: string; max?: number | null }) {
   const [qty, setQty] = useState(1);
   const cap = max && max > 0 ? Math.min(max, 99) : 99;
   return (

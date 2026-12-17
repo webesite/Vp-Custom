@@ -89,3 +89,38 @@
   .vp-bsx-card__now { font-size: 20px; }
   .vp-bsx__qty button { width: 32px; }
 }
+
+/* Flash Deals: same card system, deal accents + countdown in the header box */
+.vp-fdx { background: #fff; }
+.vp-fdx .vp-bsx__head { background: linear-gradient(180deg, #fff, #f7fbf9); }
+.vp-fdx__eyebrow svg { width: 14px; height: 14px; color: #f59e0b; }
+.vp-fdx__eyebrow::before { display: none; }
+.vp-fdx__eyebrow::after { display: none; }
+.vp-fdx__eyebrow { padding: 6px 14px; border-radius: 999px; background: #ecfdf5; gap: 8px; }
+.vp-fdx__timer { margin-top: 22px; }
+.vp-fdx__timer [data-flash-timer] { background: #fff !important; border-color: #d7e9e0 !important; box-shadow: 0 10px 24px -18px rgba(6,78,59,.5); }
+.vp-fdx__timer [data-flash-countdown] > div > div { background: #064e3b !important; }
+.vp-bsx-card__badge.is-deal { background: #ef4444; color: #fff; }
+.vp-bsx-card__badge.is-deal svg { color: #fde68a; }
+.vp-fdx__foot { flex-direction: column; align-items: center; gap: 14px; }
+.vp-fdx__note { margin: 0; font-size: 12.5px; color: #71717a; }
+
+/* Shared product card: works in sliders and grids of any width */
+.vp-bsx-card { container-type: inline-size; height: 100%; }
+.vp-bsx__add--full { flex: none; width: 100%; margin-top: 16px; text-decoration: none; }
+@container (max-width: 250px) {
+  .vp-bsx-card__body { padding: 12px 2px 2px; }
+  .vp-bsx-card__title { font-size: 14px; }
+  .vp-bsx-card__vendor { font-size: 11px; }
+  .vp-bsx-card__now { font-size: 17px; }
+  .vp-bsx-card__save { display: none; }
+  .vp-bsx__buy { flex-direction: column; gap: 8px; }
+  .vp-bsx__qty { height: 38px; justify-content: space-between; }
+  .vp-bsx__add { height: 40px; font-size: 13.5px; }
+  .vp-bsx-card__ship { display: none; }
+  .vp-bsx-card__badge { top: 8px; left: 8px; padding: 4px 8px; font-size: 10px; }
+  .vp-bsx-card__wish { top: 8px; right: 8px; width: 30px; height: 30px; }
+}
+.vp-bsx-card__spec { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #52525b; }
+/* keep price + buttons lined up across a row, whatever the title length */
+.vp-bsx-card__body > .vp-bsx-card__price { margin-top: auto; padding-top: 12px; }
