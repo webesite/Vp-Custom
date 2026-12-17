@@ -794,3 +794,7 @@
 .vp-mg__more--cat { min-height: 72px; border-radius: 12px; }
 .vp-mg__more-ic { transition: transform .2s; }
 .vp-mg__more-ic.is-up { transform: rotate(180deg); }
+@media (min-width: 1024px) {
+  /* bigger logo on desktop (file is 220×77, so it stays sharp) */
+  .vp-hd__brand img { height: 66px; max-width: 260px; }
+}

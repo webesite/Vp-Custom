@@ -247,7 +247,6 @@ export function ProductBuyBox(p: BuyBoxProps) {
     const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
     setThumbEdge((p) => (p.more === more && p.start === start && p.end === end ? p : { more, start, end }));
   };
-  const scrollThumbs = (dir: number) => thumbsRef.current?.scrollBy({ left: dir * thumbsRef.current.clientWidth * 0.8, behavior: "smooth" });
   useEffect(() => {
     checkThumbs();
     window.addEventListener("resize", checkThumbs);
@@ -460,11 +459,10 @@ export function ProductBuyBox(p: BuyBoxProps) {
         </div>
         {images.length > 1 && (
           <div className={`vp-pd__thumbwrap${thumbEdge.more ? " has-more" : ""}`}>
-            {thumbEdge.more && (
-              <button type="button" className="vp-pd__tarrow is-prev" onClick={() => scrollThumbs(-1)} disabled={thumbEdge.start} aria-label="Previous images">
-                <Svg d="m15 18-6-6 6-6" />
-              </button>
-            )}
+            {/* arrows step through the images; the row follows the selected thumbnail */}
+            <button type="button" className="vp-pd__tarrow is-prev" onClick={() => setSlide((n) => Math.max(0, n - 1))} disabled={slide <= 0} aria-label="Previous image">
+              <Svg d="m15 18-6-6 6-6" />
+            </button>
             <div className="vp-pd__thumbs" role="list" ref={thumbsRef} onScroll={checkThumbs}>
               {images.map((g, i) => (
                 <button key={g.url} type="button" role="listitem" className={`vp-pd__thumb${i === slide ? " is-on" : ""}`} onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
@@ -472,11 +470,9 @@ export function ProductBuyBox(p: BuyBoxProps) {
                 </button>
               ))}
             </div>
-            {thumbEdge.more && (
-              <button type="button" className="vp-pd__tarrow is-next" onClick={() => scrollThumbs(1)} disabled={thumbEdge.end} aria-label="More images">
-                <Svg d="m9 18 6-6-6-6" />
-              </button>
-            )}
+            <button type="button" className="vp-pd__tarrow is-next" onClick={() => setSlide((n) => Math.min(images.length - 1, n + 1))} disabled={slide >= images.length - 1} aria-label="Next image">
+              <Svg d="m9 18 6-6-6-6" />
+            </button>
           </div>
         )}
       </div>
