@@ -11,6 +11,7 @@ import { getWhatsappNumber } from "@/lib/data/contact";
 import { sql } from "@/lib/db";
 import { imageUrl } from "@/lib/theme/settings";
 import { ProductBuyBox } from "./ProductBuyBox";
+import { cardNeedsChoice } from "@/components/product/ProductCard";
 import { kitSpecCards } from "@/lib/kit-specs";
 import { matchingAddonHandles } from "@/lib/data/matching-addons";
 
@@ -118,7 +119,10 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
           handle={product.handle}
           crumbs={[{ label: "Home", url: "/" }, { label: str(s, "breadcrumb_collection") || "Shop", url: collectionUrl }]}
           intro={intro}
-          together={together.map((t, i) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, variantId: t.variant?.available ? t.variant.id : null, quick: quickData[i] }))}
+          together={together.map((t, i) => ({ handle: t.handle, url: t.url, title: t.title, price: t.price, image: t.image ? imageUrl(t.image.url, 160) : null, // quick add only when there is nothing to choose (one variant, no flavours); otherwise the customer picks first
+            variantId: t.variant?.available && t.variantCount === 1 && !cardNeedsChoice(t) ? t.variant.id : null,
+            // flavours are picked on the product page only, so no quick view for those
+            quick: cardNeedsChoice(t) ? null : quickData[i] }))}
           title={product.title}
           vendor={product.vendor}
           vendorUrl={vendorHandle ? `/collections/${vendorHandle}` : null}

@@ -568,10 +568,19 @@ export function ProductBuyBox(p: BuyBoxProps) {
                       <span>Quick view</span>
                     </button>
                   )}
-                  {t.variantId && (
+                  {t.variantId ? (
                     <button type="button" className="vp-pd__fbt-add" aria-label={`Add ${t.title} to cart`} onClick={() => quickAdd(t.variantId!)} disabled={quick === t.variantId}>
                       <Svg d={BAG_D} />
                     </button>
+                  ) : t.quick ? (
+                    // has options: open the quick view so the customer chooses before adding
+                    <button type="button" className="vp-pd__fbt-add" aria-label={`Choose options for ${t.title}`} onClick={() => setQv(t.quick)}>
+                      <Svg d={BAG_D} />
+                    </button>
+                  ) : (
+                    <a href={t.url} className="vp-pd__fbt-add" aria-label={`Choose options for ${t.title}`}>
+                      <Svg d={BAG_D} />
+                    </a>
                   )}
                 </div>
               ))}
