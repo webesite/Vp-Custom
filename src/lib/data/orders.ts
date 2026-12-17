@@ -2,7 +2,7 @@ import "server-only";
 import { tx, sql } from "@/lib/db";
 import { getCart, maxQty } from "./cart";
 import { getCheckoutSettings } from "./shop";
-import { sendOrderEmails } from "@/lib/admin/order-emails";
+import { sendOrderEmails, resolveSiteOrigin } from "@/lib/admin/order-emails";
 
 export const EMIRATES = ["Abu Dhabi", "Ajman", "Dubai", "Fujairah", "Ras Al Khaimah", "Sharjah", "Umm Al Quwain"] as const;
 
@@ -36,6 +36,7 @@ export async function placeOrder(cartId: string, input: CheckoutInput): Promise<
   if (!cart || !cart.lines.length) throw new CheckoutError("Your cart is empty.");
   const settings = await getCheckoutSettings();
   if (settings.minOrder > 0 && cart.subtotal < settings.minOrder) throw new CheckoutError(`The minimum order is ${settings.minOrder.toFixed(2)}.`);
+  const siteOrigin = await resolveSiteOrigin();
 
   return tx(async (c) => {
     const ids = [...new Set(cart.lines.map((l) => l.variantId))];
@@ -131,10 +132,11 @@ export async function placeOrder(cartId: string, input: CheckoutInput): Promise<
           lineTotal: l.price * l.quantity,
           image: l.image,
         })),
+        siteOrigin,
       },
     };
-  }).then((res) => {
-    void sendOrderEmails(["order_received", "staff_new_order"], res._notify);
+  }).then(async (res) => {
+    await sendOrderEmails(["order_received", "staff_new_order"], res._notify);
     return { number: res.number, token: res.token };
   });
 }

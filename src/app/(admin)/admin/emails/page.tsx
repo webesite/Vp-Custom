@@ -58,7 +58,7 @@ export default async function EmailsPage({ searchParams }: { searchParams: Promi
     fromName: meta.fromName || ADMIN_BRAND.name,
     fromEmail: meta.fromEmail || smtp.user || "",
     replyTo: meta.replyTo || "",
-    publicUrl: meta.publicUrl || "https://vappods.ae",
+    publicUrl: meta.publicUrl || "",
     staff: Array.isArray(meta.staff) ? meta.staff : [],
     hasPassword: Boolean(smtp.pass),
   };

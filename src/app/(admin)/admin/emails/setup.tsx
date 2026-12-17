@@ -115,8 +115,8 @@ export function EmailSetup({ initial }: { initial: Settings }) {
           <Field label="Reply-to email (optional)" hint="Where customer replies go.">
             <input value={s.replyTo} onChange={(e) => set({ replyTo: e.target.value })} className={inputCls} />
           </Field>
-          <Field label="Website address" hint="Used for the logo, product photos and links in emails.">
-            <input value={s.publicUrl} onChange={(e) => set({ publicUrl: e.target.value })} placeholder="https://vappods.ae" className={inputCls} />
+          <Field label="Website address" hint="Leave empty to automatically match your live website domain.">
+            <input value={s.publicUrl} onChange={(e) => set({ publicUrl: e.target.value })} placeholder="Auto-detected from current domain" className={inputCls} />
           </Field>
         </div>
       </Section>

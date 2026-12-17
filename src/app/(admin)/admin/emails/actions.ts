@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requirePerm } from "@/lib/admin/auth";
 import { saveEmailTemplates, saveSmtpSetting } from "@/lib/admin/extras";
 import { getBrevoApiKey, getSmtpConfig, sendMail } from "@/lib/admin/marketing";
-import { renderOrderEmailHtml, resolveEmailLogoUrl, wrapEmailHtml, type EmailOrderItem } from "@/lib/admin/order-emails";
+import { renderOrderEmailHtml, resolveEmailLogoUrl, resolveSiteOrigin, wrapEmailHtml, type EmailOrderItem } from "@/lib/admin/order-emails";
 import { getSiteSettings } from "@/lib/data/site-config";
 import { sql } from "@/lib/db";
 import {
@@ -52,7 +52,7 @@ export async function saveEmailSettingsAction(input: Partial<EmailSettings>): Pr
       fromName,
       fromEmail,
       replyTo: String(input.replyTo ?? existingMeta.replyTo ?? "").trim(),
-      publicUrl: String(input.publicUrl ?? existingMeta.publicUrl ?? "https://vappods.ae").trim(),
+      publicUrl: String(input.publicUrl ?? existingMeta.publicUrl ?? "").trim(),
       staff: Array.isArray(input.staff) ? input.staff : (existingMeta.staff ?? []),
     });
 
@@ -104,11 +104,10 @@ export async function previewTemplateAction(
   try {
     await requirePerm("settings");
     if (!isEvent(key)) return { ok: false, error: "Unknown template." };
-    const [saved, shop, meta, logoUrl, site, ord] = await Promise.all([
+    const [saved, shop, meta, site, ord] = await Promise.all([
       readSetting<Record<string, Partial<EmailTemplate>>>("email_templates", {}),
       readSetting<{ name?: string }>("shop", { name: "Vape Pods" }),
       readSetting<Partial<EmailSettings>>("email_settings", {}),
-      resolveEmailLogoUrl(),
       getSiteSettings().catch(() => null),
       sql<{
         id: string;
@@ -128,6 +127,8 @@ export async function previewTemplateAction(
         "SELECT id::text, number, token, created_at, phone, subtotal::text, shipping::text, total::text, currency, COALESCE(note,'') AS note, fulfillment_status, shipping_address, lines FROM orders ORDER BY created_at DESC LIMIT 1"
       ).catch(() => []),
     ]);
+    const resolvedUrl = await resolveSiteOrigin(meta.publicUrl);
+    const logoUrl = await resolveEmailLogoUrl(resolvedUrl);
 
     const tpl = { ...DEFAULT_TEMPLATES[key], ...(saved[key] ?? {}), ...(draft ?? {}) };
     const o = ord[0];
@@ -200,7 +201,7 @@ export async function previewTemplateAction(
       storeName,
       logoUrl,
       isStaff: key.startsWith("staff_"),
-      publicUrl: meta.publicUrl || "https://vappods.ae",
+      publicUrl: resolvedUrl,
       storeWhatsapp: site?.productPage?.whatsappNumber || site?.phone || "",
       data: {
         orderId: o?.id,

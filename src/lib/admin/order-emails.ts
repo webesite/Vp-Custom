@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import { sql } from "@/lib/db";
 import { sendMail } from "@/lib/admin/marketing";
 import { cloudinaryAssetUrl } from "@/lib/cloudinary";
@@ -39,6 +40,36 @@ export interface OrderEmailPayload {
   paymentMethod?: string;
   note?: string;
   items?: EmailOrderItem[];
+  siteOrigin?: string;
+}
+
+/**
+ * Resolves the live site origin (protocol + host) for email links.
+ * Priority: active request host header -> configured URL (if set) -> env URL -> Vercel URL -> fallback.
+ */
+export async function resolveSiteOrigin(configuredUrl?: string): Promise<string> {
+  try {
+    const h = await headers();
+    const host = (h.get("x-forwarded-host") || h.get("host") || "").split(",")[0].trim();
+    if (host) {
+      const rawProto = (h.get("x-forwarded-proto") || "").split(",")[0].trim();
+      const proto = rawProto || (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? "http" : "https");
+      return `${proto}://${host}`;
+    }
+  } catch {
+    // Outside request context (e.g. background job)
+  }
+  const cfg = configuredUrl?.trim().replace(/\/$/, "");
+  if (cfg && /^https?:\/\//i.test(cfg)) return cfg;
+  const envUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
+  if (envUrl && /^https?:\/\//i.test(envUrl)) return envUrl;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`;
+  }
+  if (process.env.VERCEL_URL?.trim()) {
+    return `https://${process.env.VERCEL_URL.trim()}`;
+  }
+  return "https://vappods.ae";
 }
 
 function esc(s: string): string {
@@ -53,7 +84,7 @@ function renderVars(text: string, vars: Record<string, string>) {
   return text.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => vars[k] ?? "");
 }
 
-export function resolvePublicMediaUrl(raw?: string | null, width = 200): string {
+export function resolvePublicMediaUrl(raw?: string | null, width = 200, origin = "https://vappods.ae"): string {
   const s = String(raw || "").trim();
   if (!s) return "";
   if (/^https?:\/\//i.test(s)) return s;
@@ -62,11 +93,12 @@ export function resolvePublicMediaUrl(raw?: string | null, width = 200): string 
     const cdn = cloudinaryAssetUrl(clean, width);
     if (cdn) return cdn;
   }
-  return `https://vappods.ae${s.startsWith("/") ? s : `/${s}`}`;
+  const base = origin.replace(/\/$/, "") || "https://vappods.ae";
+  return `${base}${s.startsWith("/") ? s : `/${s}`}`;
 }
 
-export async function resolveEmailLogoUrl(): Promise<string> {
-  return resolvePublicMediaUrl(ADMIN_BRAND.whiteLogoSrc, 360);
+export async function resolveEmailLogoUrl(origin?: string): Promise<string> {
+  return resolvePublicMediaUrl(ADMIN_BRAND.whiteLogoSrc, 360, origin);
 }
 
 function statusPillColors(status: string): { bg: string; fg: string } {
@@ -144,7 +176,7 @@ export function renderOrderEmailHtml(opts: {
 
   const itemsRows = items
     .map((it) => {
-      const thumb = it.image ? resolvePublicMediaUrl(it.image, 120) : "";
+      const thumb = it.image ? resolvePublicMediaUrl(it.image, 120, publicUrl) : "";
       const imgCell = thumb
         ? `<img src="${esc(thumb)}" alt="${esc(it.title)}" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain;border-radius:10px;border:1px solid #e2e8f0;background:#ffffff" />`
         : `<div style="width:52px;height:52px;border-radius:10px;border:1px solid #e2e8f0;background:#f1f5f9"></div>`;
@@ -218,7 +250,7 @@ export function renderOrderEmailHtml(opts: {
   const custDigits = cleanPhoneDigits(data.phone);
   const storeWaDigits = cleanPhoneDigits(storeWhatsapp);
   const adminUrl = data.orderId ? `${base}/admin/orders/${data.orderId}` : `${base}/admin/orders`;
-  const orderTrackUrl = data.orderToken ? `${base}/checkout/thanks?t=${encodeURIComponent(data.orderToken)}` : base;
+  const orderTrackUrl = data.orderToken ? `${base}/checkout/thank-you/${encodeURIComponent(data.orderToken)}` : base;
 
   const btnStyle = (bg: string) =>
     `display:inline-block;padding:11px 18px;border-radius:10px;background:${bg};color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;margin-right:8px;margin-top:8px`;
@@ -267,17 +299,17 @@ export async function sendOrderEmails(
   data: OrderEmailPayload,
 ): Promise<void> {
   try {
-    const [metaRows, tplRows, logoUrl, site] = await Promise.all([
+    const [metaRows, tplRows, site] = await Promise.all([
       sql<{ value: Partial<EmailSettings> }>("SELECT value FROM settings WHERE key = 'email_settings'").catch(() => []),
       sql<{ value: Record<string, Partial<EmailTemplate>> }>("SELECT value FROM settings WHERE key = 'email_templates'").catch(() => []),
-      resolveEmailLogoUrl(),
       getSiteSettings().catch(() => null),
     ]);
     const meta = metaRows[0]?.value ?? {};
     if (meta.enabled === false) return;
 
     const storeName = meta.fromName?.trim() || "Vape Pods";
-    const publicUrl = meta.publicUrl?.trim() || "https://vappods.ae";
+    const publicUrl = data.siteOrigin?.trim() || (await resolveSiteOrigin(meta.publicUrl));
+    const logoUrl = await resolveEmailLogoUrl(publicUrl);
     const storeWhatsapp = site?.productPage?.whatsappNumber || site?.phone || "";
     const savedTpls = tplRows[0]?.value ?? {};
     const vars: Record<string, string> = {

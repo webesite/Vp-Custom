@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { sql } from "@/lib/db";
 import { ADMIN_BRAND } from "@/lib/admin/brand";
 import { requirePerm } from "@/lib/admin/auth";
+import { resolveSiteOrigin } from "@/lib/admin/order-emails";
 import {
   addSubscriber,
   deleteCampaign,
@@ -73,7 +74,7 @@ export async function previewCampaignAction(input: Partial<CampaignFull>): Promi
   try {
     await requirePerm("marketing");
     const products = await loadProductCards((input.products || []).slice(0, 12));
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://vappods.ae";
+    const site = await resolveSiteOrigin();
     const html = renderCampaignHtml(
       {
         subject: input.subject || "",
@@ -97,7 +98,7 @@ export async function sendCampaignTestAction(input: Partial<CampaignFull>, to: s
     const email = to.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Please enter the email address for the test.");
     const products = await loadProductCards((input.products || []).slice(0, 12));
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://vappods.ae";
+    const site = await resolveSiteOrigin();
     const html = renderCampaignHtml(
       {
         subject: input.subject || "",
@@ -151,7 +152,7 @@ export async function launchCampaignAction(id: number, whenIso: string | null): 
     }
 
     const products = await loadProductCards(c.products);
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://vappods.ae";
+    const site = await resolveSiteOrigin();
     const html = renderCampaignHtml(
       { subject: c.subject, preheader: c.preheader, body: c.body, buttonText: c.buttonText, buttonUrl: c.buttonUrl },
       products,
