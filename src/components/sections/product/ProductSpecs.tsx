@@ -1,35 +1,55 @@
 import type { SectionProps } from "../index";
 import { getSiteSettings } from "@/lib/data/site-config";
 import type { MetaObject } from "@/lib/data/metafields";
-import { specIconSvg } from "@/lib/spec-icons";
+import { guessSpecIcon, specIconSvg } from "@/lib/spec-icons";
 
-const VAPE_SPEC_META: { key: string; label: string; icon: string }[] = [
-  { key: "puffs", label: "Puff Count", icon: "zap" },
-  { key: "puff_range", label: "Puff Range", icon: "zap" },
-  { key: "nicotine_strength", label: "Nicotine Strength", icon: "droplet" },
-  { key: "battery_capacity", label: "Battery Capacity", icon: "battery" },
-  { key: "charging_type", label: "Charging", icon: "zap" },
-  { key: "e_liquid_capacity", label: "E-Liquid Capacity", icon: "droplet" },
-  { key: "coil_type", label: "Coil Type", icon: "activity" },
-  { key: "activation", label: "Activation", icon: "activity" },
-  { key: "vg_pg_ratio", label: "VG / PG Ratio", icon: "droplet" },
-  { key: "flavor_family", label: "Flavor Family", icon: "droplet" },
-  { key: "sweetness", label: "Sweetness", icon: "shield" },
-  { key: "cooling", label: "Cooling", icon: "shield" },
-  { key: "throat_hit", label: "Throat Hit", icon: "activity" },
-  { key: "top_note", label: "Top Note", icon: "droplet" },
-  { key: "heart_note", label: "Heart Note", icon: "droplet" },
-  { key: "base_note", label: "Base Note", icon: "droplet" },
+const VAPE_SPEC_META: { key: string; label: string; icon: string; cat: string }[] = [
+  { key: "puffs", label: "Puff Count", icon: "zap", cat: "puffs" },
+  { key: "puff_range", label: "Puff Range", icon: "zap", cat: "puffs" },
+  { key: "nicotine_strength", label: "Nicotine Strength", icon: "droplet", cat: "nicotine" },
+  { key: "battery_capacity", label: "Battery Capacity", icon: "battery", cat: "battery" },
+  { key: "charging_type", label: "Charging", icon: "zap", cat: "charging" },
+  { key: "e_liquid_capacity", label: "E-Liquid Capacity", icon: "droplet", cat: "pod" },
+  { key: "coil_type", label: "Coil Type", icon: "activity", cat: "coil" },
+  { key: "activation", label: "Activation", icon: "activity", cat: "activation" },
+  { key: "vg_pg_ratio", label: "VG / PG Ratio", icon: "droplet", cat: "pod" },
+  { key: "flavor_family", label: "Flavor Family", icon: "droplet", cat: "flavour" },
+  { key: "sweetness", label: "Sweetness", icon: "shield", cat: "shield" },
+  { key: "cooling", label: "Cooling", icon: "shield", cat: "shield" },
+  { key: "throat_hit", label: "Throat Hit", icon: "activity", cat: "activation" },
+  { key: "top_note", label: "Top Note", icon: "droplet", cat: "flavour" },
+  { key: "heart_note", label: "Heart Note", icon: "droplet", cat: "flavour" },
+  { key: "base_note", label: "Base Note", icon: "droplet", cat: "flavour" },
 ];
 
-/** Product page specification table. Sources, in order: vape.* fields, custom.product_specs, then the specs the description states. Hidden when there are none. */
+/** Product page specification table. Sources, in order: vape.* fields, custom.product_specs. Hidden when there are none. */
 export default async function ProductSpecs({ ctx }: SectionProps) {
   const product = ctx?.product;
   const mf = product?.metafields ?? {};
   const siteSettings = await getSiteSettings();
   const specOrder = siteSettings.productPage?.specOrder ?? [];
 
-  // 1. Universal Admin vape.* specs + vape.custom_specs
+  // 1. Parse vape.custom_specs first so standard Bulk-Editor keys don't duplicate it
+  const customSpecsRaw = mf["vape.custom_specs"];
+  const customRows: { key: string; label: string; value: string; icon?: string }[] = Array.isArray(customSpecsRaw)
+    ? (customSpecsRaw as { name?: unknown; value?: unknown; icon?: unknown }[])
+        .map((item, i) => ({
+          key: `vape-custom-${i}`,
+          label: item?.name != null ? String(item.name).trim() : "",
+          value: item?.value != null ? String(item.value).trim() : "",
+          icon: item?.icon != null ? String(item.icon) : undefined,
+        }))
+        .filter((r) => r.label && r.value)
+    : [];
+
+  const coveredCategories = new Set<string>();
+  const coveredLabels = new Set<string>();
+  for (const r of customRows) {
+    coveredLabels.add(r.label.toLowerCase());
+    const cat = r.icon && r.icon !== "auto" ? r.icon : guessSpecIcon(r.label);
+    coveredCategories.add(cat);
+  }
+
   const orderedMeta = [...VAPE_SPEC_META].sort((a, b) => {
     const ia = specOrder.indexOf(a.key);
     const ib = specOrder.indexOf(b.key);
@@ -39,28 +59,24 @@ export default async function ProductSpecs({ ctx }: SectionProps) {
     return ia - ib;
   });
 
-  const vapeSpecs: { key: string; icon: string; label: string; value: string }[] = [];
+  const stdRows: { key: string; label: string; value: string; icon?: string }[] = [];
   for (const def of orderedMeta) {
     const raw = mf[`vape.${def.key}`];
-    if (raw != null && String(raw).trim() !== "") {
-      vapeSpecs.push({ key: `vape-${def.key}`, icon: def.icon, label: def.label, value: String(raw).trim() });
+    const value = raw != null ? String(raw).trim() : "";
+    if (!value) continue;
+    if (customRows.length > 0) {
+      if (coveredLabels.has(def.label.toLowerCase()) || coveredCategories.has(def.cat)) continue;
     }
-  }
-  const customSpecsRaw = mf["vape.custom_specs"];
-  if (Array.isArray(customSpecsRaw)) {
-    for (let i = 0; i < customSpecsRaw.length; i++) {
-      const item = customSpecsRaw[i] as { name?: string; value?: string };
-      if (item?.name && item?.value) {
-        vapeSpecs.push({ key: `vape-custom-${i}`, icon: "shield", label: String(item.name), value: String(item.value) });
-      }
-    }
+    stdRows.push({ key: `vape-${def.key}`, label: def.label, value, icon: undefined });
   }
 
-  // 2. custom.product_specs (never auto-pick from descriptionHtml)
+  const vapeRows = customRows.length > 0 ? [...customRows, ...stdRows] : stdRows;
+
+  // 2. Fallback: custom.product_specs (never auto-pick from descriptionHtml)
   const metaSpecs = Array.isArray(mf["custom.product_specs"]) ? (mf["custom.product_specs"] as MetaObject[]) : [];
   const rows = (
-    vapeSpecs.length
-      ? vapeSpecs.map((x) => ({ key: x.key, label: x.label, value: x.value, icon: x.key.startsWith("vape-custom-") ? (customSpecsRaw as { icon?: string }[])[Number(x.key.slice(12))]?.icon : undefined }))
+    vapeRows.length
+      ? vapeRows
       : metaSpecs.length
         ? metaSpecs.map((m) => ({ key: m.id, label: String(m.fields.label ?? ""), value: String(m.fields.spec_value ?? ""), icon: undefined as string | undefined }))
         : []

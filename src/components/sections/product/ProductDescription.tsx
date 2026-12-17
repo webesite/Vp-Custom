@@ -8,6 +8,7 @@ import { ReadMore } from "@/components/ui/ReadMore";
 import { getSiteSettings } from "@/lib/data/site-config";
 import { FeatureCard, type FeatureCardProps } from "./FeatureCard";
 import { DescTabsControl } from "./DescTabsControl";
+import { FaqItem } from "@/components/ui/FaqItem";
 
 const TAB = "j1-desc-tab px-6 py-3.5 text-[11px] sm:text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-300 cursor-pointer bg-zinc-50 text-zinc-500 border-zinc-200 hover:border-zinc-300";
 const FADE = "absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent sm:hidden";
@@ -88,6 +89,13 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
         extras: str(b.settings, "extras"),
       }));
   const description = product?.descriptionHtml ?? "";
+  const rawFaqs = product?.metafields["vape.faqs"];
+  const productFaqs: { question: string; answer: string }[] = Array.isArray(rawFaqs)
+    ? (rawFaqs as { question?: unknown; answer?: unknown; position?: unknown }[])
+        .filter((f) => f && typeof f === "object" && String(f.question ?? "").trim() && String(f.answer ?? "").trim())
+        .sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0))
+        .map((f) => ({ question: String(f.question).trim(), answer: String(f.answer).trim() }))
+    : [];
 
   return (
     <section id="description" className="py-14 md:py-20 border-t border-zinc-200 bg-zinc-50 text-zinc-900 text-left" data-j1-richdesc>
@@ -136,6 +144,22 @@ export default async function ProductDescription({ section, ctx }: SectionProps)
               <div className="rounded-[2rem] border border-zinc-200 bg-white px-5 py-8 sm:p-8 lg:p-12 space-y-4 text-center sm:text-left">
                 <h3 className="text-2xl sm:text-3xl font-black text-zinc-950">{str(s, "bottom_heading")}</h3>
                 <div className="text-[13px] sm:text-sm leading-relaxed font-medium text-zinc-600" dangerouslySetInnerHTML={{ __html: str(s, "bottom_body") }} />
+              </div>
+            )}
+
+            {productFaqs.length > 0 && (
+              <div id="product-faq" className="rounded-[2rem] border border-zinc-200 bg-white px-5 py-8 sm:p-8 lg:p-12 space-y-6">
+                <div className="space-y-1.5 text-left">
+                  <span className="text-[11px] font-black uppercase tracking-widest text-brand">Questions &amp; Answers</span>
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950">
+                    {product?.title ? `${product.title} — Frequently Asked Questions` : "Frequently Asked Questions"}
+                  </h2>
+                </div>
+                <div className="space-y-3">
+                  {productFaqs.map((f, idx) => (
+                    <FaqItem key={idx} question={f.question} answer={f.answer} />
+                  ))}
+                </div>
               </div>
             )}
           </div>

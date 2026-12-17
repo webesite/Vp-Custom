@@ -76,14 +76,16 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
     together.map(async (t) => {
       const full = await getProduct(t.handle).catch(() => null);
       if (!full) return null;
+      const qShort = typeof full.metafields["vape.short_description"] === "string" ? stripHtml(full.metafields["vape.short_description"]).trim() : "";
       const text = stripHtml(full.descriptionHtml).replace(/\s+/g, " ").trim();
       const cut = text.split(/\s*(?:Battery|Max(?:imum)? output|Coil resistance|Pod capacity|Charging|Vaping style)\s*:/i)[0].trim();
+      const introText = qShort || (cut.length > 40 ? cut : text);
       return {
         handle: full.handle,
         url: full.url,
         title: full.title,
         vendor: full.vendor,
-        intro: (cut.length > 40 ? cut : text).slice(0, 220),
+        intro: introText.slice(0, 220),
         images: full.gallery.slice(0, 5).map((g) => imageUrl(g.url, 800)),
         optionName: full.options.map((o) => o.name).join(" / ") || "Option",
         variants: full.variants.map((v) => ({ id: v.id, title: v.title, price: v.price, compareAtPrice: v.compareAtPrice, available: v.available })),
@@ -93,7 +95,7 @@ export default async function ProductMain({ section, ctx }: SectionProps) {
   // short intro: the description up to its spec lines ("… Battery: 1800mAh Max output: …")
   const descText = stripHtml(product.descriptionHtml).replace(/\s+/g, " ").trim();
   const introRaw = descText.split(/\s*(?:Battery|Max(?:imum)? output|Coil resistance|Pod capacity|Charging|Vaping style)\s*:/i)[0].trim();
-  const intro = (introRaw.length > 40 ? introRaw : stripHtml(shortDesc)).slice(0, 320);
+  const intro = (vapeShort || (introRaw.length > 40 ? introRaw : stripHtml(shortDesc))).slice(0, 320);
   const hasRating = Boolean(product.rating);
   const pp = siteSettings.productPage ?? {};
   // flavours picked for this product in the admin product editor (ids of admin → Flavours entries)

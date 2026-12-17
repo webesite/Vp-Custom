@@ -15,7 +15,15 @@ export type FaqEntry = { question: string; answer: string };
 export default async function Faq({ section, ctx }: SectionProps) {
   const s = section.settings;
   const mf = ctx?.product?.metafields["custom.product_faq"];
-  const productFaq: FaqEntry[] = Array.isArray(mf) ? (mf as MetaObject[]).map((m) => ({ question: String(m.fields.question ?? ""), answer: metafieldTag(m.fields.answer) })) : [];
+  const rawAdminFaqs = ctx?.product?.metafields["vape.faqs"];
+  const adminFaqs: FaqEntry[] = Array.isArray(rawAdminFaqs)
+    ? (rawAdminFaqs as { question?: unknown; answer?: unknown; position?: unknown }[])
+        .filter((f) => f && typeof f === "object" && String(f.question ?? "").trim() && String(f.answer ?? "").trim())
+        .sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0))
+        .map((f) => ({ question: String(f.question).trim(), answer: String(f.answer).trim() }))
+    : [];
+  const customFaq: FaqEntry[] = Array.isArray(mf) ? (mf as MetaObject[]).map((m) => ({ question: String(m.fields.question ?? ""), answer: metafieldTag(m.fields.answer) })) : [];
+  const productFaq: FaqEntry[] = customFaq.length ? customFaq : adminFaqs;
   const dbFaq = productFaq.length ? [] : await getContentItems("faq_item").catch(() => []);
   const items: FaqEntry[] = productFaq.length
     ? productFaq

@@ -8,7 +8,7 @@ import { starsOf } from "@/lib/rating";
 import { stripHtml, getBlogArticles, type StoreArticle, type StoreBlog, type StorePage } from "@/lib/data/content";
 import type { ProductPage } from "@/lib/data/product";
 import type { CollectionPage } from "@/lib/data/collection";
-import type { MetaObject } from "@/lib/data/metafields";
+import { metafieldTag, type MetaObject } from "@/lib/data/metafields";
 import { ABOUT_URL, findAuthor, getAboutAuthorName, getBusinessFacts } from "@/lib/data/about";
 
 /**
@@ -225,13 +225,50 @@ export async function productJsonLd(p: ProductPage): Promise<Json[]> {
       reviewBody: r.fields.quote == null ? null : String(r.fields.quote),
     }));
   }
-  const t = escapeHtml(p.title);
-  return [
+  const customSpecs = Array.isArray(p.metafields["vape.custom_specs"])
+    ? (p.metafields["vape.custom_specs"] as { name?: unknown; value?: unknown }[])
+        .filter((s) => s && typeof s === "object" && String(s.name ?? "").trim() && String(s.value ?? "").trim())
+        .map((s) => ({ "@type": "PropertyValue", name: String(s.name).trim(), value: String(s.value).trim() }))
+    : [];
+  if (customSpecs.length) {
+    product.additionalProperty = customSpecs;
+  }
+
+  const rawVapeFaqs = Array.isArray(p.metafields["vape.faqs"])
+    ? (p.metafields["vape.faqs"] as { question?: unknown; answer?: unknown; position?: unknown }[])
+        .filter((f) => f && typeof f === "object" && String(f.question ?? "").trim() && String(f.answer ?? "").trim())
+        .sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0))
+        .map((f) => ({ question: stripHtml(String(f.question)).trim(), answer: stripHtml(String(f.answer)).trim() }))
+    : [];
+  const rawCustomFaqs = Array.isArray(p.metafields["custom.product_faq"])
+    ? (p.metafields["custom.product_faq"] as MetaObject[])
+        .map((m) => ({
+          question: stripHtml(String(m?.fields?.question ?? "")).trim(),
+          answer: stripHtml(metafieldTag(m?.fields?.answer)).trim(),
+        }))
+        .filter((f) => f.question && f.answer)
+    : [];
+  const faqEntries = rawVapeFaqs.length ? rawVapeFaqs : rawCustomFaqs;
+
+  const out: Json[] = [
     product,
     // the theme has no collection context on /products/<handle>
     crumbs([["Home", c.domain], ["Products", `${c.domain}/collections/all`], [p.title, url]]),
     { "@context": "https://schema.org", "@type": "ItemPage", "@id": `${url}#webpage`, url, name: p.title, description },
   ];
+  if (faqEntries.length) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faqEntries.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+  return out;
 }
 
 /* ------------------------------- collection ------------------------------ */
