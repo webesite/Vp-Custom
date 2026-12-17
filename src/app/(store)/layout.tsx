@@ -6,7 +6,7 @@ import { imageUrl } from "@/lib/theme/settings";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { NavProgress } from "@/components/layout/NavProgress";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { getShop } from "@/lib/data/shop";
+import { getCheckoutSettings, getMoneyFormats, getShop } from "@/lib/data/shop";
 import { getSeoSettings, getSiteSettings, getTrackingConfig } from "@/lib/data/site-config";
 import { env } from "@/core/config/env";
 import { getT } from "@/lib/theme/i18n";
@@ -65,11 +65,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [s, t, siteSettings, tracking] = await Promise.all([
+  const [s, t, siteSettings, tracking, checkout, fmt] = await Promise.all([
     getThemeSettings(),
     getT(),
     getSiteSettings(),
     getTrackingConfig(),
+    getCheckoutSettings(),
+    getMoneyFormats(),
   ]);
   const announcements = (siteSettings.announcements ?? []).filter((x) => String(x).trim());
   const gaId = tracking.gaId || (!tracking.gtmId ? "G-CBW8LK6TEP" : "");
@@ -100,7 +102,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SiteHeader />
             {children}
             <SiteFooter />
-            <CartDrawer showColour={siteSettings.productPage?.showColour !== false} />
+            <CartDrawer showColour={siteSettings.productPage?.showColour !== false} shippingFee={checkout.shippingFee} freeShippingOver={checkout.freeShippingOver} moneyFormat={fmt.money} />
           </WishlistProvider>
         </CartProvider>
 
