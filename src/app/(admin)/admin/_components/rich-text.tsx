@@ -547,6 +547,14 @@ export function RichText({
               }
             }}
             onPaste={(e) => {
+              // A copied image (screenshot, "Copy image" in a browser): upload it and insert it.
+              const pastedImg = Array.from(e.clipboardData.files || []).find((x) => x.type.startsWith("image/"));
+              if (pastedImg) {
+                e.preventDefault();
+                saveSel();
+                onPickImage(pastedImg);
+                return;
+              }
               const html = e.clipboardData.getData("text/html");
               if (!html) return; // plain text: let the browser paste it
               e.preventDefault();
@@ -566,7 +574,7 @@ export function RichText({
       )}
 
       <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-3 py-1 text-[11px] text-slate-400">
-        <span>Paste from Word / Google Docs keeps headings, lists, bold, links and tables. Drop an image to upload it.</span>
+        <span>Paste from Word / Google Docs keeps headings, lists, bold, links and tables. To add an image: drag it in, paste it (Ctrl+V), or use the Image button.</span>
         <span>{counts.words} words · {counts.chars} characters</span>
       </div>
 
