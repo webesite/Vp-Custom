@@ -42,7 +42,7 @@ export function ProductCard({
   badge,
   lowStock = 5,
   addLabel = "Add to Cart",
-  chooseLabel = "Choose options",
+  chooseLabel = "Select Options",
   soldOutLabel = "Sold out",
   extra,
   eager = false,
@@ -131,6 +131,7 @@ export function ProductCard({
         {p.available && p.needsChoice ? (
           <Link href={p.url} className="vp-bsx__add vp-bsx__add--full">
             {chooseLabel}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
           </Link>
         ) : p.available && p.variantId ? (
           <CardBuy variantId={p.variantId} title={p.title} label={addLabel} max={p.quantity} />
@@ -148,8 +149,13 @@ export function ProductCard({
   );
 }
 
+/** True when the customer has to pick a colour / flavour / strength first. */
+export function cardNeedsChoice(x: import("@/lib/data/products").CardProduct): boolean {
+  return x.variantCount > 1 || [x.metafields["vape.flavors"], x.metafields["vape.nicotine_options"]].some((m) => Array.isArray(m) && m.length > 0);
+}
+
 /** Card data from the shared `CardProduct` list type. */
-export function fromCardProduct(x: import("@/lib/data/products").CardProduct, needsChoice = false): ProductCardData {
+export function fromCardProduct(x: import("@/lib/data/products").CardProduct, needsChoice = cardNeedsChoice(x)): ProductCardData {
   return {
     url: x.url,
     handle: x.handle,

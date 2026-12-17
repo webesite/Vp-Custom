@@ -455,7 +455,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
                     eager={i < 6}
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 340px"
                     addLabel={labels.addToCart}
-                    chooseLabel="Choose flavour"
+                    chooseLabel="Select Options"
                     soldOutLabel={labels.soldOut}
                     extra={
                       fams.length > 0 ? (

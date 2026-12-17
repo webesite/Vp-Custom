@@ -28,6 +28,8 @@ export type CardProduct = {
   metafields: Record<string, unknown>;
   /** snippets/product-card-rating.liquid result; null renders nothing. */
   rating: { avg: number; count: number } | null;
+  /** How many variants (colours, flavours…) the product has. */
+  variantCount: number;
 };
 
 export type VariantRow = { id: string; title: string; price: string; compare: string | null; qty: number; policy: string; track: boolean; sku: string; options: (string | null)[] };
@@ -119,6 +121,7 @@ export function toCard(p: ProductRow, metafields: Record<string, unknown>): Card
       : null,
     metafields,
     rating: cardRating(metafields),
+    variantCount: vs.length,
   };
 }
 

@@ -9,6 +9,7 @@ import { parseGid, sql } from "@/lib/db";
 import { getCollectionVmMetafields, getSiteSettings } from "@/lib/data/site-config";
 import { CollectionBrowser, type BrowserItem } from "./CollectionBrowser";
 import { parseKitSpecs, specFilterValues } from "@/lib/kit-specs";
+import { cardNeedsChoice } from "@/components/product/ProductCard";
 
 /** Keyword → colour family, so "Midnight Black" and "Carbon Fibre Grey" land in Black / Silver & Grey. */
 const FAMILY_WORDS: [string, string[]][] = [
@@ -91,7 +92,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     compare: p.compareAtPrice,
     available: p.available,
     variantId: p.variant?.available ? p.variant.id : null,
-    needsChoice: [p.metafields["vape.flavors"], p.metafields["vape.nicotine_options"]].some((m) => Array.isArray(m) && m.length > 0),
+    needsChoice: cardNeedsChoice(p),
     ...(() => {
       const opts = options.get(parseGid(p.id, "Product") ?? 0) ?? {};
       const rest = Object.fromEntries(Object.entries(opts).filter(([name]) => !isColour(name)));

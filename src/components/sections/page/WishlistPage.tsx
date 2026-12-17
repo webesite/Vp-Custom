@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 import { ProductCard } from "@/components/product/ProductCard";
 
-type Item = { handle: string; title: string; url: string; image: string | null; price: number; compareAtPrice: number; available: boolean; variantId: string | null };
+type Item = { handle: string; title: string; url: string; image: string | null; price: number; compareAtPrice: number; available: boolean; variantId: string | null; needsChoice?: boolean };
 type Labels = { eyebrow: string; heading: string; loading: string; emptyHeading: string; emptyMessage: string; continueShopping: string; addToCart: string };
 
 /** sections/wishlist.liquid: saved handles come from localStorage, so the grid is built on the client. */
@@ -62,7 +62,7 @@ export function WishlistPage({ labels }: { labels: Labels }) {
           {shown.map((p, i) => (
             <ProductCard
               key={p.handle}
-              p={{ url: p.url, handle: p.handle, title: p.title, image: p.image ? { url: p.image } : null, price: p.price, compare: p.compareAtPrice, available: p.available, variantId: p.variantId }}
+              p={{ url: p.url, handle: p.handle, title: p.title, image: p.image ? { url: p.image } : null, price: p.price, compare: p.compareAtPrice, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice }}
               money={fmt}
               index={i}
               addLabel={labels.addToCart}
