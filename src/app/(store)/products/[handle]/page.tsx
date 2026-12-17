@@ -27,16 +27,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Ensure product specs section exists while respecting Admin-configured section order and additions. */
+/** Ensure Specifications renders enabled and directly before Description across product templates. */
 function productLayout(t: TemplateJson | null): TemplateJson | null {
   if (!t) return t;
   const sections = { ...t.sections };
   const order = [...t.order];
-  const hasSpecs = order.some((k) => sections[k]?.type === "juul1-product-specs");
-  if (!hasSpecs) {
-    sections.tech_specs = { type: "juul1-product-specs", settings: {} };
-    const mainIdx = order.findIndex((k) => sections[k]?.type === "juul1-product-main");
-    order.splice(mainIdx >= 0 ? mainIdx + 1 : 0, 0, "tech_specs");
+  const existingKey =
+    order.find((k) => sections[k]?.type === "juul1-product-specs") ??
+    Object.keys(sections).find((k) => sections[k]?.type === "juul1-product-specs");
+  const specsId = existingKey ?? "tech_specs";
+  sections[specsId] = existingKey
+    ? { ...sections[existingKey], disabled: false }
+    : { type: "juul1-product-specs", settings: {}, disabled: false };
+
+  const descId = order.find((k) => sections[k]?.type === "juul1-product-description");
+  const specsIdx = order.indexOf(specsId);
+  const descIdx = descId ? order.indexOf(descId) : -1;
+
+  if (specsIdx === -1 || (descIdx >= 0 && specsIdx > descIdx)) {
+    if (specsIdx >= 0) order.splice(specsIdx, 1);
+    const nextDescIdx = descId ? order.indexOf(descId) : -1;
+    if (nextDescIdx >= 0) {
+      order.splice(nextDescIdx, 0, specsId);
+    } else {
+      const featuresIdx = order.findIndex((k) => sections[k]?.type === "juul1-product-features");
+      const mainIdx = order.findIndex((k) => sections[k]?.type === "juul1-product-main");
+      const anchor = featuresIdx >= 0 ? featuresIdx : mainIdx;
+      order.splice(anchor >= 0 ? anchor + 1 : 0, 0, specsId);
+    }
   }
   return { ...t, sections, order };
 }
