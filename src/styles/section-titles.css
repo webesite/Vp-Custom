@@ -209,3 +209,41 @@
 .vp-cb-chipmore:hover { background: #10b981; color: #fff; }
 .vp-cb-chipmore:hover b { background: rgba(255,255,255,.25); color: #fff; }
 .vp-cb-chipmore:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+/* hover zoom: the photo magnifies 2x around the cursor (mouse only) */
+@media (hover: hover) and (pointer: fine) {
+  .vp-bsx-card__media { cursor: zoom-in; }
+  .vp-bsx-card .vp-bsx-card__img img { transform-origin: var(--zx, 50%) var(--zy, 50%); transition: transform .25s ease; }
+  .vp-bsx-card .vp-bsx-card__media:hover .vp-bsx-card__img img,
+  .vp-bsx-card:hover .vp-bsx-card__media:hover .vp-bsx-card__img img { transform: scale(1.6); transition: transform .12s ease-out; }
+  .vp-pd__main img { transform-origin: var(--zx, 50%) var(--zy, 50%); transition: transform .25s ease; }
+  .vp-pd__main:hover img { transform: scale(1.8); transition: transform .12s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .vp-bsx-card__img img, .vp-pd__main img { transition: none !important; } }
+@media (hover: hover) and (pointer: fine) {
+  .vp-bsx-card__media, .vp-bsx-card__media a, .vp-bsx-card__media img, .vp-pd__main, .vp-pd__main img { cursor: zoom-in !important; }
+  .vp-bsx-card__wish, .vp-card-arrow { cursor: pointer !important; }
+}
+
+/* product card photo arrows (collection page) */
+.vp-card-arrow {
+  position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 30px; height: 30px; margin-top: -15px; padding: 0;
+  border: 1px solid #e4e7e6; border-radius: 999px; background: rgba(255,255,255,.95); color: #18181b; cursor: pointer;
+  box-shadow: 0 4px 12px -6px rgba(0,0,0,.35); transition: background .15s, color .15s, opacity .15s, transform .15s;
+}
+.vp-card-arrow svg { width: 15px; height: 15px; }
+.vp-card-arrow--prev { left: 8px; }
+.vp-card-arrow--next { right: 8px; }
+.vp-card-arrow:hover { background: #10b981; border-color: #10b981; color: #fff; }
+.vp-card-arrow:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+.vp-card-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.vp-card-dots i { width: 6px; height: 6px; border-radius: 999px; background: #d4d4d8; transition: width .2s, background .2s; }
+.vp-card-dots i.is-on { width: 16px; background: #10b981; }
+@media (max-width: 639px) { .vp-card-arrow { width: 26px; height: 26px; margin-top: -13px; } .vp-card-arrow--prev { left: 4px; } .vp-card-arrow--next { right: 4px; } }
+/* photo arrows show only when the mouse is over the card (always on touch screens) */
+@media (hover: hover) and (pointer: fine) {
+  .vp-card-arrow { opacity: 0; pointer-events: none; }
+  .vp-bsx-card:hover .vp-card-arrow, .vp-card-arrow:focus-visible { opacity: 1; pointer-events: auto; }
+}
+/* smaller badge (-9% OFF, Sold out…) on collection cards */
+.vp-cb__grid .vp-bsx-card__badge { top: 10px; left: 10px; gap: 4px; padding: 4px 9px; font-size: 10.5px; letter-spacing: .02em; }
+.vp-cb__grid .vp-bsx-card__badge svg { width: 11px; height: 11px; }

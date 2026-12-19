@@ -6,6 +6,7 @@ import { WishlistButton } from "@/components/wishlist/WishlistContext";
 import { CardText } from "@/components/ui/StoreUi";
 import { CardBuy, CardChoiceBuy } from "./CardBuy";
 import { CardPerks } from "./CardPerks";
+import { CardPhotos } from "./CardPhotos";
 import type { CardChoice, CardProduct } from "@/lib/data/products";
 
 /** Everything a product card needs, whatever list it comes from. */
@@ -15,6 +16,8 @@ export type ProductCardData = {
   title: string;
   vendor?: string;
   image: { url: string; width?: number; height?: number } | null;
+  /** All photo URLs; with 2 or more the card shows ‹ › arrows to flip through them. */
+  images?: string[];
   price: number;
   compare: number;
   available: boolean;
@@ -100,6 +103,9 @@ export function ProductCard({
         <WishlistButton handle={p.handle} className="vp-bsx-card__wish">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
         </WishlistButton>
+        {p.images && p.images.length > 1 ? (
+          <CardPhotos href={p.url} images={p.images} title={p.title} eager={eager} sizes={sizes} />
+        ) : (
         <Link href={p.url} className="vp-bsx-card__img" tabIndex={-1} aria-hidden="true">
           <span className="vp-bsx-card__halo" />
           {p.image ? (
@@ -108,6 +114,7 @@ export function ProductCard({
             <PlaceholderSvg name="product-1" className="w-full h-full" />
           )}
         </Link>
+        )}
       </div>
 
       <div className="vp-bsx-card__body">
@@ -197,6 +204,7 @@ export function fromCardProduct(x: CardProduct, needsChoice = cardNeedsChoice(x)
     title: x.title,
     vendor: x.vendor,
     image: x.image,
+    images: (x.images ?? []).map((i) => i.url),
     price: x.price,
     compare: x.compareAtPrice,
     available: !!x.variant?.available,

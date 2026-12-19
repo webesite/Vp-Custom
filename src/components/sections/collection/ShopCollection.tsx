@@ -123,6 +123,7 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
     title: p.title,
     vendor: p.vendor,
     image: p.image ? { url: p.image.url, width: p.image.width, height: p.image.height } : null,
+    images: (p.images ?? []).map((x) => x.url),
     price: p.price,
     compare: p.compareAtPrice,
     available: p.available,

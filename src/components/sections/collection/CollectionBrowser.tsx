@@ -13,6 +13,7 @@ export type BrowserItem = {
   title: string;
   vendor: string;
   image: { url: string; width: number; height: number } | null;
+  images?: string[];
   price: number;
   compare: number;
   available: boolean;
@@ -139,6 +140,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
   const [chipCount, setChipCount] = useState<Record<string, number>>({});
   // the URL is only written after it has been read, so a shared link is never wiped first
   const [hydrated, setHydrated] = useState(false);
+
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const bounds = useMemo(() => {
@@ -512,7 +514,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
                 return (
                   <ProductCard
                     key={p.id}
-                    p={{ url: p.url, handle: p.handle, title: p.title, vendor: p.vendor, image: p.image, price: p.price, compare: p.compare, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice, rating: p.rating, choice: p.choice, strengths: p.strengths }}
+                    p={{ url: p.url, handle: p.handle, title: p.title, vendor: p.vendor, image: p.image, images: p.images, price: p.price, compare: p.compare, available: p.available, variantId: p.variantId, needsChoice: p.needsChoice, rating: p.rating, choice: p.choice, strengths: p.strengths }}
                     money={money}
                     index={i}
                     eager={i < 6}

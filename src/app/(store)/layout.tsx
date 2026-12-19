@@ -13,6 +13,7 @@ import { getT } from "@/lib/theme/i18n";
 import { CartProvider } from "@/components/cart/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { WishlistProvider } from "@/components/wishlist/WishlistContext";
+import { PhotoZoom } from "@/components/ui/PhotoZoom";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
 import { StoreUiProvider } from "@/components/ui/StoreUi";
 import { layoutCssVars, resolveStoreUi } from "@/lib/store-ui";
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             )}
             <NavProgress />
+            <PhotoZoom />
             <SiteHeader />
             {children}
             <SiteFooter />
