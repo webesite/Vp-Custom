@@ -341,3 +341,20 @@ span.text-\[11px\] { font-size: 13px !important; }
 #contact-section .text-zinc-900 { color: #fff !important; }
 #contact-section input { color: #fff !important; background: #161618 !important; border-color: #2a2a2e !important; }
 #contact-section input::placeholder { color: #8b8b93 !important; opacity: 1; }
+
+/* ===== Dark mega menu (matches the black header) ===== */
+.vp-hd__mega-inner { background: #111113 !important; border: 1px solid #26262a !important; box-shadow: 0 24px 50px -24px rgba(0,0,0,.8) !important; color: #e4e4e7; }
+.vp-hd__mega-inner a:not(.vp-mg__card-btn):not([class*="btn"]) { color: #e4e4e7; }
+.vp-mg__col + .vp-mg__col { border-left-color: #26262a !important; }
+.vp-mg__cap { color: #8b8b93 !important; }
+.vp-mg__cat, .vp-mg__brand, .vp-mg__more { background: #1a1a1d !important; border-color: #2c2c30 !important; color: #f4f4f5 !important; }
+.vp-mg__cat:hover, .vp-mg__cat.is-active, .vp-mg__brand:hover, .vp-mg__brand.is-active, .vp-mg__more:hover { background: #1f2a25 !important; border-color: #34d399 !important; }
+.vp-mg__name { color: #fff !important; }
+.vp-mg__sub { color: #a1a1aa !important; }
+.vp-mg__more, .vp-mg__more * { color: #34d399 !important; }
+.vp-mg__more { border-style: dashed !important; }
+/* keep product photos and brand logos on light tiles so they stay visible */
+.vp-mg__thumb { background: #f3f5f4 !important; }
+.vp-mg__cat:hover .vp-mg__thumb { background: #e3f5ec !important; }
+.vp-mg__thumb svg { color: #047857; }
+.vp-mg__logo { background: #fff !important; border-color: #fff !important; }
