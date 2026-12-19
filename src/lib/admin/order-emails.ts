@@ -45,9 +45,18 @@ export interface OrderEmailPayload {
 
 /**
  * Resolves the live site origin (protocol + host) for email links.
- * Priority: active request host header -> configured URL (if set) -> env URL -> Vercel URL -> fallback.
+ * Priority: Website address saved in Admin → Emails -> active request host -> env URL -> Vercel URL -> fallback.
+ * The saved address comes first so emails sent from a second domain (e.g. a locked staging site) still link to the live shop.
  */
 export async function resolveSiteOrigin(configuredUrl?: string): Promise<string> {
+  const saved =
+    configuredUrl !== undefined
+      ? configuredUrl
+      : (
+          await sql<{ url: string }>("SELECT COALESCE(value->>'publicUrl', '') AS url FROM settings WHERE key = 'email_settings'").catch(() => [])
+        )[0]?.url;
+  const cfg = String(saved ?? "").trim().replace(/\/$/, "");
+  if (cfg && /^https?:\/\//i.test(cfg)) return cfg;
   try {
     const h = await headers();
     const host = (h.get("x-forwarded-host") || h.get("host") || "").split(",")[0].trim();
@@ -59,8 +68,6 @@ export async function resolveSiteOrigin(configuredUrl?: string): Promise<string>
   } catch {
     // Outside request context (e.g. background job)
   }
-  const cfg = configuredUrl?.trim().replace(/\/$/, "");
-  if (cfg && /^https?:\/\//i.test(cfg)) return cfg;
   const envUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
   if (envUrl && /^https?:\/\//i.test(envUrl)) return envUrl;
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()) {
@@ -308,7 +315,9 @@ export async function sendOrderEmails(
     if (meta.enabled === false) return;
 
     const storeName = meta.fromName?.trim() || "Vape Pods";
-    const publicUrl = data.siteOrigin?.trim() || (await resolveSiteOrigin(meta.publicUrl));
+    // saved Website address first; else the domain the order was placed on (captured at checkout)
+    const savedUrl = String(meta.publicUrl || "").trim();
+    const publicUrl = /^https?:\/\//i.test(savedUrl) ? savedUrl.replace(/\/$/, "") : data.siteOrigin?.trim() || (await resolveSiteOrigin(""));
     const logoUrl = await resolveEmailLogoUrl(publicUrl);
     const storeWhatsapp = site?.productPage?.whatsappNumber || site?.phone || "";
     const savedTpls = tplRows[0]?.value ?? {};

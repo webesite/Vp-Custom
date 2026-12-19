@@ -67,7 +67,10 @@ async function productSpecMetafields(ids: number[]) {
         AND namespace = 'vape'
         AND key IN ('custom_specs', 'battery_capacity', 'e_liquid_capacity', 'coil_type')`,
     [ids],
-  );
+  ).catch((e) => {
+    console.error("[collection] spec filters skipped:", e instanceof Error ? e.message : e);
+    return [] as { owner_id: string; key: string; value: string }[];
+  });
   for (const r of rows) {
     const id = Number(r.owner_id);
     const entry = out.get(id) ?? { custom: [], std: {} };

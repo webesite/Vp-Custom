@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Ensure Specifications renders enabled and directly before Description across product templates. */
+/** Ensure Specifications exists and sits directly before Description (it can still be switched off in the theme editor). */
 function productLayout(t: TemplateJson | null): TemplateJson | null {
   if (!t) return t;
   const sections = { ...t.sections };
@@ -36,9 +36,8 @@ function productLayout(t: TemplateJson | null): TemplateJson | null {
     order.find((k) => sections[k]?.type === "juul1-product-specs") ??
     Object.keys(sections).find((k) => sections[k]?.type === "juul1-product-specs");
   const specsId = existingKey ?? "tech_specs";
-  sections[specsId] = existingKey
-    ? { ...sections[existingKey], disabled: false }
-    : { type: "juul1-product-specs", settings: {}, disabled: false };
+  // added when missing; an existing one keeps its on/off switch from the theme editor
+  if (!existingKey) sections[specsId] = { type: "juul1-product-specs", settings: {} };
 
   const descId = order.find((k) => sections[k]?.type === "juul1-product-description");
   const specsIdx = order.indexOf(specsId);
