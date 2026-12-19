@@ -146,3 +146,66 @@
 @media (min-width: 768px) { .vp-bsx__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
 @media (min-width: 1100px) { .vp-bsx__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
 .vp-fdx .vp-lm + .vp-fdx__foot, .vp-bsx__grid ~ .vp-fdx__foot { margin-top: 14px; }
+
+/* ---- collection page product cards: soft pastel card + matching border, photo on a white panel, centred name ---- */
+.vp-cb__grid .vp-bsx-card { --pc-bg: #f3f9fd; --pc-line: #dcecf8; background: var(--pc-bg); border: 1.5px solid var(--pc-line); border-radius: 22px; padding: 14px; }
+.vp-cb__grid .vp-bsx-card--t1 { --pc-bg: #fdf4f7; --pc-line: #f6dce5; }
+.vp-cb__grid .vp-bsx-card--t2 { --pc-bg: #fdfcef; --pc-line: #f1edc9; }
+.vp-cb__grid .vp-bsx-card--t3 { --pc-bg: #f1fbf5; --pc-line: #d4efe0; }
+.vp-cb__grid .vp-bsx-card:hover { box-shadow: 0 22px 44px -30px rgba(0, 0, 0, .28); border-color: color-mix(in srgb, var(--pc-line) 70%, #9ca3af); }
+.vp-cb__grid .vp-bsx-card__media { background: #fff !important; border-radius: 14px; aspect-ratio: 1 / 1.05; }
+.vp-cb__grid .vp-bsx-card__halo { display: none; }
+.vp-cb__grid .vp-bsx-card__img img { width: 84%; height: 84%; mix-blend-mode: normal; }
+.vp-cb__grid .vp-bsx-card__body { align-items: center; text-align: center; padding: 16px 4px 2px; }
+.vp-cb__grid .vp-bsx-card__title { font-weight: 600; font-size: 17px; line-height: 1.35; color: #18181b; }
+.vp-cb__grid .vp-bsx-card__price, .vp-cb__grid .vp-bsx-card__status { justify-content: center; }
+.vp-cb__grid .vp-bsx-card__body > * { width: 100%; }
+.vp-cb__grid .vp-bsx-card__body > .vp-bsx-card__status.is-out { width: auto; align-self: center; }
+@media (max-width: 639px) {
+  .vp-cb__grid .vp-bsx-card { padding: 8px; border-radius: 18px; }
+  .vp-cb__grid .vp-bsx-card__title { font-size: 14px; }
+}
+/* list view keeps text left-aligned next to the photo */
+.vp-cb__grid.is-list .vp-bsx-card__body { align-items: stretch; text-align: left; }
+.vp-cb__grid.is-list .vp-bsx-card__price, .vp-cb__grid.is-list .vp-bsx-card__status { justify-content: flex-start; }
+/* bigger product photo on collection cards */
+.vp-cb__grid .vp-bsx-card__media { aspect-ratio: 1 / 1.1; }
+.vp-cb__grid .vp-bsx-card__img img { width: 100%; height: 100%; transform: scale(1.14); }
+.vp-cb__grid .vp-bsx-card:hover .vp-bsx-card__img img { transform: scale(1.2); }
+.vp-cb__grid.is-list .vp-bsx-card__img img { transform: scale(1.08); }
+/* collection cards: no "Cash on delivery" strip, so the cards are shorter */
+.vp-cb__grid .vp-bsx-perks, .vp-cb__grid .vp-bsx-card__ship { display: none !important; }
+
+/* collection sidebar: flavour / colour chips with "Show (N) more" */
+.vp-cb-chipset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vp-cb-vchip {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid #e2e6e4; background: #fff; cursor: pointer;
+  font: inherit; font-size: 13.5px; font-weight: 600; color: #27272a; line-height: 1.2; transition: border-color .15s, background .15s, color .15s;
+}
+.vp-cb-vchip:hover { border-color: #10b981; color: #047857; }
+.vp-cb-vchip.is-on { background: #ecfdf5; border-color: #10b981; color: #047857; box-shadow: inset 0 0 0 1px #10b981; }
+.vp-cb-vchip.is-empty { opacity: .45; }
+.vp-cb-vchip:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.vp-cb-chipmore { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #3f3f46; }
+.vp-cb-chipmore b { color: #a1a1aa; font-weight: 600; }
+.vp-cb-chipmore svg { width: 15px; height: 15px; transition: transform .2s; }
+.vp-cb-chipmore[aria-expanded="true"] svg { transform: rotate(180deg); }
+.vp-cb-chipmore:hover { color: #047857; }
+/* chips in a tidy 2-column table; a long name takes the whole row */
+.vp-cb-chipset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vp-cb-vchip { width: 100%; text-align: center; padding: 8px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vp-cb-vchip.is-wide { grid-column: 1 / -1; }
+.vp-cb-chipset { grid-auto-flow: row dense; }
+/* chips stand out from the white panel */
+.vp-cb-vchip { background: #f5f8f6; border: 1px solid #d3ddd8; color: #1f2937; box-shadow: 0 1px 0 rgba(15, 23, 42, .04); }
+.vp-cb-vchip:hover { background: #fff; border-color: #10b981; }
+/* chip "Show more": full-width green outlined button with a count pill */
+.vp-cb-chipmore {
+  display: flex; width: 100%; justify-content: center; gap: 8px; margin-top: 12px; padding: 10px 14px; min-height: 42px;
+  border: 1.5px solid #10b981; border-radius: 10px; background: #fff; color: #047857; font-size: 14px; font-weight: 700;
+  transition: background .15s, color .15s;
+}
+.vp-cb-chipmore b { padding: 1px 8px; border-radius: 999px; background: #d1fae5; color: #047857; font-size: 12px; font-weight: 800; }
+.vp-cb-chipmore:hover { background: #10b981; color: #fff; }
+.vp-cb-chipmore:hover b { background: rgba(255,255,255,.25); color: #fff; }
+.vp-cb-chipmore:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }

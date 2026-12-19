@@ -53,6 +53,7 @@ export type BrowserLabels = {
 const OPTION_PRIORITY = [/flavou?r|taste/i, /strength|nicotine|mg/i, /quantity|pack|size|puff|capacity|ml/i];
 /** Kit spec filters (vaping style, battery, power…) come first, then variant options. */
 const optionRank = (name: string) => {
+  if (/^(flavou?rs?|tastes?|colou?rs?)$/i.test(name)) return -100;
   const spec = (SPEC_FILTERS as readonly string[]).indexOf(name);
   if (spec >= 0) return spec - SPEC_FILTERS.length;
   const i = OPTION_PRIORITY.findIndex((r) => r.test(name));
@@ -97,6 +98,9 @@ const EMPTY: Filters = { q: "", brands: [], colours: [], opts: {}, stock: false,
 const optKey = (name: string) => `opt.${name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-")}`;
 const OPT_SEP = "|";
 const SHOW_VALUES = 8;
+/** Variant choices shoppers pick by (flavour, colour): shown as chips above the other filters. */
+const CHIP_OPTION = /^(flavou?rs?|tastes?|colou?rs?)$/i;
+const SHOW_CHIPS = 6;
 const byValue = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
 function matches(p: BrowserItem, f: Filters, skip?: string) {
@@ -132,6 +136,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
   const [drawer, setDrawer] = useState(false);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [expanded, setExpanded] = useState<string[]>([]);
+  const [chipCount, setChipCount] = useState<Record<string, number>>({});
   // the URL is only written after it has been read, so a shared link is never wiped first
   const [hydrated, setHydrated] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -310,7 +315,47 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
         )}
       </div>
 
-      {optionFacets.map(({ name, values }) => {
+      {optionFacets.filter(({ name }) => CHIP_OPTION.test(name)).map(({ name, values }) => {
+        const limit = chipCount[name] ?? SHOW_CHIPS;
+        const sel = f.opts[name] ?? [];
+        const list = values.filter((x, i) => i < limit || sel.includes(x.v));
+        // fill the 2-column table: a long name takes a whole row, so add one more short name if a half row is left
+        const cells = (xs: { v: string }[]) => xs.reduce((n, x) => n + (x.v.length > 15 ? 2 : 1), 0);
+        for (const x of values) {
+          if (cells(list) % 2 === 0) break;
+          if (!list.includes(x) && x.v.length <= 15) list.push(x);
+        }
+        const hidden = values.length - list.length;
+        const open = hidden <= 0;
+        return (
+          <details key={name} className="vp-cb-group vp-cb-group--chips" open>
+            <summary className="vp-cb-group__title">{/^tastes?$/i.test(name) ? "Flavour" : name}</summary>
+            <div className="vp-cb-chipset">
+              {list.map(({ v, count }) => {
+                const on = sel.includes(v);
+                return (
+                  <button key={v} type="button" className={`vp-cb-vchip${v.length > 15 ? " is-wide" : ""}${on ? " is-on" : ""}${count === 0 && !on ? " is-empty" : ""}`} aria-pressed={on} onClick={() => toggleOpt(name, v)} title={`${v} (${count})`}>
+                    {v}
+                  </button>
+                );
+              })}
+            </div>
+            {values.length > SHOW_CHIPS && (
+              <button
+                type="button"
+                className="vp-cb-chipmore"
+                aria-expanded={open}
+                onClick={() => setChipCount((x) => ({ ...x, [name]: open ? SHOW_CHIPS : limit + 12 }))}
+              >
+                {open ? "Show less" : <>Show more <b>+{hidden}</b></>}
+                <Icon d="m6 9 6 6 6-6" />
+              </button>
+            )}
+          </details>
+        );
+      })}
+
+      {optionFacets.filter(({ name }) => !CHIP_OPTION.test(name)).map(({ name, values }) => {
         const open = expanded.includes(name);
         const sel = f.opts[name] ?? [];
         // keep picked values visible even when the list is folded

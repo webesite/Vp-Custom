@@ -138,7 +138,11 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
       const sp = parseKitSpecsFromMetafields(sm?.custom, sm?.std, p.descriptionHtml);
       return {
         colours: familiesOf(Object.entries(opts).filter(([name]) => isColour(name)).flatMap(([, v]) => v)),
-        options: { ...specFilterValues(sp), ...rest },
+        // the real colour names (Black, Ocean Blue…) also become a chip filter at the top of the sidebar
+        options: (() => {
+          const colourNames = [...new Set(Object.entries(opts).filter(([name]) => isColour(name)).flatMap(([, v]) => v))];
+          return { ...specFilterValues(sp), ...rest, ...(colourNames.length ? { Colour: colourNames } : {}) };
+        })(),
         battery: sp.battery,
         watts: sp.watts,
       };
