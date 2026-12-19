@@ -418,22 +418,6 @@ export function ProductBuyBox(p: BuyBoxProps) {
       setTimeout(() => setCopied(false), 1800);
     } catch {}
   };
-  // delivery / payment perks: under the photo on desktop, under the buttons on phones
-  const badgeList = (where: string) =>
-    p.badges.length > 0 && (
-      <ul className={`vp-pd__badges ${where}`}>
-        {p.badges.map((b, i) => (
-          <li key={i}>
-            <span className="vp-pd__badge-icon"><Svg d={iconFor(b.icon || b.title)} /></span>
-            <span>
-              <b>{b.title}</b>
-              {b.sub && <small>{b.sub}</small>}
-            </span>
-          </li>
-        ))}
-      </ul>
-    );
-
   return (
     <div className="vp-pd__grid">
       {/* ---------- gallery ---------- */}
@@ -772,7 +756,6 @@ export function ProductBuyBox(p: BuyBoxProps) {
           )}
         </div>
 
-        {badgeList("is-main")}
       </div>
 
       {/* ---------- mobile sticky bar ---------- */}
