@@ -247,3 +247,37 @@
 /* smaller badge (-9% OFF, Sold out…) on collection cards */
 .vp-cb__grid .vp-bsx-card__badge { top: 10px; left: 10px; gap: 4px; padding: 4px 9px; font-size: 10.5px; letter-spacing: .02em; }
 .vp-cb__grid .vp-bsx-card__badge svg { width: 11px; height: 11px; }
+
+/* ===== Type scale, matched to the reference site (menu 16px, section titles 40px, footer 14px, nothing tiny) ===== */
+/* menu */
+@media (min-width: 1280px) { .vp-hd__link { font-size: 16px; font-weight: 600; letter-spacing: .02em; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .vp-hd__link { font-size: 15px; font-weight: 600; } }
+
+/* section titles: one size everywhere */
+.vp-shop-head__title, .vp-bk__title, .vp-wi__title, .vp-bsx__title, .vp-brands__title, .vp-fdx__title, .vp-cat-head__title, .vp-bg__title, .vp-doc-title {
+  font-size: clamp(26px, 2.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.15 !important;
+}
+.vp-bk__sub, .vp-shop-head__sub, .vp-bsx__sub, .vp-brands__sub { font-size: clamp(15px, 1.25vw, 18px) !important; }
+
+/* content text */
+.vp-wi p:not(.vp-wi__badge) { font-size: 16px; line-height: 1.65; }
+.vp-wi li { font-size: 15px; }
+.vp-bg__excerpt { font-size: 15px; }
+
+/* small labels: at least 12-13px */
+.vp-bh__eyebrow, .vp-shop-head__eyebrow, .vp-wi__badge { font-size: 12.5px !important; }
+.vp-brand__meta { font-size: 12.5px !important; }
+.vp-brand__tag { font-size: 13px !important; }
+.vp-tabs__tab { font-size: 14px !important; }
+.vp-bsx-card__vendor { font-size: 13px; }
+.vp-bsx-card__spec, .vp-bsx-card__status, .vp-bsx-perks { font-size: 14px; }
+.vp-bsx-card .vp-cs small { font-size: 11.5px; }
+.vp-fdx__note { font-size: 13.5px; }
+.j1-wishlist-toast__link { font-size: 13px !important; }
+
+/* footer: 14px text, 15px links */
+#contact-section { font-size: 14px !important; }
+#contact-section p, #contact-section li, #contact-section span { font-size: 14px !important; }
+#contact-section a { font-size: 15px !important; }
+#contact-section h2, #contact-section h3, #contact-section h4 { font-size: 16px !important; }
+#contact-section .footer-warning { font-size: 13px !important; }
