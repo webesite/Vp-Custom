@@ -315,3 +315,23 @@
 @media (min-width: 1500px) {
   .vp-doc-layout { grid-template-columns: 19rem minmax(0, 1fr); }
 }
+
+/* Trust strip placed right after the page content: a white card inside the same green band, not a separate grey stripe */
+html body .shopify-section:has(> .vp-doc-sec):has(+ .shopify-section > .vp-trust) > section.vp-doc-sec { padding-bottom: 20px; }
+html body .shopify-section:has(> .vp-doc-sec) + .shopify-section > section.vp-trust {
+  background: #e6efea;
+  border: 0;
+  padding: 0 clamp(0.75rem, 3vw, 2.75rem) var(--vp-sec-pad, 56px);
+}
+html body .shopify-section:has(> .vp-doc-sec) + .shopify-section > .vp-trust > .vp-trust__in {
+  max-width: var(--site-max, 100rem);
+  padding: 26px clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(6, 78, 59, 0.04), 0 18px 40px -24px rgba(6, 78, 59, 0.18);
+}
+@media (max-width: 767px) {
+  html body .shopify-section:has(> .vp-doc-sec):has(+ .shopify-section > .vp-trust) > section.vp-doc-sec { padding-bottom: 14px; }
+  html body .shopify-section:has(> .vp-doc-sec) + .shopify-section > section.vp-trust { padding-bottom: var(--vp-sec-pad-m, 40px); }
+  html body .shopify-section:has(> .vp-doc-sec) + .shopify-section > .vp-trust > .vp-trust__in { padding: 20px 16px; }
+}

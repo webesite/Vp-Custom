@@ -16,8 +16,8 @@ export default async function TrustBar({ section }: SectionProps) {
   const i3 = t(2);
   const i4 = t(3);
   return (
-    <section className="border-b transition-colors duration-500 overflow-hidden bg-zinc-50 border-zinc-200/60">
-      <div className="max-w-7xl mx-auto px-6 py-8">
+    <section className="vp-trust border-b transition-colors duration-500 overflow-hidden bg-zinc-50 border-zinc-200/60">
+      <div className="vp-trust__in max-w-7xl mx-auto px-6 py-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 lg:divide-x divide-zinc-200/50">
     
           <div className="group flex items-center gap-4 text-left justify-start lg:px-6 pt-0 cursor-pointer">
