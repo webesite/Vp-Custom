@@ -281,3 +281,30 @@
 #contact-section a { font-size: 15px !important; }
 #contact-section h2, #contact-section h3, #contact-section h4 { font-size: 16px !important; }
 #contact-section .footer-warning { font-size: 13px !important; }
+
+/* ===== Readability pass 2: footer one step bigger, no content text under 14px ===== */
+#contact-section p, #contact-section li, #contact-section span { font-size: 15px !important; }
+#contact-section a { font-size: 16px !important; }
+#contact-section h2, #contact-section h3, #contact-section h4 { font-size: 18px !important; }
+#contact-section .footer-warning, #contact-section .footer-warning * { font-size: 14px !important; }
+
+/* content */
+.vp-brand__tag, .vp-brand__meta, .vp-bsx-card__vendor, .vp-bsx-card__save, .vp-bsx-card__status,
+.vp-cat__btn, .vp-fdx__note, .vp-wi__badge, .vp-tabs__tab + span, .vp-tabs b { font-size: 14px !important; }
+.vp-bh__eyebrow, .vp-shop-head__eyebrow, .vp-bsx__eyebrow, .vp-brands__eyebrow, .vp-bg__eyebrow, .vp-doc-eyebrow { font-size: 13.5px !important; }
+.vp-bsx-card__badge { font-size: 13px; }
+.vp-cb__grid .vp-bsx-card__badge { font-size: 11.5px; }
+.vp-lm__n { font-size: 13px !important; }
+main table th, .vp-seo table th, table th { font-size: 13.5px !important; }
+.vp-bg__meta, .vp-bg__meta *, .vp-bg__foot, .vp-bg__foot span { font-size: 14px !important; }
+p.text-\[10px\] { font-size: 14px !important; font-weight: 400 !important; }
+span.text-\[11px\] { font-size: 13px !important; }
+
+/* long-form text (SEO guide, collection guide, blog articles, pages): bigger paragraphs */
+.vp-prose p, .vp-prose li, .vp-prose td, .vp-prose blockquote, .vp-prose blockquote p,
+.prose p, .prose li { font-size: 18px !important; line-height: 1.75 !important; }
+@media (max-width: 767px) {
+  .vp-prose p, .vp-prose li, .vp-prose td, .vp-prose blockquote, .vp-prose blockquote p,
+  .prose p, .prose li { font-size: 16.5px !important; line-height: 1.7 !important; }
+}
+.vp-prose td { font-size: 16px !important; line-height: 1.55 !important; }
