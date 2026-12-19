@@ -1,11 +1,10 @@
-import Link from "next/link";
 import type { SectionProps } from "../index";
 import { num, str } from "@/lib/theme/settings";
 import { getMoneyFormats } from "@/lib/data/shop";
 import { getSiteSettings } from "@/lib/data/site-config";
 import { formatMoney } from "@/lib/money-format";
 import { findHomeSection, resolveHomeSectionProducts } from "./home-sync";
-import { ScrollSlider } from "@/components/ui/ScrollSlider";
+import { LoadMore } from "@/components/ui/LoadMore";
 import { resolveProducts } from "./BestSellers";
 import { Countdown } from "./Countdown";
 import { ProductCard, fromCardProduct } from "@/components/product/ProductCard";
@@ -15,7 +14,7 @@ const SHOP_UTC_OFFSET = "+04:00"; // Asia/Dubai — Liquid `date` parses in the 
 /** sections/flash-deals.liquid */
 export default async function FlashDeals({ section }: SectionProps) {
   const s = section.settings;
-  const [{ products: fallbackProducts, collectionUrl, collectionTitle }, fmt, homeSec, site] = await Promise.all([
+  const [{ products: fallbackProducts }, fmt, homeSec, site] = await Promise.all([
     resolveProducts(s),
     getMoneyFormats(),
     findHomeSection(["featured", "flashDeals"]),
@@ -42,13 +41,10 @@ export default async function FlashDeals({ section }: SectionProps) {
     }
   }
   const lowStock = num(s, "low_stock_threshold", 0);
-  const shown = products.slice(0, num(s, "products_limit", 8));
+  const shown = products.slice(0, Math.max(num(s, "products_limit", 8), 24));
 
-  const arrow = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
   const badge = str(s, "card_badge") || "Flash Deal";
   const addLabel = (str(s, "cta_label") || "Add to cart").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-  const viewAll = collectionUrl || "/collections/deals";
-  const allLabel = collectionTitle ? `View All ${collectionTitle}` : "View All Deals";
 
   return (
     <section id={`flash-deals-${section.id}`} className="vp-bsx vp-fdx" data-countdown-hours={hours} data-countdown-target={targetRaw}>
@@ -77,21 +73,17 @@ export default async function FlashDeals({ section }: SectionProps) {
         </header>
 
         {shown.length > 0 ? (
-          <ScrollSlider
-            rootClassName="vp-bsx__slider"
-            rootProps={{ "data-flash-slider": "" }}
-            trackClassName="vp-bsx__track"
-            trackStyle={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            step={340}
-            prevButton={<button type="button" data-slider-prev aria-label="Previous deals" className="vp-bsx__nav vp-bsx__nav--prev">{arrow("m15 18-6-6 6-6")}</button>}
-            nextButton={<button type="button" data-slider-next aria-label="Next deals" className="vp-bsx__nav vp-bsx__nav--next">{arrow("m9 18 6-6-6-6")}</button>}
-          >
-            {shown.map((product, i) => {
+          <LoadMore
+            className="vp-bsx__grid"
+            rows={1}
+            min={4}
+            label={str(s, "load_more_label") || "Load more deals"}
+            items={shown.map((product, i) => {
               return (
                 <ProductCard key={product.id} p={fromCardProduct(product)} money={money} index={i} badge={product.compareAtPrice > product.price ? undefined : { label: badge, kind: "plain", icon: "fire" }} lowStock={lowStock} addLabel={addLabel} />
               );
             })}
-          </ScrollSlider>
+          />
         ) : (
           <div className="rounded-3xl border border-dashed border-zinc-300 bg-white/60 py-16 px-6 text-center">
             <p className="text-sm font-medium text-zinc-500">Select a collection or products in the theme editor to display them here.</p>
@@ -100,10 +92,6 @@ export default async function FlashDeals({ section }: SectionProps) {
 
         {shown.length > 0 && (
           <div className="vp-bsx__foot vp-fdx__foot">
-            <Link href={viewAll} className="vp-bsx__all">
-              {allLabel}
-              {arrow("M5 12h14M12 5l7 7-7 7")}
-            </Link>
             {str(s, "footer_note") && <p className="vp-fdx__note">{str(s, "footer_note")}</p>}
           </div>
         )}

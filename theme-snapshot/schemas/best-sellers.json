@@ -89,6 +89,12 @@
         "max": 10,
         "step": 1,
         "default": 5
+      },
+      {
+        "type": "text",
+        "id": "load_more_label",
+        "label": "Load more button text",
+        "default": "Load more"
       }
     ],
     "blocks": []

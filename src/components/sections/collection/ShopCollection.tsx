@@ -191,6 +191,11 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
   const heroTitle = shopAllHero?.title?.trim() || (isAll ? str(s, "heading") : "") || (isBrand && isKits ? `${collection.title} Pod Kits` : collection.title);
   const heroSubtitle = vmSubtitle || shopAllHero?.subtitle?.trim() || "";
   const templateDesc = isAll ? str(s, "description") : "";
+  // short line under the title: the collection's own meta description, else a plain line built from its name
+  const seoDesc = (collection.seo?.description ?? "").replace(/\s+/g, " ").trim();
+  const metaLine = seoDesc
+    ? seoDesc.length > 170 ? `${seoDesc.slice(0, 167).replace(/\s+\S*$/, "")}…` : seoDesc
+    : `Shop ${collection.title.toLowerCase().includes("kit") ? collection.title : `${collection.title} pod kits`} online in the UAE, with cash on delivery to all seven emirates.`;
 
   return (
     <section className="vp-col">
@@ -229,6 +234,8 @@ export default async function ShopCollection({ section, ctx }: SectionProps) {
             <Heading className="vp-col__title">{heroTitle}</Heading>
             {heroSubtitle || templateDesc || str(banner, "subtitle") ? (
               <p className="vp-col__desc">{heroSubtitle || templateDesc || str(banner, "subtitle")}</p>
+            ) : metaLine ? (
+              <p className="vp-col__desc">{metaLine}</p>
             ) : collection.descriptionHtml ? (
               <div className="vp-col__desc" dangerouslySetInnerHTML={{ __html: collection.descriptionHtml }} />
             ) : autoLine ? (

@@ -66,3 +66,51 @@
 .vp-wi__card:hover .vp-wi__media img { transform: scale(1.03); }
 @media (max-width: 899px) { .vp-wi__media { order: -1; } .vp-wi__card.is-flip .vp-wi__media { order: -1; } }
 @media (prefers-reduced-motion: reduce) { .vp-wi__media img, .vp-wi__btn, .vp-wi__btn svg { transition: none; } }
+
+/* ---- no photo: centred text card with a soft green glow ---- */
+.vp-wi__card.is-text { position: relative; overflow: hidden; isolation: isolate; text-align: center; }
+.vp-wi__card.is-text::before, .vp-wi__card.is-text::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(16, 185, 129, .16), transparent);
+}
+.vp-wi__card.is-text::before { width: 520px; height: 520px; left: -160px; top: -220px; }
+.vp-wi__card.is-text::after { width: 460px; height: 460px; right: -140px; bottom: -240px; }
+.vp-wi__card.is-text .vp-wi__body { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.vp-wi__card.is-text .vp-wi__points { justify-content: center; }
+.vp-wi__card.is-text .vp-wi__text { max-width: 760px; }
+
+/* ---- phones: left-aligned, compact — 3 highlight boxes in one row, full-width button ---- */
+@media (max-width: 767px) {
+  .vp-wi { padding: 14px 12px 0; }
+  .vp-wi__card, .vp-wi__card.is-text { text-align: left; padding: 22px 18px 20px; border-radius: 22px; }
+  .vp-wi__card.is-text .vp-wi__body { align-items: stretch; }
+  .vp-wi__card.is-text::before { width: 300px; height: 300px; left: auto; right: -120px; top: -140px; }
+  .vp-wi__card.is-text::after { display: none; }
+  .vp-wi__title { font-size: 1.65rem; line-height: 1.1; }
+  .vp-wi__badge { align-self: flex-start; margin-top: 10px; padding: .35rem .7rem; font-size: .62rem; }
+  .vp-wi__text { margin-top: 14px; gap: 10px; }
+  .vp-wi__text p { font-size: .9rem; line-height: 1.6; color: #52525b; }
+  .vp-wi__points, .vp-wi__card.is-text .vp-wi__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .vp-wi__points li {
+    flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 10px 4px; border-radius: 14px;
+    font-size: .72rem; line-height: 1.2; text-align: center;
+  }
+  .vp-wi__points svg { width: 22px; height: 22px; padding: 4px; }
+  .vp-wi__btn { justify-content: center; width: 100%; margin-top: 16px; padding: .9rem 1rem; }
+}
+
+/* ---- computer, no photo: compact two-column band — heading/label/button left, text + highlights right ---- */
+@media (min-width: 1024px) {
+  .vp-wi__card.is-text { padding: 34px 48px; text-align: left; }
+  .vp-wi__card.is-text .vp-wi__body {
+    max-width: none; margin: 0; display: grid; align-items: start;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); column-gap: 56px;
+    grid-template-areas: "title text" "badge text" "btn points";
+  }
+  .vp-wi__card.is-text .vp-wi__title { grid-area: title; font-size: clamp(1.9rem, 2.4vw, 2.4rem); }
+  .vp-wi__card.is-text .vp-wi__badge { grid-area: badge; justify-self: start; margin-top: 12px; }
+  .vp-wi__card.is-text .vp-wi__text { grid-area: text; margin-top: 0; max-width: none; gap: 8px; }
+  .vp-wi__card.is-text .vp-wi__text p { max-width: none; font-size: .98rem; line-height: 1.65; }
+  .vp-wi__card.is-text .vp-wi__points { grid-area: points; justify-content: flex-start; margin-top: 16px; }
+  .vp-wi__card.is-text .vp-wi__btn { grid-area: btn; justify-self: start; align-self: end; margin-top: 16px; }
+}

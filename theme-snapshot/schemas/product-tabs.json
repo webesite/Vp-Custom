@@ -133,6 +133,12 @@
         "id": "tab_5_label",
         "label": "Tab label",
         "info": "Leave empty to use the collection title."
+      },
+      {
+        "type": "text",
+        "id": "load_more_label",
+        "label": "Load more button text",
+        "default": "Load more"
       }
     ]
   }

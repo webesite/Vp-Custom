@@ -6,13 +6,23 @@ import { useEffect, useRef, useState } from "react";
 type Hit = { url: string; title: string; type: string; image: string | null; price: string };
 
 /** Search panel under the header bar: live results from /api/predictive-search, popular links while empty. */
-export function HeaderSearch({ onClose, popular }: { onClose: () => void; popular: { title: string; url: string }[] }) {
+export function HeaderSearch({ onClose, popular, inline = false }: { onClose: () => void; popular: { title: string; url: string }[]; inline?: boolean }) {
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => input.current?.focus(), []);
+  // inline (computer header bar): clicking anywhere outside the box closes it
+  useEffect(() => {
+    if (!inline) return;
+    const onDown = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) onClose();
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [inline, onClose]);
 
   useEffect(() => {
     const term = q.trim();
@@ -40,7 +50,7 @@ export function HeaderSearch({ onClose, popular }: { onClose: () => void; popula
   const allUrl = `/collections/all?q=${encodeURIComponent(term)}`;
 
   return (
-    <div className="vp-hd__search" role="search">
+    <div ref={box} className={`vp-hd__search${inline ? " vp-hd__search--inline" : ""}`} role="search">
       <form
         className="vp-hd__search-field"
         action="/collections/all"
@@ -64,7 +74,13 @@ export function HeaderSearch({ onClose, popular }: { onClose: () => void; popula
           enterKeyHint="search"
         />
         <button type="button" className="vp-hd__search-close" onClick={onClose} aria-label="Close search">
-          Cancel
+          {inline ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          ) : (
+            "Cancel"
+          )}
         </button>
       </form>
 

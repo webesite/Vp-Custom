@@ -130,6 +130,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
   const PAGE = labels.perPage > 0 ? labels.perPage : 12;
   const [shown, setShown] = useState(PAGE);
   const [drawer, setDrawer] = useState(false);
+  const [view, setView] = useState<"grid" | "list">("grid");
   const [expanded, setExpanded] = useState<string[]>([]);
   // the URL is only written after it has been read, so a shared link is never wiped first
   const [hydrated, setHydrated] = useState(false);
@@ -420,6 +421,20 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
             Filters
             {chips.length > 0 && <span className="vp-cb-badge">{chips.length}</span>}
           </button>
+          <div className="vp-cb-view" role="group" aria-label="Layout">
+            <button type="button" className={`vp-cb-view__btn${view === "grid" ? " is-active" : ""}`} aria-pressed={view === "grid"} aria-label="Grid view" onClick={() => setView("grid")}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                {[4, 10, 16].flatMap((y) => [4, 10, 16].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="4.4" height="4.4" rx="1" />))}
+              </svg>
+            </button>
+            <button type="button" className={`vp-cb-view__btn${view === "list" ? " is-active" : ""}`} aria-pressed={view === "list"} aria-label="List view" onClick={() => setView("list")}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                {[4.5, 10.5, 16.5].map((y) => (
+                  <g key={y}><rect x="3" y={y} width="4" height="3.4" rx="1" /><rect x="9" y={y} width="12" height="3.4" rx="1" /></g>
+                ))}
+              </svg>
+            </button>
+          </div>
           <p className="vp-cb-toolbar__count" aria-live="polite">
             <strong>{results.length}</strong> {results.length === 1 ? "product" : "products"}
           </p>
@@ -446,7 +461,7 @@ export function CollectionBrowser({ products, labels }: { products: BrowserItem[
 
         {visible.length > 0 ? (
           <>
-            <div className="vp-cb__grid">
+            <div className={`vp-cb__grid${view === "list" ? " is-list" : ""}`}>
               {visible.map((p, i) => {
                 const fams = labels.showColour ? COLOUR_FAMILIES.filter((c) => p.colours.includes(c.id)) : [];
                 return (

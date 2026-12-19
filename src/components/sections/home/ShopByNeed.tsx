@@ -1,12 +1,12 @@
-import Link from "next/link";
 import type { SectionProps } from "../index";
-import { linkUrl, num, str } from "@/lib/theme/settings";
+import { num, str } from "@/lib/theme/settings";
 import { orderedBlocks } from "@/lib/theme/store";
 import { getCollectionProducts, type CardProduct } from "@/lib/data/products";
 import { getMoneyFormats } from "@/lib/data/shop";
 import { formatMoney } from "@/lib/money-format";
 import { ProductCardMini, ShopSectionHeader } from "./shop/ProductCardMini";
 import { ProductTabsClient } from "./ProductTabsClient";
+import { LoadMore } from "@/components/ui/LoadMore";
 
 type Specs = { battery: number | null; watts: number | null };
 
@@ -58,7 +58,6 @@ export default async function ShopByNeed({ section }: SectionProps) {
     .filter((t) => t.list.length > 0)
     .map(({ b, list, total }) => {
       const bs = b.settings;
-      const more = linkUrl(str(bs, "link"), "") || linkUrl(str(s, "view_all_url"), "/collections/all") || "/collections/all";
       return {
         id: `${section.id}-${b.id}`,
         label: str(bs, "label") || "Kits",
@@ -70,19 +69,17 @@ export default async function ShopByNeed({ section }: SectionProps) {
                 <b>{str(s, "count_label", "{n} kits").replace("{n}", String(total))}</b>
               </p>
             )}
-            <div className="vp-grid vp-need__grid">
-              {list.slice(0, limit).map(([p, sp], i) => (
+            <LoadMore
+              className="vp-grid vp-need__grid"
+              rows={1}
+              min={4}
+              label={str(s, "load_more_label", "Load more")}
+              items={list.slice(0, Math.max(limit, 24)).map(([p, sp], i) => (
                 <div key={p.id} className="vp-need__item">
                   <ProductCardMini product={p} money={money} addLabel={addLabel} index={i} spec={sp.battery ? `${sp.battery.toLocaleString("en-US")} ${mahLabel} battery` : undefined} />
                 </div>
               ))}
-            </div>
-            <div className="vp-tabs__more">
-              <Link href={more} className="vp-btn vp-btn--outline">
-                {str(s, "view_all_label", "View all pod kits")}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-              </Link>
-            </div>
+            />
           </>
         ),
       };

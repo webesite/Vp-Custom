@@ -21,6 +21,8 @@ import ShopByNeed from "./home/ShopByNeed";
 import BannerHero from "./home/BannerHero";
 import FeatureTiles from "./home/FeatureTiles";
 import WelcomeIntro from "./home/WelcomeIntro";
+import BrandCards from "./home/BrandCards";
+import CategoryCards from "./home/CategoryCards";
 import CompleteKit from "./home/CompleteKit";
 import PromoBanners from "./home/PromoBanners";
 import ShopByCity from "./home/ShopByCity";
@@ -104,6 +106,8 @@ export const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   "banner-hero": BannerHero,
   "feature-tiles": FeatureTiles,
   "welcome-intro": WelcomeIntro,
+  "brand-cards": BrandCards,
+  "category-cards": CategoryCards,
   "complete-kit": CompleteKit,
   "promo-banners": PromoBanners,
   "shop-by-city": ShopByCity,

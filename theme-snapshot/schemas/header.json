@@ -105,6 +105,148 @@
         "id": "cta_url",
         "label": "CTA link",
         "info": "Where the button goes. Defaults to the all products collection when empty."
+      },
+      {
+        "type": "header",
+        "content": "Info strip under the menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_usp",
+        "label": "Show info strip",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "usp_1_icon",
+        "label": "Point 1 icon",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Delivery truck"
+          },
+          {
+            "value": "cash",
+            "label": "Cash / payment"
+          },
+          {
+            "value": "clock",
+            "label": "Clock / fast"
+          },
+          {
+            "value": "chat",
+            "label": "Chat / support"
+          },
+          {
+            "value": "shield",
+            "label": "Shield / safe"
+          },
+          {
+            "value": "tag",
+            "label": "Price tag / deals"
+          }
+        ],
+        "default": "truck"
+      },
+      {
+        "type": "text",
+        "id": "usp_1_title",
+        "label": "Point 1 bold text",
+        "default": "Free delivery"
+      },
+      {
+        "type": "text",
+        "id": "usp_1_text",
+        "label": "Point 1 text",
+        "default": "on orders over Dhs. 300"
+      },
+      {
+        "type": "select",
+        "id": "usp_2_icon",
+        "label": "Point 2 icon",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Delivery truck"
+          },
+          {
+            "value": "cash",
+            "label": "Cash / payment"
+          },
+          {
+            "value": "clock",
+            "label": "Clock / fast"
+          },
+          {
+            "value": "chat",
+            "label": "Chat / support"
+          },
+          {
+            "value": "shield",
+            "label": "Shield / safe"
+          },
+          {
+            "value": "tag",
+            "label": "Price tag / deals"
+          }
+        ],
+        "default": "cash"
+      },
+      {
+        "type": "text",
+        "id": "usp_2_title",
+        "label": "Point 2 bold text",
+        "default": "Cash on delivery"
+      },
+      {
+        "type": "text",
+        "id": "usp_2_text",
+        "label": "Point 2 text",
+        "default": "pay when your order arrives"
+      },
+      {
+        "type": "select",
+        "id": "usp_3_icon",
+        "label": "Point 3 icon",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Delivery truck"
+          },
+          {
+            "value": "cash",
+            "label": "Cash / payment"
+          },
+          {
+            "value": "clock",
+            "label": "Clock / fast"
+          },
+          {
+            "value": "chat",
+            "label": "Chat / support"
+          },
+          {
+            "value": "shield",
+            "label": "Shield / safe"
+          },
+          {
+            "value": "tag",
+            "label": "Price tag / deals"
+          }
+        ],
+        "default": "clock"
+      },
+      {
+        "type": "text",
+        "id": "usp_3_title",
+        "label": "Point 3 bold text",
+        "default": "Same-day delivery"
+      },
+      {
+        "type": "text",
+        "id": "usp_3_text",
+        "label": "Point 3 text",
+        "default": "in Dubai, Sharjah & Ajman before 9 PM"
       }
     ],
     "blocks": []

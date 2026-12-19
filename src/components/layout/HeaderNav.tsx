@@ -29,11 +29,21 @@ type Props = {
   whatsapp?: string;
   phone?: string;
   hours?: string;
+  /** Slim strip of delivery / payment points under the menu (Admin → Theme → Header). */
+  usp?: { icon: string; title: string; text: string }[];
 };
 const SEARCH = ["m21 21-4.3-4.3", "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"];
 const HEART = ["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"];
 const CHAT = ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z"];
 const PHONE = ["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"];
+const USP_ICONS: Record<string, string[]> = {
+  truck: ["M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2", "M15 18H9", "M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14", "M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"],
+  cash: ["M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z", "M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z", "M6 12h.01M18 12h.01"],
+  clock: ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M12 6v6l4 2"],
+  chat: ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z"],
+  shield: ["M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z", "m9 12 2 2 4-4"],
+  tag: ["M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42Z", "M7.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z"],
+};
 const USER = ["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"];
 
 const FALLBACK_LINKS: NavLink[] = [
@@ -74,6 +84,23 @@ export function HeaderNav(p: Props) {
     };
   }, [open]);
   const [hidden, setHidden] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  // computer (1024px+): search opens inside the header bar instead of a second box under the menu
+  const [desk, setDesk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setDesk(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const usp = (p.usp ?? []).filter((u) => u.title || u.text);
+  // the strip makes the fixed header taller at the top of the page: push the page down by the same amount
+  useEffect(() => {
+    document.body.classList.toggle("vp-has-usp", usp.length > 0);
+    document.body.classList.add("vp-hd2");
+    return () => document.body.classList.remove("vp-has-usp", "vp-hd2");
+  }, [usp.length]);
   const [mega, setMega] = useState<number | null>(null);
   const [moreBrands, setMoreBrands] = useState(false);
   const [moreCats, setMoreCats] = useState(false);
@@ -90,6 +117,7 @@ export function HeaderNav(p: Props) {
     lastY.current = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      setAtTop(y < 40);
       if (y > lastY.current && y > 50 && !searchingRef.current) {
         setHidden(true);
         setOpen(false);
@@ -164,7 +192,7 @@ export function HeaderNav(p: Props) {
     <nav
       id={`header-${p.sectionId}`}
       data-scroll-hide
-      className={`header-nav vp-hd fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50${hidden ? " is-hidden" : ""}${searching ? " is-open" : ""}`}
+      className={`header-nav vp-hd fixed top-6 left-1/2 w-full sm:w-[92%] max-w-7xl z-50${hidden ? " is-hidden" : ""}${searching ? " is-open" : ""}${atTop ? "" : " is-scrolled"}`}
       onMouseLeave={closeMegaSoon}
     >
       <div className="vp-hd__bar">
@@ -185,7 +213,25 @@ export function HeaderNav(p: Props) {
           )}
         </Link>
 
+        {searching && desk ? (
+          <div className="vp-hd__dsearch-slot">
+            <HeaderSearch inline onClose={() => setSearching(false)} popular={popular} />
+          </div>
+        ) : (
+          <button type="button" className="vp-hd__dsearch" onClick={openSearch} aria-label="Search">
+            <span>Search for products, brands…</span>
+            <span className="vp-hd__msearch-go" aria-hidden="true">
+              <Icon d={SEARCH} className="vp-hd__svg" />
+            </span>
+          </button>
+        )}
+
         <ul className="vp-hd__links">
+          <li className="vp-hd__home">
+            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`vp-hd__link${pathname === "/" ? " is-active" : ""}`} onMouseEnter={() => setMega(null)}>
+              Home
+            </Link>
+          </li>
           {links.map((link, i) => {
             const active = isActive(link);
             const hasMega = link.items.length > 0;
@@ -216,6 +262,12 @@ export function HeaderNav(p: Props) {
         </ul>
 
         <div className="vp-hd__actions">
+          {telHref && (
+            <a href={telHref} className="vp-hd__phone">
+              <Icon d={PHONE} className="vp-hd__svg vp-hd__svg--sm" />
+              <span>{p.phone}</span>
+            </a>
+          )}
           <button type="button" className={`vp-hd__icon vp-hd__sbtn${searching ? " is-on" : ""}`} aria-label="Search" aria-expanded={searching} onClick={openSearch}>
             <Icon d={SEARCH} />
           </button>
@@ -286,7 +338,20 @@ export function HeaderNav(p: Props) {
         </div>
       )}
 
-      {searching && <HeaderSearch onClose={() => setSearching(false)} popular={popular} />}
+      {usp.length > 0 && !searching && !open && (
+        <ul className={`vp-usp vp-usp--${usp.length}`} aria-label="Delivery and payment">
+          {usp.map((u, i) => (
+            <li key={i} className="vp-usp__item" style={{ ["--i" as string]: i }}>
+              <Icon d={USP_ICONS[u.icon] ?? USP_ICONS.truck} className="vp-usp__ic" />
+              <span>
+                {u.title && <b>{u.title}</b>} {u.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {searching && !desk && <HeaderSearch onClose={() => setSearching(false)} popular={popular} />}
 
       {/* desktop mega menu: the sub-links of the hovered menu item (admin → Menus) */}
       <div

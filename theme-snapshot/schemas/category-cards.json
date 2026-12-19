@@ -1,0 +1,223 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "Shop by category cards",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Small label",
+        "default": "Shop by Category"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Shop by Category"
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Text under the heading"
+      },
+      {
+        "type": "header",
+        "content": "Card 1"
+      },
+      {
+        "type": "text",
+        "id": "card_1_title",
+        "label": "Title"
+      },
+      {
+        "type": "collection",
+        "id": "card_1_collection",
+        "label": "Collection",
+        "info": "Its product photos show on the card (needs 2 or more)."
+      },
+      {
+        "type": "url",
+        "id": "card_1_link",
+        "label": "Link (optional)",
+        "info": "Leave empty to open the collection."
+      },
+      {
+        "type": "text",
+        "id": "card_1_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_1_image",
+        "label": "Picture (optional)",
+        "info": "Use a PNG with a see-through background. Replaces the product photos."
+      },
+      {
+        "type": "text",
+        "id": "card_1_image_alt",
+        "label": "Picture alt text"
+      },
+      {
+        "type": "select",
+        "id": "card_1_art",
+        "label": "Drawing when there are no photos",
+        "options": [
+          {
+            "value": "kits",
+            "label": "Pod kits"
+          },
+          {
+            "value": "liquid",
+            "label": "E-liquid bottles"
+          },
+          {
+            "value": "pods",
+            "label": "Pods"
+          }
+        ],
+        "default": "kits"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_1_hide",
+        "label": "Hide this card",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Card 2"
+      },
+      {
+        "type": "text",
+        "id": "card_2_title",
+        "label": "Title"
+      },
+      {
+        "type": "collection",
+        "id": "card_2_collection",
+        "label": "Collection",
+        "info": "Its product photos show on the card (needs 2 or more)."
+      },
+      {
+        "type": "url",
+        "id": "card_2_link",
+        "label": "Link (optional)",
+        "info": "Leave empty to open the collection."
+      },
+      {
+        "type": "text",
+        "id": "card_2_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_2_image",
+        "label": "Picture (optional)",
+        "info": "Use a PNG with a see-through background. Replaces the product photos."
+      },
+      {
+        "type": "text",
+        "id": "card_2_image_alt",
+        "label": "Picture alt text"
+      },
+      {
+        "type": "select",
+        "id": "card_2_art",
+        "label": "Drawing when there are no photos",
+        "options": [
+          {
+            "value": "kits",
+            "label": "Pod kits"
+          },
+          {
+            "value": "liquid",
+            "label": "E-liquid bottles"
+          },
+          {
+            "value": "pods",
+            "label": "Pods"
+          }
+        ],
+        "default": "liquid"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_2_hide",
+        "label": "Hide this card",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Card 3"
+      },
+      {
+        "type": "text",
+        "id": "card_3_title",
+        "label": "Title"
+      },
+      {
+        "type": "collection",
+        "id": "card_3_collection",
+        "label": "Collection",
+        "info": "Its product photos show on the card (needs 2 or more)."
+      },
+      {
+        "type": "url",
+        "id": "card_3_link",
+        "label": "Link (optional)",
+        "info": "Leave empty to open the collection."
+      },
+      {
+        "type": "text",
+        "id": "card_3_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_3_image",
+        "label": "Picture (optional)",
+        "info": "Use a PNG with a see-through background. Replaces the product photos."
+      },
+      {
+        "type": "text",
+        "id": "card_3_image_alt",
+        "label": "Picture alt text"
+      },
+      {
+        "type": "select",
+        "id": "card_3_art",
+        "label": "Drawing when there are no photos",
+        "options": [
+          {
+            "value": "kits",
+            "label": "Pod kits"
+          },
+          {
+            "value": "liquid",
+            "label": "E-liquid bottles"
+          },
+          {
+            "value": "pods",
+            "label": "Pods"
+          }
+        ],
+        "default": "pods"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_3_hide",
+        "label": "Hide this card",
+        "default": false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Shop by category cards"
+      }
+    ]
+  }
+}

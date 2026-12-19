@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { SectionProps } from "../index";
 import { orderedBlocks } from "@/lib/theme/store";
-import { imageUrl, linkUrl, refHandle, str } from "@/lib/theme/settings";
+import { imageUrl, refHandle, str } from "@/lib/theme/settings";
 import { getBrandTiles } from "@/lib/data/brands";
 import { getMoneyFormats } from "@/lib/data/shop";
 import { formatMoney } from "@/lib/money-format";
+import { BrandGridClient } from "./BrandGridClient";
 
 /**
  * "Shop by brand": one tile per brand collection (name, number of kits, starting price and a kit
@@ -19,7 +20,6 @@ export default async function BrandStrip({ section }: SectionProps) {
   const byHandle = new Map(blocks.map((b) => [refHandle(str(b.settings, "collection")), b.settings]));
   const kits = str(s, "kits_label") || "kits";
   const from = str(s, "from_label") || "From";
-  const viewAll = str(s, "view_all_label");
 
   return (
     <section className="vp-brands">
@@ -29,17 +29,11 @@ export default async function BrandStrip({ section }: SectionProps) {
             {str(s, "eyebrow") && <span className="vp-brands__eyebrow">{str(s, "eyebrow")}</span>}
             {str(s, "heading") && <h2 className="vp-brands__title">{str(s, "heading")}</h2>}
           </div>
-          {viewAll && (
-            <Link href={linkUrl(str(s, "view_all_url"), "/collections/pod-systems")} className="vp-brands__all">
-              {viewAll}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-          )}
         </header>
-        <ul className="vp-brands__grid">
-          {tiles.map((t) => {
+        <BrandGridClient
+          rows={Number(str(s, "visible_rows")) || 2}
+          label={str(s, "load_more_label") || "Load more brands"}
+          items={tiles.map((t) => {
             const b = byHandle.get(t.handle) ?? {};
             const logo = str(b, "logo");
             const tagline = str(b, "tagline");
@@ -79,7 +73,7 @@ export default async function BrandStrip({ section }: SectionProps) {
               </li>
             );
           })}
-        </ul>
+        />
       </div>
     </section>
   );

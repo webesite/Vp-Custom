@@ -1,0 +1,282 @@
+{
+  "settings": {},
+  "blocks": {},
+  "schema": {
+    "name": "Brand cards",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Card 1"
+      },
+      {
+        "type": "collection",
+        "id": "card_1_collection",
+        "label": "Brand / collection",
+        "info": "Its first 5 product photos are shown along the bottom of the card."
+      },
+      {
+        "type": "text",
+        "id": "card_1_title",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "card_1_subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "card_1_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "card_1_link",
+        "label": "Button link",
+        "info": "Empty = the collection above."
+      },
+      {
+        "type": "select",
+        "id": "card_1_button_color",
+        "label": "Button colour",
+        "options": [
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "orange",
+            "label": "Orange"
+          },
+          {
+            "value": "dark",
+            "label": "Black"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          }
+        ],
+        "default": "green"
+      },
+      {
+        "type": "select",
+        "id": "card_1_background",
+        "label": "Card colour",
+        "options": [
+          {
+            "value": "mint",
+            "label": "Mint green"
+          },
+          {
+            "value": "teal",
+            "label": "Teal"
+          },
+          {
+            "value": "lime",
+            "label": "Lime"
+          },
+          {
+            "value": "dark",
+            "label": "Dark green"
+          }
+        ],
+        "default": "mint"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_1_image",
+        "label": "Own photo (optional)",
+        "info": "Replaces the product photos. Best as a cut-out PNG."
+      },
+      {
+        "type": "text",
+        "id": "card_1_image_alt",
+        "label": "Photo description"
+      },
+      {
+        "type": "header",
+        "content": "Card 2"
+      },
+      {
+        "type": "collection",
+        "id": "card_2_collection",
+        "label": "Brand / collection",
+        "info": "Its first 5 product photos are shown along the bottom of the card."
+      },
+      {
+        "type": "text",
+        "id": "card_2_title",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "card_2_subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "card_2_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "card_2_link",
+        "label": "Button link",
+        "info": "Empty = the collection above."
+      },
+      {
+        "type": "select",
+        "id": "card_2_button_color",
+        "label": "Button colour",
+        "options": [
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "orange",
+            "label": "Orange"
+          },
+          {
+            "value": "dark",
+            "label": "Black"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          }
+        ],
+        "default": "orange"
+      },
+      {
+        "type": "select",
+        "id": "card_2_background",
+        "label": "Card colour",
+        "options": [
+          {
+            "value": "mint",
+            "label": "Mint green"
+          },
+          {
+            "value": "teal",
+            "label": "Teal"
+          },
+          {
+            "value": "lime",
+            "label": "Lime"
+          },
+          {
+            "value": "dark",
+            "label": "Dark green"
+          }
+        ],
+        "default": "teal"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_2_image",
+        "label": "Own photo (optional)",
+        "info": "Replaces the product photos. Best as a cut-out PNG."
+      },
+      {
+        "type": "text",
+        "id": "card_2_image_alt",
+        "label": "Photo description"
+      },
+      {
+        "type": "header",
+        "content": "Card 3 (optional)"
+      },
+      {
+        "type": "collection",
+        "id": "card_3_collection",
+        "label": "Brand / collection",
+        "info": "Its first 5 product photos are shown along the bottom of the card."
+      },
+      {
+        "type": "text",
+        "id": "card_3_title",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "card_3_subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "card_3_button",
+        "label": "Button text",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "card_3_link",
+        "label": "Button link",
+        "info": "Empty = the collection above."
+      },
+      {
+        "type": "select",
+        "id": "card_3_button_color",
+        "label": "Button colour",
+        "options": [
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "orange",
+            "label": "Orange"
+          },
+          {
+            "value": "dark",
+            "label": "Black"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          }
+        ],
+        "default": "green"
+      },
+      {
+        "type": "select",
+        "id": "card_3_background",
+        "label": "Card colour",
+        "options": [
+          {
+            "value": "mint",
+            "label": "Mint green"
+          },
+          {
+            "value": "teal",
+            "label": "Teal"
+          },
+          {
+            "value": "lime",
+            "label": "Lime"
+          },
+          {
+            "value": "dark",
+            "label": "Dark green"
+          }
+        ],
+        "default": "mint"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_3_image",
+        "label": "Own photo (optional)",
+        "info": "Replaces the product photos. Best as a cut-out PNG."
+      },
+      {
+        "type": "text",
+        "id": "card_3_image_alt",
+        "label": "Photo description"
+      }
+    ]
+  }
+}

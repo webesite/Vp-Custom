@@ -147,6 +147,12 @@
         "id": "label_seconds",
         "label": "Seconds label",
         "default": "Sec"
+      },
+      {
+        "type": "text",
+        "id": "load_more_label",
+        "label": "Load more button text",
+        "default": "Load more deals"
       }
     ],
     "blocks": []

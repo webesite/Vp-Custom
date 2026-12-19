@@ -44,7 +44,7 @@ export async function SiteFooter() {
 
   return (
     <div id={`shopify-section-${section.id}`} className="shopify-section shopify-section-group-footer-group">
-      <footer id="contact-section" className="transition-colors duration-500 text-zinc-500 text-xs border-t py-12 relative overflow-hidden bg-zinc-50 border-zinc-200" data-footer-id={section.id}>
+      <footer id="contact-section" className="transition-colors duration-500 text-zinc-500 text-xs border-t py-12 relative overflow-hidden bg-white border-zinc-200" data-footer-id={section.id}>
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-8 relative z-10">
           <div className="lg:col-span-3 space-y-4 text-left lg:border-r border-zinc-200/60 lg:pr-6">
             <Link href="/" className="cursor-pointer flex items-center gap-1 group w-fit select-none" aria-label={shop.name}>

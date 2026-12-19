@@ -105,6 +105,15 @@ export async function SiteHeader() {
         whatsapp={facts?.whatsapp}
         phone={facts?.phone}
         hours={facts?.hours}
+        usp={
+          s?.show_usp === false
+            ? []
+            : [1, 2, 3].map((n) => ({
+                icon: str(s, `usp_${n}_icon`) || ["truck", "cash", "clock"][n - 1],
+                title: str(s, `usp_${n}_title`),
+                text: str(s, `usp_${n}_text`),
+              }))
+        }
       />
     </div>
   );
