@@ -41,7 +41,7 @@ const TONES = {
   rose: { head: "from-rose-500 to-pink-500", soft: "from-rose-50/70" },
   indigo: { head: "from-indigo-600 to-blue-500", soft: "from-indigo-50/70" },
   teal: { head: "from-teal-600 to-emerald-500", soft: "from-teal-50/70" },
-  green: { head: "from-[#064e3b] to-[#047857]", soft: "from-emerald-50/70" },
+  green: { head: "from-[#0b0b0c] to-[#27272a]", soft: "from-emerald-50/70" },
 } as const;
 type Tone = keyof typeof TONES;
 
@@ -226,14 +226,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#047857] p-5 text-white shadow-sm sm:p-6">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b0b0c] via-[#18181b] to-[#1f2a25] p-5 text-white shadow-sm sm:p-6">
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10" />
         <div aria-hidden className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-amber-300/10" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <p className="text-[13px] font-medium text-emerald-100/90">{greeting} 👋</p>
             <h1 className="mt-0.5 text-[24px] font-bold leading-tight sm:text-[28px]">
-              Welcome back, <span className="text-amber-300">{ADMIN_BRAND.name}</span>
+              Welcome back, <span className="text-emerald-400">{ADMIN_BRAND.name}</span>
             </h1>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-emerald-50/90">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 ring-1 ring-white/15">
@@ -283,7 +283,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       <section className="overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-b from-emerald-50/70 to-white shadow-sm">
-        <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#064e3b] to-[#047857] px-5 py-3.5 text-white">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#0b0b0c] to-[#27272a] px-5 py-3.5 text-white">
           <span aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10" />
           <h2 className="relative flex items-center gap-2.5 text-[15px] font-semibold text-white">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15 ring-1 ring-white/20">

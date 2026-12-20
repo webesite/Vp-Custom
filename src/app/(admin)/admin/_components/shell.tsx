@@ -177,9 +177,9 @@ export function AdminShell({
       <div className={`flex items-center border-b border-white/10 ${collapsed ? "h-16 justify-center px-2" : "flex-col items-start gap-1.5 px-4 py-4"}`}>
         <Link href="/admin" className="flex w-full items-center gap-2.5 text-white">
           {!collapsed && logoUrl ? (
-            <span className="flex w-full items-center justify-center rounded-xl bg-white px-3.5 py-2.5 shadow-sm">
+            <span className="flex w-full items-center justify-center px-2 py-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logoUrl} alt={brandName} className="h-9 w-auto max-w-[180px] object-contain" />
+              <img src={logoUrl} alt={brandName} className="h-10 w-auto max-w-[190px] object-contain" style={{ filter: "invert(1) hue-rotate(180deg)" }} />
             </span>
           ) : (
             <>
@@ -190,13 +190,13 @@ export function AdminShell({
             </>
           )}
         </Link>
-        {!collapsed && <span className="pl-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e8c766]">Admin panel</span>}
+        {!collapsed && <span className="pl-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a1a1aa]">Admin panel</span>}
       </div>
       <div className={`flex-1 overflow-y-auto pb-3 ${collapsed ? "px-2 pt-2" : "px-3"}`}>
         {NAV_ME.map((g) => (
           <div key={g.group || "main"} className="mb-2">
             {g.group && !collapsed && (
-              <p className="px-3 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c766]">{g.group}</p>
+              <p className="px-3 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#a1a1aa]">{g.group}</p>
             )}
             {g.items.map((it) => {
               const active = isActive(pathname, it.href);
@@ -210,13 +210,13 @@ export function AdminShell({
                   className={`group relative mb-0.5 flex items-center rounded-xl text-[14px] font-medium transition ${
                     collapsed ? "mx-auto w-11 justify-center px-0 py-1.5" : "gap-3 px-3 py-2.5"
                   } ${
-                    active ? "bg-white font-semibold !text-[#064e3b] shadow-sm" : "!text-white hover:bg-white/15"
+                    active ? "bg-white font-semibold !text-[#0b0b0c] shadow-sm" : "!text-white hover:bg-white/10"
                   }`}
                 >
-                  {active && !collapsed && <span className="absolute -left-3 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#d4a017]" />}
+                  {active && !collapsed && <span className="absolute -left-3 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#10b981]" />}
                   <span
                     className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition ${
-                      active ? "bg-[#064e3b] !text-white" : "bg-white/15 !text-white group-hover:bg-white/25"
+                      active ? "bg-[#0b0b0c] !text-[#34d399]" : "bg-white/10 !text-white group-hover:bg-white/20"
                     }`}
                   >
                     <Icon size={16} />
@@ -250,7 +250,7 @@ export function AdminShell({
       <style>{ADMIN_THEME_CSS}</style>
       {/* Desktop sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden vm-side shadow-[4px_0_24px_-12px_rgba(2,44,34,.45)] print:hidden md:block ${collapsed ? "w-[76px]" : "w-64"}`}
+        className={`fixed inset-y-0 left-0 z-30 hidden vm-side shadow-[4px_0_24px_-12px_rgba(0,0,0,.5)] print:hidden md:block ${collapsed ? "w-[76px]" : "w-64"}`}
         style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
       >
         {sidebar}
